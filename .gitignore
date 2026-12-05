@@ -22,3 +22,9 @@ blob-report/
 .DS_Store
 Thumbs.db
 .vscode/
+
+node_modules/
+playwright-report/
+test-results/
+results/
+blob-report/
