@@ -16,3 +16,4 @@
 - `playwright.config.ts` của starter dùng `process.env.BASE_URL ?? …`: trong GitHub Actions, `vars.BASE_URL` chưa đặt sẽ là chuỗi rỗng → `??` không lấy giá trị mặc định → sửa thành `||` (cả API_URL).
 - Nút xóa dòng giỏ hàng không có `data-test`/role/aria → AI đề xuất `nth-child`; sửa thành `a.btn-danger` **trong phạm vi dòng của sản phẩm** (lọc theo `data-test=product-title`), ghi nhận là ngoại lệ locator.
 - Cập nhật số lượng trong giỏ chỉ chạy khi input mất focus (sự kiện change) → thêm `blur()` + chờ toast "Product quantity updated." (web-first, không sleep).
+- `stability-10x.yml` của starter lỗi cú pháp YAML (dòng 31: `with: { name: results-run-${{ matrix.run }}, … }` – flow mapping không chứa được `${{ }}`), GitHub báo "Invalid workflow file" ở lần push 7b67372 → chuyển sang dạng block mapping.

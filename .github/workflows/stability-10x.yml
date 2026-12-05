@@ -28,7 +28,10 @@ jobs:
         run: npx playwright test --project=${{ inputs.project }} || true   # kết quả được chấm ở job summary
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: results-run-${{ matrix.run }}, path: results/results.json, retention-days: 30 }
+        with:                   # dạng block: flow mapping { } không chứa được biểu thức ${{ }} (lỗi YAML của starter)
+          name: results-run-${{ matrix.run }}
+          path: results/results.json
+          retention-days: 30
   summary:
     needs: run
     if: always()
