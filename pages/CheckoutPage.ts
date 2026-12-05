@@ -29,7 +29,15 @@ export class CheckoutPage {
   readonly paymentMethod: Locator;
   readonly finish: Locator;
 
+  // Theo dõi request tra mã bưu chính (GET /postcode-lookup): Toolshop gọi khi đủ country + postal_code + house_number
+  // (debounce 300 ms trên postal_code/house_number) rồi patch lại street/city/state → có thể ghi đè giá trị test vừa nhập.
+  private lookup = { inflight: 0, started: 0, lastActivity: 0 };
+
   constructor(private page: Page) {
+    page.on('request', r => { if (r.url().includes('/postcode-lookup')) { this.lookup.inflight++; this.lookup.started++; this.lookup.lastActivity = Date.now(); } });
+    const done = (r: { url(): string }) => { if (r.url().includes('/postcode-lookup')) { this.lookup.inflight--; this.lookup.lastActivity = Date.now(); } };
+    page.on('requestfinished', done);
+    page.on('requestfailed', done);
     this.cartTotal = page.getByTestId('cart-total');
     this.proceedToSignIn = page.getByTestId('proceed-1');
     this.proceedToPayment = page.getByTestId('proceed-3');
@@ -87,18 +95,32 @@ export class CheckoutPage {
     await input.blur();
   }
 
+  /**
+   * Chờ tra mã bưu chính kết thúc: đã có ít nhất 1 request, không còn request đang chạy,
+   * và đã yên ≥ 500 ms (dài hơn debounce 300 ms của form → không còn lookup nào sắp bắn).
+   * Dùng expect.poll (web-first), không dùng waitForTimeout.
+   */
+  async waitForPostcodeLookupSettled() {
+    await expect.poll(() => this.lookup.started, { message: 'chờ request /postcode-lookup' }).toBeGreaterThan(0);
+    await expect.poll(() => this.lookup.inflight === 0 && Date.now() - this.lookup.lastActivity >= 500,
+      { message: 'chờ postcode lookup kết thúc', intervals: [100] }).toBe(true);
+  }
+
   async fillBillingAddress(a: Partial<BillingAddress>) {
-    if (a.country !== undefined) await this.field('country').selectOption(a.country);
-    const map: [keyof BillingAddress, string][] = [
-      ['postalCode', 'postal_code'], ['houseNumber', 'house_number'], ['street', 'street'], ['city', 'city'], ['state', 'state'],
-    ];
-    for (const [key, testId] of map) {
-      const v = a[key];
-      if (v === undefined) continue;
+    const fill = async (testId: string, v?: string) => {
+      if (v === undefined) return;
       const input = this.field(testId);
       await input.fill(v);
       await input.blur();                                  // đánh dấu touched để form hiện trạng thái lỗi
-    }
+    };
+    // 1) 3 trường kích hoạt tra mã bưu chính, 2) chờ lookup xong, 3) mới điền street/city/state (không bị ghi đè)
+    if (a.country !== undefined) await this.field('country').selectOption(a.country);
+    await fill('postal_code', a.postalCode);
+    await fill('house_number', a.houseNumber);
+    if (a.country && a.postalCode && a.houseNumber) await this.waitForPostcodeLookupSettled();
+    await fill('street', a.street);
+    await fill('city', a.city);
+    await fill('state', a.state);
   }
 
   // ---------- Bước 4: thanh toán ----------

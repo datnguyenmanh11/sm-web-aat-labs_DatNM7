@@ -1,3 +1,4 @@
 lab,task,start,end,minutes,output_count,output_definition,note
 A4-3,Khảo sát Toolshop (data-test, hành vi) + chọn 10 TC,2026-12-05 16:39,2026-12-05 16:45,6,10,TC được chọn để tự động hóa,Ước lượng
 A4-3,Viết POM + fixture + 10 test (AI gợi ý) + review,2026-12-05 16:45,2026-12-05 16:48,3,10,test Playwright (chưa chạy CI),Ước lượng
+A4-3,Chẩn đoán CI (Cloudflare chặn runner) + dựng Toolshop Docker trên runner + sửa TC-SF12,2026-12-05 16:50,2026-12-05 17:31,41,10,suite 10 TC xanh trên CI (run 47509616757),Theo mốc commit/run GitHub; có thời gian chờ CI
