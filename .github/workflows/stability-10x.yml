@@ -16,10 +16,12 @@ jobs:
         run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     env:
       PW_RETRIES: '0'
-      BASE_URL: ${{ vars.BASE_URL }}
-      API_URL: ${{ vars.API_URL }}
+      BASE_URL: http://localhost:4200   # Toolshop Docker trên runner; không dùng vars.BASE_URL bản hosted vì bị Cloudflare chặn
+      API_URL: http://localhost:8091
     steps:
       - uses: actions/checkout@v4
+      # Toolshop hosted chặn runner GitHub Actions (Cloudflare 403) → dựng Toolshop sprint5 bằng Docker ngay trên runner
+      - run: bash scripts/ci/start-toolshop.sh
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm ci || npm install

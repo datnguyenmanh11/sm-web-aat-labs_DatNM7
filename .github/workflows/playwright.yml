@@ -8,14 +8,16 @@ jobs:
       PW_RETRIES: '0'           # chuẩn khóa học: không retry
     steps:
       - uses: actions/checkout@v4
+      # Toolshop hosted chặn runner GitHub Actions (Cloudflare 403) → dựng Toolshop sprint5 bằng Docker ngay trên runner
+      - run: bash scripts/ci/start-toolshop.sh
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm ci || npm install
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
         env:
-          BASE_URL: ${{ vars.BASE_URL }}
-          API_URL: ${{ vars.API_URL }}
+          BASE_URL: http://localhost:4200   # Toolshop Docker trên runner; không dùng vars.BASE_URL bản hosted vì bị Cloudflare chặn
+          API_URL: http://localhost:8091
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: playwright-report, path: playwright-report, retention-days: 30 }

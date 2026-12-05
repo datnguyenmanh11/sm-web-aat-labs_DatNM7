@@ -4,16 +4,22 @@ import { test, expect, ADDRESS } from '../fixtures';
 // Dùng guest checkout của Toolshop (email riêng @example.com mỗi test) để không cần mật khẩu trong repo.
 
 test('TC-SF12-01 bỏ trống Street (địa chỉ) → không sang bước Payment, trường Street báo không hợp lệ', async ({ atBillingStep }) => {
-  await atBillingStep.fillBillingAddress({ ...ADDRESS, street: '' });
+  await atBillingStep.fillBillingAddress(ADDRESS);
+  await expect(atBillingStep.proceedToPayment).toBeEnabled();       // đủ trường → được sang bước Payment
+  await atBillingStep.clearField('street');                         // xóa SAU CÙNG: postcode lookup có thể tự điền lại Street
 
+  await expect(atBillingStep.field('street')).toHaveValue('');
   await expect(atBillingStep.proceedToPayment).toBeDisabled();
   await expect(atBillingStep.field('street')).toHaveClass(/ng-invalid/);
   await expect(atBillingStep.field('city')).toHaveClass(/ng-valid/);
 });
 
 test('TC-SF12-02 bỏ trống City (thành phố) → không sang bước Payment, trường City báo không hợp lệ', async ({ atBillingStep }) => {
-  await atBillingStep.fillBillingAddress({ ...ADDRESS, city: '' });
+  await atBillingStep.fillBillingAddress(ADDRESS);
+  await expect(atBillingStep.proceedToPayment).toBeEnabled();
+  await atBillingStep.clearField('city');
 
+  await expect(atBillingStep.field('city')).toHaveValue('');
   await expect(atBillingStep.proceedToPayment).toBeDisabled();
   await expect(atBillingStep.field('city')).toHaveClass(/ng-invalid/);
   await expect(atBillingStep.field('street')).toHaveClass(/ng-valid/);

@@ -80,6 +80,13 @@ export class CheckoutPage {
     return this.page.getByTestId(testId);
   }
 
+  /** Xóa một trường địa chỉ và rời focus để form đánh giá lại hợp lệ. */
+  async clearField(testId: string) {
+    const input = this.field(testId);
+    await input.clear();
+    await input.blur();
+  }
+
   async fillBillingAddress(a: Partial<BillingAddress>) {
     if (a.country !== undefined) await this.field('country').selectOption(a.country);
     const map: [keyof BillingAddress, string][] = [

@@ -1,0 +1,9 @@
+# Override cho docker-compose.prod.yml của Toolshop khi chạy trên runner CI x86_64:
+# image testsmith/practice-software-testing-web chỉ có bản ARM ("exec format error") → thay bằng nginx chính thức
+# + vhost.conf có sẵn trong repo Toolshop (fastcgi tới laravel-api:9000).
+services:
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - laravel-app-code:/var/www
+      - ./_docker/vhost.conf:/etc/nginx/conf.d/default.conf:ro
