@@ -3,3 +3,4 @@ A3-2,Chọn 40 condition A2-3 (Cao/Trung bình) + viết ô Colab PR-A3-TC v1.0,
 A3-2,Sinh TC (PR-A3-TC v1.0; 4 lô × 10),2026-12-05 15:52:20,2026-12-05 15:52:43,0.4,40,TC ứng viên do AI sinh (chưa review),Ghi tự động bởi notebook (gen_time.csv)
 A3-2,Review 40 TC (trợ lý AI đề xuất; học viên duyệt),2026-12-05 15:53,2026-12-05 16:03,10,39,TC giữ/sửa sau review,Ước lượng: mốc theo thời điểm gửi phiếu review và thời điểm học viên duyệt
 A3-2,Áp dụng sửa + test data + traceability + file import,2026-12-05 16:03,2026-12-05 16:10,7,39,TC trong reviewed/T02_Test_Case.csv,Ước lượng
+A3-2,Tạo GitHub Projects (cài gh + chạy import_tc_to_project.py) + chụp ảnh,2026-12-05 16:18,2026-12-05 16:34,16,39,item trong project SM-WEB Test Cases,Ước lượng: theo thời điểm tin nhắn của học viên

@@ -9,4 +9,4 @@
 - **Loại (1):** TC-SF21-02, trùng lớp hợp lệ ≤ 5.000.000đ với TC-SF21-01 (quy tắc 1.3).
 - Sau review còn **39 TC** trong `reviewed/T02_Test_Case.csv` (≥ 30).
 
-Nguồn: `A3-2/A3_Review_Decision_Log.csv` (commit `[submit A3-2]`) · Link GitHub Projects: (bổ sung sau khi tạo project "SM-WEB Test Cases")
+Nguồn: `A3-2/A3_Review_Decision_Log.csv` (commit `[submit A3-2]`) · Link GitHub Projects: https://github.com/users/datnguyenmanh11/projects/1 (project "SM-WEB Test Cases", Public; 39 item, trường TC ID / REQ / Priority / Status; import bằng `scripts/import_tc_to_project.py`; ảnh: `evidence/github_projects_table_fields.png`)
