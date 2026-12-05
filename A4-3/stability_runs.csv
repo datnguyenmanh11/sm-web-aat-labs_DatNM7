@@ -1,1 +1,11 @@
 run_no,ci_run_url,commit_sha,retries,suite_result,failed_tests,cause,fix
+1,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126318,cc3c118,0,Đúng expected (10/10 test pass),,,
+2,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126484,cc3c118,0,Đúng expected (10/10 test pass),,,
+3,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126446,cc3c118,0,Đúng expected (10/10 test pass),,,
+4,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126431,cc3c118,0,Đúng expected (10/10 test pass),,,
+5,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126497,cc3c118,0,Đúng expected (10/10 test pass),,,
+6,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126378,cc3c118,0,Đúng expected (10/10 test pass),,,
+7,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126442,cc3c118,0,Đúng expected (10/10 test pass),,,
+8,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126461,cc3c118,0,Đúng expected (10/10 test pass),,,
+9,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126511,cc3c118,0,Đúng expected (10/10 test pass),,,
+10,https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/47525202351/job/145690126250,cc3c118,0,Đúng expected (10/10 test pass),,,

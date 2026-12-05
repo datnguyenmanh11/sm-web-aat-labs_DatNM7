@@ -2,3 +2,5 @@ lab,task,start,end,minutes,output_count,output_definition,note
 A4-3,Khảo sát Toolshop (data-test, hành vi) + chọn 10 TC,2026-12-05 16:39,2026-12-05 16:45,6,10,TC được chọn để tự động hóa,Ước lượng
 A4-3,Viết POM + fixture + 10 test (AI gợi ý) + review,2026-12-05 16:45,2026-12-05 16:48,3,10,test Playwright (chưa chạy CI),Ước lượng
 A4-3,Chẩn đoán CI (Cloudflare chặn runner) + dựng Toolshop Docker trên runner + sửa TC-SF12,2026-12-05 16:50,2026-12-05 17:31,41,10,suite 10 TC xanh trên CI (run 47509616757),Theo mốc commit/run GitHub; có thời gian chờ CI
+A4-3,Phân tích stability lần 1 (6/10) + đọc mã nguồn Toolshop + sửa flaky postcode lookup,2026-12-05 20:27,2026-12-05 20:35,8,2,TC sửa flaky (SF12-01/02),Ước lượng
+A4-3,Stability-10x lần 2 (chờ CI) + điền stability_runs/flaky_notes,2026-12-05 20:28,2026-12-05 20:50,22,10,lần chạy toàn suite đúng expected,Theo mốc run GitHub (13:28–13:46 UTC); phần lớn là thời gian chờ CI
