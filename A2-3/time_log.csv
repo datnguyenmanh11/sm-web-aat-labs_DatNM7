@@ -1,1 +1,8 @@
 lab,task,start,end,minutes,output_count,output_definition,note
+A2-3,Sinh condition v1 (5 prompt v1.0: EP/BVA/DT/ST/PW),2026-12-05 15:09:56,2026-12-05 15:10:30,0.6,87,condition ứng viên do AI sinh (chưa review),Ghi tự động bởi notebook (gen_time.csv)
+A2-3,Sinh bổ sung PR-A2-EP v1.1 (REQ chưa có condition),2026-12-05 15:12:35,2026-12-05 15:12:40,0.1,16,condition ứng viên do AI sinh (chưa review),Ghi tự động bởi notebook (gen_time.csv)
+A2-3,Review 103 condition v1 (giữ/sửa/loại),2026-12-05 15:13,2026-12-05 15:27,14,82,condition giữ sau review,ƯỚC LƯỢNG: tính từ lúc nhận phiếu đến lúc gửi lại phiếu đã điền; không bấm giờ trực tiếp
+A2-3,Áp dụng quy tắc loại trùng 1.3 + sửa req_id (trợ lý AI đề xuất; học viên duyệt),2026-12-05 15:27,2026-12-05 15:30,3,82,condition giữ sau review,Ước lượng
+A2-3,Đối chiếu benchmark v1 (Match/Partial/Miss) – trợ lý AI đề xuất,2026-12-05 15:31,2026-12-05 15:33,2,30,condition benchmark đã đối chiếu,Ước lượng
+A2-3,Sinh condition v2 (PR-A2-V2 v2.0),2026-12-05 15:32:29,2026-12-05 15:32:40,0.2,44,condition ứng viên do AI sinh (chưa review),Ghi tự động bởi notebook (gen_time.csv)
+A2-3,Review v2 + duyệt đề xuất (giữ/loại trùng),2026-12-05 15:33,2026-12-05 15:34,1,25,condition v2 giữ sau review,Ước lượng: học viên duyệt đề xuất của trợ lý AI

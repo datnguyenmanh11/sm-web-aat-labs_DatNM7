@@ -1,0 +1,67 @@
+```json
+[
+  {
+    "id": "ST-01",
+    "req_id": "REQ-SF-07",
+    "condition": "Khách hàng đã đăng nhập, có sản phẩm trong giỏ hàng, thực hiện chuyển trạng thái sang Đăng xuất, sau đó thực hiện Đăng nhập lại. Kiểm tra trạng thái giỏ hàng.",
+    "technique": "State transition",
+    "priority": "Thấp",
+    "source_quote": "Giỏ hàng của khách đã đăng nhập được giữ lại khi đăng xuất và đăng nhập lại.",
+    "note": "Kiểm tra sự bảo toàn trạng thái giỏ hàng qua các trạng thái Đăng nhập -> Đăng xuất -> Đăng nhập."
+  },
+  {
+    "id": "ST-02",
+    "req_id": "REQ-SF-10",
+    "condition": "Khách hàng thực hiện chuyển từ bước Giỏ hàng sang bước Đăng nhập khi bước Giỏ hàng chưa hợp lệ. Kiểm tra khả năng chuyển trạng thái.",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Không thể sang bước sau khi bước trước chưa hợp lệ.",
+    "note": "Chuyển trạng thái không hợp lệ: Giỏ hàng chưa hợp lệ -> Đăng nhập."
+  },
+  {
+    "id": "ST-03",
+    "req_id": "REQ-SF-10",
+    "condition": "Khách hàng thực hiện chuyển từ bước Giỏ hàng sang bước Đăng nhập khi bước Giỏ hàng đã hợp lệ. Kiểm tra khả năng chuyển trạng thái.",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Checkout gồm 4 bước theo thứ tự: Giỏ hàng → Đăng nhập → Địa chỉ thanh toán → Phương thức thanh toán.",
+    "note": "Chuyển trạng thái hợp lệ bước 1 sang bước 2."
+  },
+  {
+    "id": "ST-04",
+    "req_id": "REQ-SF-10",
+    "condition": "Khách hàng thực hiện chuyển từ bước Đăng nhập sang bước Địa chỉ thanh toán khi bước Đăng nhập chưa hoàn thành/hợp lệ. Kiểm tra khả năng chuyển trạng thái.",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Không thể sang bước sau khi bước trước chưa hợp lệ.",
+    "note": "Chuyển trạng thái không hợp lệ: Đăng nhập chưa hợp lệ -> Địa chỉ thanh toán."
+  },
+  {
+    "id": "ST-05",
+    "req_id": "REQ-SF-10",
+    "condition": "Khách hàng thực hiện chuyển từ bước Đăng nhập sang bước Địa chỉ thanh toán khi bước Đăng nhập đã hợp lệ. Kiểm tra khả năng chuyển trạng thái.",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Checkout gồm 4 bước theo thứ tự: Giỏ hàng → Đăng nhập → Địa chỉ thanh toán → Phương thức thanh toán.",
+    "note": "Chuyển trạng thái hợp lệ bước 2 sang bước 3."
+  },
+  {
+    "id": "ST-06",
+    "req_id": "REQ-SF-10",
+    "condition": "Khách hàng thực hiện chuyển từ bước Địa chỉ thanh toán sang bước Phương thức thanh toán khi bước Địa chỉ thanh toán chưa hợp lệ (thiếu trường bắt buộc). Kiểm tra khả năng chuyển trạng thái.",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Thiếu một trường bắt buộc → không sang bước 4, hiển thị lỗi tại trường.",
+    "note": "Chuyển trạng thái không hợp lệ: Địa chỉ thanh toán chưa hợp lệ -> Phương thức thanh toán."
+  },
+  {
+    "id": "ST-07",
+    "req_id": "REQ-SF-10",
+    "condition": "Khách hàng thực hiện chuyển từ bước Địa chỉ thanh toán sang bước Phương thức thanh toán khi bước Địa chỉ thanh toán đã hợp lệ (đầy đủ các trường bắt buộc). Kiểm tra khả năng chuyển trạng thái.",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Checkout gồm 4 bước theo thứ tự: Giỏ hàng → Đăng nhập → Địa chỉ thanh toán → Phương thức thanh toán.",
+    "note": "Chuyển trạng thái hợp lệ bước 3 sang bước 4."
+  }
+]
+```

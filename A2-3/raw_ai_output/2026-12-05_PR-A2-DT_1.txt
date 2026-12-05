@@ -1,0 +1,110 @@
+[
+  {
+    "id": "DT-01",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng nội thành, giá trị đơn hàng < 300.000đ, phương án SRS",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": "Phương án theo SRS (ngưỡng 300.000đ). Phí vận chuyển là 25.000đ."
+  },
+  {
+    "id": "DT-02",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng nội thành, giá trị đơn hàng >= 300.000đ, phương án SRS",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": "Phương án theo SRS (ngưỡng 300.000đ). Miễn phí vận chuyển (0đ)."
+  },
+  {
+    "id": "DT-03",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng tỉnh khác, giá trị đơn hàng < 300.000đ, phương án SRS",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": "Phương án theo SRS (ngưỡng 300.000đ). Phí vận chuyển là 35.000đ."
+  },
+  {
+    "id": "DT-04",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng tỉnh khác, giá trị đơn hàng >= 300.000đ, phương án SRS",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": "Phương án theo SRS (ngưỡng 300.000đ). Miễn phí vận chuyển (0đ)."
+  },
+  {
+    "id": "DT-05",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng nội thành, giá trị đơn hàng sau khi giảm giá < 500.000đ, phương án KB-02",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Phương án theo KB-02 (ngưỡng 500.000đ). Phí vận chuyển là 25.000đ."
+  },
+  {
+    "id": "DT-06",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng nội thành, giá trị đơn hàng sau khi giảm giá >= 500.000đ, phương án KB-02",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Phương án theo KB-02 (ngưỡng 500.000đ). Miễn phí vận chuyển (0đ)."
+  },
+  {
+    "id": "DT-07",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng tỉnh khác, giá trị đơn hàng sau khi giảm giá < 500.000đ, phương án KB-02",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Phương án theo KB-02 (ngưỡng 500.000đ). Phí vận chuyển là 35.000đ."
+  },
+  {
+    "id": "DT-08",
+    "req_id": "REQ-SF-15",
+    "condition": "Vùng giao hàng tỉnh khác, giá trị đơn hàng sau khi giảm giá >= 500.000đ, phương án KB-02",
+    "technique": "Decision table",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Phương án theo KB-02 (ngưỡng 500.000đ). Miễn phí vận chuyển (0đ)."
+  },
+  {
+    "id": "DT-09",
+    "req_id": "REQ-SF-21",
+    "condition": "Phương thức thanh toán COD, giá trị đơn hàng <= 5.000.000đ",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "COD: Áp dụng cho đơn có tổng thanh toán tối đa 5.000.000đ.",
+    "note": "Hệ thống chấp nhận phương thức thanh toán COD."
+  },
+  {
+    "id": "DT-10",
+    "req_id": "REQ-SF-21",
+    "condition": "Phương thức thanh toán COD, giá trị đơn hàng > 5.000.000đ",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "COD: Áp dụng cho đơn có tổng thanh toán tối đa 5.000.000đ.",
+    "note": "Hệ thống từ chối hoặc không cho phép chọn phương thức COD."
+  },
+  {
+    "id": "DT-11",
+    "req_id": "REQ-SF-23",
+    "condition": "Phương thức thanh toán Mua trước trả sau, giá trị đơn hàng lớn, kỳ hạn chọn 3 hoặc 6 tháng",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Mua trước trả sau: Chọn số kỳ trả góp 3, 6, 9 hoặc 12 tháng. Áp dụng cho đơn lớn. || kỳ hạn 3 và 6 tháng: lãi suất 0%.",
+    "note": "Áp dụng lãi suất 0% theo KB-03."
+  },
+  {
+    "id": "DT-12",
+    "req_id": "REQ-SF-23",
+    "condition": "Phương thức thanh toán Mua trước trả sau, giá trị đơn hàng lớn, kỳ hạn chọn 9 hoặc 12 tháng",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Mua trước trả sau: Chọn số kỳ trả góp 3, 6, 9 hoặc 12 tháng. Áp dụng cho đơn lớn.",
+    "note": "Áp dụng lãi suất tiêu chuẩn (khác 0%) theo KB-03."
+  }
+]

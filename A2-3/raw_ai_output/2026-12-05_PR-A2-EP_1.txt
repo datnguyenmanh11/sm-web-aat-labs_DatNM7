@@ -1,0 +1,346 @@
+```json
+[
+  {
+    "id": "EP-01",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ hợp lệ thuộc lớp tương đương hợp lệ [1, 10]",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+    "note": "Kiểm tra giá trị hợp lệ (vd: 5). Theo RV-01 có mâu thuẫn về giới hạn tối đa 10 với chính sách mua sỉ >= 20, cần BA làm rõ."
+  },
+  {
+    "id": "EP-02",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ không hợp lệ thuộc lớp tương đương không hợp lệ (< 1)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+    "note": "Kiểm tra giá trị không hợp lệ (vd: 0 hoặc số âm)"
+  },
+  {
+    "id": "EP-03",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ không hợp lệ thuộc lớp tương đương không hợp lệ (> 10 theo phương án SRS)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+    "note": "Phương án SRS: Kiểm tra giá trị > 10 (vd: 11). Mâu thuẫn với REQ-SF-06 (mua sỉ >= 20) theo RV-01."
+  },
+  {
+    "id": "EP-04",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ không hợp lệ thuộc lớp tương đương không hợp lệ (> 20 để áp dụng mua sỉ theo phương án mở rộng từ RV-01)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": "Phương án KB/RV-01: Cho phép nhập số lượng >= 20 để mua sỉ (vd: 20)."
+  },
+  {
+    "id": "EP-05",
+    "req_id": "REQ-SF-06",
+    "condition": "Số lượng sản phẩm cùng loại trong đơn thuộc lớp tương đương hợp lệ để được giảm 5% (≥ 20)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "When số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": "Kiểm tra giá trị cụ thể (vd: 20)."
+  },
+  {
+    "id": "EP-06",
+    "req_id": "REQ-SF-06",
+    "condition": "Số lượng sản phẩm cùng loại trong đơn thuộc lớp tương đương không được giảm 5% (< 20)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "When số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": "Kiểm tra giá trị cụ thể (vd: 19)."
+  },
+  {
+    "id": "EP-07",
+    "req_id": "REQ-SF-12",
+    "condition": "Nhập đầy đủ tất cả các trường bắt buộc của địa chỉ thanh toán thuộc lớp tương đương hợp lệ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Địa chỉ thanh toán bắt buộc: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính.",
+    "note": "Nhập đầy đủ: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính."
+  },
+  {
+    "id": "EP-08",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường bắt buộc 'địa chỉ' trong thông tin thanh toán thuộc lớp tương đương không hợp lệ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thiếu một trường bắt buộc → không sang bước 4, hiển thị lỗi tại trường.",
+    "note": "Bỏ trống trường địa chỉ."
+  },
+  {
+    "id": "EP-09",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường bắt buộc 'thành phố' trong thông tin thanh toán thuộc lớp tương đương không hợp lệ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thiếu một trường bắt buộc → không sang bước 4, hiển thị lỗi tại trường.",
+    "note": "Bỏ trống trường thành phố."
+  },
+  {
+    "id": "EP-10",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường bắt buộc 'tỉnh/bang' trong thông tin thanh toán thuộc lớp tương đương không hợp lệ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thiếu một trường bắt buộc → không sang bước 4, hiển thị lỗi tại trường.",
+    "note": "Bỏ trống trường tỉnh/bang."
+  },
+  {
+    "id": "EP-11",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường bắt buộc 'quốc gia' trong thông tin thanh toán thuộc lớp tương đương không hợp lệ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thiếu một trường bắt buộc → không sang bước 4, hiển thị lỗi tại trường.",
+    "note": "Bỏ trống trường quốc gia."
+  },
+  {
+    "id": "EP-12",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường bắt buộc 'mã bưu chính' trong thông tin thanh toán thuộc lớp tương đương không hợp lệ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thiếu một trường bắt buộc → không sang bước 4, hiển thị lỗi tại trường.",
+    "note": "Bỏ trống trường mã bưu chính."
+  },
+  {
+    "id": "EP-13",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị đơn hàng thuộc lớp tương đương được miễn phí vận chuyển theo phương án SRS (≥ 300.000đ)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": "Phương án SRS: Kiểm tra giá trị đơn hàng >= 300.000đ (vd: 300.000đ). Mâu thuẫn với KB-02 theo RV-04."
+  },
+  {
+    "id": "EP-14",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị đơn hàng thuộc lớp tương đương không được miễn phí vận chuyển theo phương án SRS (< 300.000đ)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": "Phương án SRS: Kiểm tra giá trị đơn hàng < 300.000đ (vd: 299.999đ)."
+  },
+  {
+    "id": "EP-15",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị hàng thuộc lớp tương đương được miễn phí vận chuyển theo phương án KB-02 (≥ 500.000đ sau khi áp dụng mã giảm giá)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Phương án KB-02 (RV-04): Kiểm tra giá trị hàng >= 500.000đ sau giảm giá."
+  },
+  {
+    "id": "EP-16",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị hàng thuộc lớp tương đương không được miễn phí vận chuyển theo phương án KB-02 (< 500.000đ sau khi áp dụng mã giảm giá)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Phương án KB-02 (RV-04): Kiểm tra giá trị hàng < 500.000đ sau giảm giá."
+  },
+  {
+    "id": "EP-17",
+    "req_id": "REQ-SF-20",
+    "condition": "Số tài khoản chuyển khoản thuộc lớp tương đương hợp lệ (chỉ chứa chữ số)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Tên ngân hàng, tên chủ tài khoản, số tài khoản (chỉ chữ số).",
+    "note": "Kiểm tra chuỗi chỉ gồm các chữ số (vd: 123456789)."
+  },
+  {
+    "id": "EP-18",
+    "req_id": "REQ-SF-20",
+    "condition": "Số tài khoản chuyển khoản thuộc lớp tương đương không hợp lệ (chứa ký tự chữ cái hoặc ký tự đặc biệt)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Tên ngân hàng, tên chủ tài khoản, số tài khoản (chỉ chữ số).",
+    "note": "Kiểm tra chuỗi chứa ký tự không phải chữ số (vd: 1234AB@)."
+  },
+  {
+    "id": "EP-19",
+    "req_id": "REQ-SF-21",
+    "condition": "Tổng thanh toán đơn hàng COD thuộc lớp tương đương hợp lệ (tối đa 5.000.000đ)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "COD: áp dụng cho đơn có tổng thanh toán tối đa 5.000.000đ.",
+    "note": "Kiểm tra tổng thanh toán <= 5.000.000đ (vd: 4.999.999đ)."
+  },
+  {
+    "id": "EP-20",
+    "req_id": "REQ-SF-21",
+    "condition": "Tổng thanh toán đơn hàng COD thuộc lớp tương đương không hợp lệ (vượt quá 5.000.000đ)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "COD: áp dụng cho đơn có tổng thanh toán tối đa 5.000.000đ.",
+    "note": "Kiểm tra tổng thanh toán > 5.000.000đ (vd: 5.000.001đ)."
+  },
+  {
+    "id": "EP-21",
+    "req_id": "REQ-SF-22",
+    "condition": "Số thẻ tín dụng thuộc lớp tương đương hợp lệ theo định dạng 0000-0000-0000-0000",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Số thẻ định dạng 0000-0000-0000-0000; ngày hết hạn MM/YYYY và không ở quá khứ; CVV 3–4 chữ số; tên chủ thẻ.",
+    "note": "Kiểm tra định dạng đúng (vd: 1234-5678-9012-3456)."
+  },
+  {
+    "id": "EP-22",
+    "req_id": "REQ-SF-22",
+    "condition": "Số thẻ tín dụng thuộc lớp tương đương không hợp lệ (sai định dạng)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Số thẻ định dạng 0000-0000-0000-0000; ngày hết hạn MM/YYYY và không ở quá khứ; CVV 3–4 chữ số; tên chủ thẻ.",
+    "note": "Kiểm tra định dạng sai (vd: 1234567890123456 hoặc 1234-5678)."
+  },
+  {
+    "id": "EP-23",
+    "req_id": "REQ-SF-22",
+    "condition": "Ngày hết hạn thẻ tín dụng thuộc lớp tương đương hợp lệ (không ở quá khứ, định dạng MM/YYYY)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "ngày hết hạn MM/YYYY và không ở quá khứ",
+    "note": "Kiểm tra ngày ở hiện tại hoặc tương lai (vd: 12/2030)."
+  },
+  {
+    "id": "EP-24",
+    "req_id": "REQ-SF-22",
+    "condition": "Ngày hết hạn thẻ tín dụng thuộc lớp tương đương không hợp lệ (ở quá khứ)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "ngày hết hạn MM/YYYY và không ở quá khứ",
+    "note": "Kiểm tra ngày trong quá khứ (vd: 01/2020)."
+  },
+  {
+    "id": "EP-25",
+    "req_id": "REQ-SF-22",
+    "condition": "Mã CVV thẻ tín dụng thuộc lớp tương đương hợp lệ (3 hoặc 4 chữ số)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "CVV 3–4 chữ số",
+    "note": "Kiểm tra độ dài 3 hoặc 4 chữ số (vd: 123 hoặc 1234)."
+  },
+  {
+    "id": "EP-26",
+    "req_id": "REQ-SF-22",
+    "condition": "Mã CVV thẻ tín dụng thuộc lớp tương đương không hợp lệ (ít hơn 3 hoặc nhiều hơn 4 chữ số)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "CVV 3–4 chữ số",
+    "note": "Kiểm tra độ dài không hợp lệ (vd: 12 hoặc 12345)."
+  },
+  {
+    "id": "EP-27",
+    "req_id": "REQ-SF-23",
+    "condition": "Giá trị đơn hàng mua trước trả sau thuộc lớp tương đương hợp lệ (đơn lớn / từ 3.000.000đ)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Mua trước trả sau | Chọn số kỳ trả góp 3, 6, 9 hoặc 12 tháng. Áp dụng cho đơn lớn. || Mua trước trả sau: áp dụng cho đơn từ 3.000.000đ",
+    "note": "Kiểm tra giá trị đơn hàng >= 3.000.000đ (vd: 3.000.000đ)."
+  },
+  {
+    "id": "EP-28",
+    "req_id": "REQ-SF-23",
+    "condition": "Giá trị đơn hàng mua trước trả sau thuộc lớp tương đương không hợp lệ (dưới 3.000.000đ)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Mua trước trả sau: áp dụng cho đơn từ 3.000.000đ",
+    "note": "Kiểm tra giá trị đơn hàng < 3.000.000đ (vd: 2.999.999đ)."
+  },
+  {
+    "id": "EP-29",
+    "req_id": "REQ-SF-23",
+    "condition": "Số kỳ trả góp mua trước trả sau thuộc lớp tương đương hợp lệ (3, 6, 9 hoặc 12 tháng)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Chọn số kỳ trả góp 3, 6, 9 hoặc 12 tháng.",
+    "note": "Kiểm tra giá trị kỳ hạn thuộc tập hợp {3, 6, 9, 12} (vd: 6 tháng)."
+  },
+  {
+    "id": "EP-30",
+    "req_id": "REQ-SF-23",
+    "condition": "Số kỳ trả góp mua trước trả sau thuộc lớp tương đương không hợp lệ (ngoài các giá trị 3, 6, 9, 12 tháng)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Chọn số kỳ trả góp 3, 6, 9 hoặc 12 tháng.",
+    "note": "Kiểm tra giá trị kỳ hạn không thuộc tập hợp hợp lệ (vd: 4 tháng hoặc 5 tháng)."
+  },
+  {
+    "id": "EP-31",
+    "req_id": "REQ-SF-24",
+    "condition": "Mã thẻ quà tặng thuộc lớp tương đương hợp lệ (độ dài 16 ký tự)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thẻ quà tặng | Mã thẻ quà tặng và mã xác thực. || Thẻ quà tặng: mã gồm 16 ký tự và mã xác thực",
+    "note": "Kiểm tra mã thẻ quà tặng có đúng 16 ký tự."
+  },
+  {
+    "id": "EP-32",
+    "req_id": "REQ-SF-24",
+    "condition": "Mã thẻ quà tặng thuộc lớp tương đương không hợp lệ (khác 16 ký tự)",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thẻ quà tặng: mã gồm 16 ký tự và mã xác thực",
+    "note": "Kiểm tra mã thẻ quà tặng có độ dài khác 16 ký tự (vd: 15 ký tự hoặc 17 ký tự)."
+  },
+  {
+    "id": "EP-33",
+    "req_id": "REQ-SF-32",
+    "condition": "Mật khẩu đăng ký tài khoản thuộc lớp tương đương hợp lệ (tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": "Kiểm tra mật khẩu thỏa mãn toàn bộ các điều kiện (vd: Abcd@123)."
+  },
+  {
+    "id": "EP-34",
+    "req_id": "REQ-SF-32",
+    "condition": "Mật khẩu đăng ký tài khoản thuộc lớp tương đương không hợp lệ (dưới 8 ký tự)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": "Kiểm tra mật khẩu có độ dài < 8 ký tự (vd: Ab@123)."
+  },
+  {
+    "id": "EP-35",
+    "req_id": "REQ-SF-32",
+    "condition": "Mật khẩu đăng ký tài khoản thuộc lớp tương đương không hợp lệ (thiếu chữ hoa)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": "Kiểm tra mật khẩu thiếu ký tự chữ hoa (vd: abcd@123)."
+  },
+  {
+    "id": "EP-36",
+    "req_id": "REQ-SF-32",
+    "condition": "Mật khẩu đăng ký tài khoản thuộc lớp tương đương không hợp lệ (thiếu chữ thường)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": "Kiểm tra mật khẩu thiếu ký tự chữ thường (vd: ABCD@123)."
+  },
+  {
+    "id": "EP-37",
+    "req_id": "REQ-SF-32",
+    "condition": "Mật khẩu đăng ký tài khoản thuộc lớp tương đương không hợp lệ (thiếu chữ số)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": "Kiểm tra mật khẩu thiếu chữ số (vd: Abcdef@x)."
+  },
+  {
+    "id": "EP-38",
+    "req_id": "REQ-SF-32",
+    "condition": "Mật khẩu đăng ký tài khoản thuộc lớp tương đương không hợp lệ (thiếu ký tự đặc biệt)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": "Kiểm tra mật khẩu thiếu ký tự đặc biệt (vd: Abcdef12)."
+  }
+]
+```

@@ -1,0 +1,148 @@
+```json
+[
+  {
+    "id": "EP11-01",
+    "req_id": "REQ-API-01",
+    "condition": "Gửi request gọi API giỏ hàng với dữ liệu hợp lệ (tạo giỏ, thêm/xóa dòng, cập nhật số lượng) theo đúng schema công bố trên Swagger của UAT.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "API giỏ hàng tạo giỏ, thêm/xóa dòng, cập nhật số lượng; phản hồi đúng schema công bố trên Swagger của UAT.",
+    "note": "Lớp tương đương hợp lệ cho API giỏ hàng."
+  },
+  {
+    "id": "EP11-02",
+    "req_id": "REQ-API-01",
+    "condition": "Gửi request gọi API giỏ hàng với dữ liệu không hợp lệ (sai schema so với Swagger của UAT).",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "API giỏ hàng tạo giỏ, thêm/xóa dòng, cập nhật số lượng; phản hồi đúng schema công bố trên Swagger của UAT.",
+    "note": "Lớp tương đương không hợp lệ cho API giỏ hàng."
+  },
+  {
+    "id": "EP11-03",
+    "req_id": "REQ-API-02",
+    "condition": "Gửi request API yêu cầu xác thực nhưng thiếu hoặc sai token, hệ thống trả về mã lỗi 401.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "API yêu cầu xác thực trả 401 khi thiếu/sai token; 403 khi truy cập tài nguyên của người khác.",
+    "note": "Lớp tương đương không hợp lệ (thiếu/sai token)."
+  },
+  {
+    "id": "EP11-04",
+    "req_id": "REQ-API-02",
+    "condition": "Gửi request API sử dụng token hợp lệ nhưng cố gắng truy cập tài nguyên của người dùng khác, hệ thống trả về mã lỗi 403.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "API yêu cầu xác thực trả 401 khi thiếu/sai token; 403 khi truy cập tài nguyên của người khác.",
+    "note": "Lớp tương đương không hợp lệ (truy cập tài nguyên trái phép)."
+  },
+  {
+    "id": "EP11-05",
+    "req_id": "REQ-API-03",
+    "condition": "Gửi request API với dữ liệu không hợp lệ (thiếu trường bắt buộc, sai kiểu dữ liệu, vượt giới hạn), hệ thống trả về mã 4xx kèm thông điệp lỗi và không trả 5xx.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Dữ liệu không hợp lệ (thiếu trường bắt buộc, sai kiểu, vượt giới hạn) trả 4xx kèm thông điệp lỗi, không trả 5xx.",
+    "note": "Lớp tương đương không hợp lệ cho dữ liệu đầu vào API."
+  },
+  {
+    "id": "EP11-06",
+    "req_id": "REQ-API-04",
+    "condition": "Gửi request API hóa đơn sử dụng token của người dùng, hệ thống chỉ trả về danh sách/chi tiết hóa đơn thuộc về người dùng đó.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "API hóa đơn chỉ trả hóa đơn thuộc người dùng của token.",
+    "note": "Lớp tương đương hợp lệ cho truy vấn API hóa đơn."
+  },
+  {
+    "id": "EP11-07",
+    "req_id": "REQ-SF-01",
+    "condition": "Khách ở trang chi tiết sản phẩm còn hàng, chọn số lượng sản phẩm hợp lệ N (ví dụ: N = 3) và bấm 'Thêm vào giỏ'.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Given đang ở trang chi tiết sản phẩm còn hàng, When chọn số lượng N và bấm 'Thêm vào giỏ', Then giỏ có thêm N đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới.",
+    "note": "Lớp tương đương hợp lệ khi thêm sản phẩm vào giỏ."
+  },
+  {
+    "id": "EP11-08",
+    "req_id": "REQ-SF-02",
+    "condition": "Khách thao tác với sản phẩm hiển thị trạng thái 'Hết hàng', nút thêm vào giỏ bị vô hiệu hoặc báo lỗi và giỏ không thay đổi.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Given sản phẩm hiển thị 'Hết hàng', Then nút thêm vào giỏ bị vô hiệu hoặc hệ thống báo lỗi, giỏ không thay đổi.",
+    "note": "Lớp tương đương không hợp lệ (sản phẩm hết hàng)."
+  },
+  {
+    "id": "EP11-09",
+    "req_id": "REQ-SF-04",
+    "condition": "Khách thực hiện thay đổi số lượng của dòng sản phẩm hợp lệ trong giỏ hàng, thành tiền dòng và tổng giỏ được tính lại đúng.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+    "note": "Lớp tương đương hợp lệ cho việc thay đổi số lượng trong giỏ."
+  },
+  {
+    "id": "EP11-10",
+    "req_id": "REQ-SF-04",
+    "condition": "Khách thực hiện xóa một dòng sản phẩm khỏi giỏ hàng, thành tiền dòng và tổng giỏ được cập nhật đúng.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+    "note": "Lớp tương đương hợp lệ cho việc xóa dòng sản phẩm."
+  },
+  {
+    "id": "EP11-11",
+    "req_id": "REQ-SF-05",
+    "condition": "Kiểm tra tính năng hiển thị nhanh của giỏ hàng với thời gian tải trong khoảng cho phép.",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Giỏ hàng hiển thị nhanh.",
+    "note": "Cần BA làm rõ tiêu chí thời gian tải tối đa (RV-02)."
+  },
+  {
+    "id": "EP11-12",
+    "req_id": "REQ-SF-11",
+    "condition": "Khách chưa đăng nhập, khi đang ở bước 2 (Checkout), hệ thống hiển thị form đăng nhập/đăng ký.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Given chưa đăng nhập, When ở bước 2, Then hiển thị form đăng nhập/đăng ký.",
+    "note": "Lớp tương đương hợp lệ (khách chưa đăng nhập tại bước 2)."
+  },
+  {
+    "id": "EP11-13",
+    "req_id": "REQ-SF-14",
+    "condition": "Thanh toán thành công đơn hàng, hệ thống tạo hóa đơn có mã hóa đơn duy nhất và hiển thị thông báo xác nhận thành công.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Then khách thấy thông báo thành công và mã hóa đơn; hóa đơn xuất hiện trong mục Hóa đơn của tài khoản.",
+    "note": "Lớp tương đương hợp lệ cho thanh toán thành công."
+  },
+  {
+    "id": "EP11-14",
+    "req_id": "REQ-SF-16",
+    "condition": "Kiểm tra giao diện thanh toán đảm bảo tính thân thiện với người dùng theo tiêu chuẩn UI/UX.",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Giao diện thanh toán thân thiện với người dùng.",
+    "note": "Cần BA làm rõ tiêu chí/hướng dẫn UI/UX cụ thể (RV-05)."
+  },
+  {
+    "id": "EP11-15",
+    "req_id": "REQ-SF-30",
+    "condition": "Khách hàng đăng nhập vào hệ thống và xem danh sách hóa đơn cũng như chi tiết hóa đơn của chính tài khoản mình.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Khách xem danh sách hóa đơn và chi tiết từng hóa đơn của chính mình.",
+    "note": "Lớp tương đương hợp lệ cho việc xem hóa đơn cá nhân."
+  },
+  {
+    "id": "EP11-16",
+    "req_id": "REQ-SF-31",
+    "condition": "Khách cố gắng truy cập hóa đơn không thuộc về mình bằng cách thay đổi mã hóa đơn trên URL hoặc API, hệ thống trả về lỗi 403 (hoặc hiển thị không có dữ liệu trên UI).",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Khách không được xem hóa đơn của người khác, kể cả khi đổi mã hóa đơn trên URL hoặc API.",
+    "note": "Lớp tương đương không hợp lệ (truy cập trái phép hóa đơn người khác)."
+  }
+]
+```

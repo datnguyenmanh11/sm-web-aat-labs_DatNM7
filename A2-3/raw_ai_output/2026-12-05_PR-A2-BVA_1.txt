@@ -1,0 +1,220 @@
+```json
+[
+  {
+    "id": "BVA-01",
+    "req_id": "REQ-SF-03",
+    "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 0 (ngay ngoài biên dưới)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10)"
+  },
+  {
+    "id": "BVA-02",
+    "req_id": "REQ-SF-03",
+    "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 1 (ngay tại biên dưới)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10)"
+  },
+  {
+    "id": "BVA-03",
+    "req_id": "REQ-SF-03",
+    "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 10 (ngay tại biên trên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10) - Giải quyết mâu thuẫn RV-01 (Phương án 1)"
+  },
+  {
+    "id": "BVA-04",
+    "req_id": "REQ-SF-03",
+    "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 11 (ngay ngoài biên trên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10) - Giải quyết mâu thuẫn RV-01 (Phương án 1)"
+  },
+  {
+    "id": "BVA-05",
+    "req_id": "REQ-SF-03",
+    "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên theo quy tắc mua sỉ: Nhập số lượng 19 (ngay ngoài biên dưới của mua sỉ)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Khi số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": "Theo phương án mở rộng cho mua sỉ - Giải quyết mâu thuẫn RV-01 (Phương án 2)"
+  },
+  {
+    "id": "BVA-06",
+    "req_id": "REQ-SF-03",
+    "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên theo quy tắc mua sỉ: Nhập số lượng 20 (ngay tại biên dưới của mua sỉ)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Khi số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": "Theo phương án mở rộng cho mua sỉ - Giải quyết mâu thuẫn RV-01 (Phương án 2)"
+  },
+  {
+    "id": "BVA-07",
+    "req_id": "REQ-SF-15",
+    "condition": "Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 299.999đ (ngay ngoài biên theo SRS)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "note": "Theo phương án SRS (300.000đ) - Giải quyết mâu thuẫn RV-04 (Phương án 1)"
+  },
+  {
+    "id": "BVA-08",
+    "req_id": "REQ-SF-15",
+    "condition": "Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 300.000đ (ngay tại biên theo SRS)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "note": "Theo phương án SRS (300.000đ) - Giải quyết mâu thuẫn RV-04 (Phương án 1)"
+  },
+  {
+    "id": "BVA-09",
+    "req_id": "REQ-SF-15",
+    "condition": "Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 499.999đ (ngay ngoài biên theo KB-02)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Theo phương án KB-02 (500.000đ) - Giải quyết mâu thuẫn RV-04 (Phương án 2)"
+  },
+  {
+    "id": "BVA-10",
+    "req_id": "REQ-SF-15",
+    "condition": "Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 500.000đ (ngay tại biên theo KB-02)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "Miễn phí vận chuyển: cho đơn có giá trị hàng từ 500.000đ trở lên, tính sau khi áp dụng mã giảm giá.",
+    "note": "Theo phương án KB-02 (500.000đ) - Giải quyết mâu thuẫn RV-04 (Phương án 2)"
+  },
+  {
+    "id": "BVA-11",
+    "req_id": "REQ-SF-21",
+    "condition": "Kiểm tra giới hạn tổng thanh toán cho phương thức COD: Đơn hàng 5.000.000đ (ngay tại biên trên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Áp dụng cho đơn tối đa 5.000.000đ.",
+    "note": ""
+  },
+  {
+    "id": "BVA-12",
+    "req_id": "REQ-SF-21",
+    "condition": "Kiểm tra giới hạn tổng thanh toán cho phương thức COD: Đơn hàng 5.000.001đ (ngay ngoài biên trên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Áp dụng cho đơn tối đa 5.000.000đ.",
+    "note": ""
+  },
+  {
+    "id": "BVA-13",
+    "req_id": "REQ-SF-22",
+    "condition": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 2 chữ số (ngay ngoài biên dưới)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "CVV 3–4 chữ số",
+    "note": ""
+  },
+  {
+    "id": "BVA-14",
+    "req_id": "REQ-SF-22",
+    "condition": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 3 chữ số (ngay tại biên dưới)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "CVV 3–4 chữ số",
+    "note": ""
+  },
+  {
+    "id": "BVA-15",
+    "req_id": "REQ-SF-22",
+    "condition": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 4 chữ số (ngay tại biên trên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "CVV 3–4 chữ số",
+    "note": ""
+  },
+  {
+    "id": "BVA-16",
+    "req_id": "REQ-SF-22",
+    "condition": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 5 chữ số (ngay ngoài biên trên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "CVV 3–4 chữ số",
+    "note": ""
+  },
+  {
+    "id": "BVA-17",
+    "req_id": "REQ-SF-24",
+    "condition": "Kiểm tra độ dài mã thẻ quà tặng: Mã thẻ có 15 ký tự (ngay ngoài biên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "mã gồm 16 ký tự và mã xác thực",
+    "note": ""
+  },
+  {
+    "id": "BVA-18",
+    "req_id": "REQ-SF-24",
+    "condition": "Kiểm tra độ dài mã thẻ quà tặng: Mã thẻ có 16 ký tự (ngay tại biên)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "mã gồm 16 ký tự và mã xác thực",
+    "note": ""
+  },
+  {
+    "id": "BVA-19",
+    "req_id": "REQ-SF-32",
+    "condition": "Kiểm tra độ dài mật khẩu đăng ký: Mật khẩu có 7 ký tự (ngay ngoài biên dưới)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": ""
+  },
+  {
+    "id": "BVA-20",
+    "req_id": "REQ-SF-32",
+    "condition": "Kiểm tra độ dài mật khẩu đăng ký: Mật khẩu có 8 ký tự (ngay tại biên dưới)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "Mật khẩu tối thiểu 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+    "note": ""
+  },
+  {
+    "id": "BVA-21",
+    "req_id": "KB-03",
+    "condition": "Kiểm tra giới hạn giá trị đơn hàng áp dụng Mua trước trả sau: Đơn hàng 2.999.999đ (ngay ngoài biên dưới)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Mua trước trả sau: áp dụng cho đơn từ 3.000.000đ",
+    "note": ""
+  },
+  {
+    "id": "BVA-22",
+    "req_id": "KB-03",
+    "condition": "Kiểm tra giới hạn giá trị đơn hàng áp dụng Mua trước trả sau: Đơn hàng 3.000.000đ (ngay tại biên dưới)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "Mua trước trả sau: áp dụng cho đơn từ 3.000.000đ",
+    "note": ""
+  },
+  {
+    "id": "BVA-23",
+    "req_id": "KB-02",
+    "condition": "Kiểm tra trọng lượng hàng cồng kềnh tính phụ phí: Kiện hàng nặng 30 kg (ngay tại biên)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "đơn có kiện nặng trên 30 kg cộng thêm 100.000đ phụ phí",
+    "note": ""
+  },
+  {
+    "id": "BVA-24",
+    "req_id": "KB-02",
+    "condition": "Kiểm tra trọng lượng hàng cồng kềnh tính phụ phí: Kiện hàng nặng 30.1 kg (ngay ngoài biên trên)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "đơn có kiện nặng trên 30 kg cộng thêm 100.000đ phụ phí",
+    "note": ""
+  }
+]
+```

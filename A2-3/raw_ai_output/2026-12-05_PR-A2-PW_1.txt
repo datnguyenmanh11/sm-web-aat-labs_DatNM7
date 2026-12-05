@@ -1,0 +1,58 @@
+```json
+[
+  {
+    "id": "PW-01",
+    "req_id": "REQ-SF-13",
+    "condition": "Phương thức thanh toán: Chuyển khoản | Trạng thái đăng nhập: Đã đăng nhập | Vùng giao hàng: Nội thành | Mức giá trị đơn: Dưới 300.000đ",
+    "technique": "Pairwise",
+    "priority": "Cao",
+    "source_quote": "Phương thức thanh toán: Chuyển khoản, Thanh toán khi nhận hàng (COD), Thẻ tín dụng, Mua trước trả sau, Thẻ quà tặng.",
+    "note": "Kiểm tra phương thức Chuyển khoản với đơn dưới ngưỡng miễn phí vận chuyển."
+  },
+  {
+    "id": "PW-02",
+    "req_id": "REQ-SF-13",
+    "condition": "Phương thức thanh toán: Thanh toán khi nhận hàng (COD) | Trạng thái đăng nhập: Đã đăng nhập | Vùng giao hàng: Tỉnh khác | Mức giá trị đơn: Từ 300.000đ đến dưới 500.000đ",
+    "technique": "Pairwise",
+    "priority": "Cao",
+    "source_quote": "Phương thức thanh toán: Chuyển khoản, Thanh toán khi nhận hàng (COD), Thẻ tín dụng, Mua trước trả sau, Thẻ quà tặng.",
+    "note": "Theo RV-04 (Mâu thuẫn SRS–KB): Ngưỡng 300.000đ (Áp dụng theo SRS REQ-SF-15)."
+  },
+  {
+    "id": "PW-03",
+    "req_id": "REQ-SF-13",
+    "condition": "Phương thức thanh toán: Thanh toán khi nhận hàng (COD) | Trạng thái đăng nhập: Đã đăng nhập | Vùng giao hàng: Tỉnh khác | Mức giá trị đơn: Từ 300.000đ đến dưới 500.000đ",
+    "technique": "Pairwise",
+    "priority": "Cao",
+    "source_quote": "Phương thức thanh toán: Chuyển khoản, Thanh toán khi nhận hàng (COD), Thẻ tín dụng, Mua trước trả sau, Thẻ quà tặng.",
+    "note": "Theo RV-04 (Mâu thuẫn SRS–KB): Ngưỡng 500.000đ (Áp dụng theo KB-02)."
+  },
+  {
+    "id": "PW-04",
+    "req_id": "REQ-SF-13",
+    "condition": "Phương thức thanh toán: Thẻ tín dụng | Trạng thái đăng nhập: Chưa đăng nhập | Vùng giao hàng: Nội thành | Mức giá trị đơn: Trên 500.000đ",
+    "technique": "Pairwise",
+    "priority": "Cao",
+    "source_quote": "Phương thức thanh toán: Chuyển khoản, Thanh toán khi nhận hàng (COD), Thẻ tín dụng, Mua trước trả sau, Thẻ quà tặng.",
+    "note": "Kiểm tra phương thức Thẻ tín dụng với khách chưa đăng nhập và đơn giá trị cao."
+  },
+  {
+    "id": "PW-05",
+    "req_id": "REQ-SF-13",
+    "condition": "Phương thức thanh toán: Mua trước trả sau | Trạng thái đăng nhập: Chưa đăng nhập | Vùng giao hàng: Tỉnh khác | Mức giá trị đơn: Dưới 300.000đ",
+    "technique": "Pairwise",
+    "priority": "Cao",
+    "source_quote": "Phương thức thanh toán: Chuyển khoản, Thanh toán khi nhận hàng (COD), Thẻ tín dụng, Mua trước trả sau, Thẻ quà tặng.",
+    "note": "Kiểm tra phương thức Mua trước trả sau kết hợp luồng bắt buộc đăng nhập ở bước 2."
+  },
+  {
+    "id": "PW-06",
+    "req_id": "REQ-SF-13",
+    "condition": "Phương thức thanh toán: Thẻ quà tặng | Trạng thái đăng nhập: Đã đăng nhập | Vùng giao hàng: Nội thành | Mức giá trị đơn: Từ 300.000đ đến dưới 500.000đ",
+    "technique": "Pairwise",
+    "priority": "Cao",
+    "source_quote": "Phương thức thanh toán: Chuyển khoản, Thanh toán khi nhận hàng (COD), Thẻ tín dụng, Mua trước trả sau, Thẻ quà tặng.",
+    "note": "Kiểm tra phương thức Thẻ quà tặng với đơn hàng ở mức trung bình."
+  }
+]
+```
