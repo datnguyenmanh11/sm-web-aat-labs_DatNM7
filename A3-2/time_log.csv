@@ -1,1 +1,5 @@
 lab,task,start,end,minutes,output_count,output_definition,note
+A3-2,Chọn 40 condition A2-3 (Cao/Trung bình) + viết ô Colab PR-A3-TC v1.0,2026-12-05 15:47,2026-12-05 15:52,5,40,condition đầu vào,Ước lượng
+A3-2,Sinh TC (PR-A3-TC v1.0; 4 lô × 10),2026-12-05 15:52:20,2026-12-05 15:52:43,0.4,40,TC ứng viên do AI sinh (chưa review),Ghi tự động bởi notebook (gen_time.csv)
+A3-2,Review 40 TC (trợ lý AI đề xuất; học viên duyệt),2026-12-05 15:53,2026-12-05 16:03,10,39,TC giữ/sửa sau review,Ước lượng: mốc theo thời điểm gửi phiếu review và thời điểm học viên duyệt
+A3-2,Áp dụng sửa + test data + traceability + file import,2026-12-05 16:03,2026-12-05 16:10,7,39,TC trong reviewed/T02_Test_Case.csv,Ước lượng

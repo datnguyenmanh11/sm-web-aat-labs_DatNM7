@@ -1,1 +1,41 @@
 tc_id,ai_generated,decision,reason,counts_as_accepted,reviewer,date
+TC-SF03-01,Y,Sửa nhỏ,"Expected chung chung ""thông báo lỗi"" → bổ sung nội dung thông báo giới hạn 1–10; nêu sản phẩm cụ thể",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF03-02,Y,Sửa nhỏ,Như TC-SF03-01 (thông báo giới hạn 1–10); note RV-01 mâu thuẫn SF-03/SF-06,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF03-03,Y,Giữ,"Đúng biên dưới hợp lệ, expected kiểm chứng được",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF03-04,Y,Giữ,Đúng biên trên hợp lệ,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF22-01,Y,Giữ,Đúng BVA CVV 2 chữ số; dữ liệu thẻ giả đúng định dạng,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF22-02,Y,Giữ,Đúng lớp sai định dạng số thẻ,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF22-03,Y,Giữ,Đúng biên CVV 3 chữ số,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF22-04,Y,Giữ,Đúng biên CVV 4 chữ số,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF23-01,Y,Giữ,"Đúng KB-03 (≥3.000.000đ, kỳ 3 tháng, lãi 0%); note ""CỜ trích dẫn"" là note cũ của condition",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF23-02,Y,Giữ,Đúng lớp dưới ngưỡng KB-03 (2.999.999đ),Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF23-03,Y,Sửa nhỏ,"Note sai ""chưa thực thi trên UAT"": BNPL có trên Toolshop; chỉ ngưỡng tiền tệ kiểm ở mức logic",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF15-01,Y,Giữ,"Phương án KB-02 (500.000đ), đã ghi mức thiết kế",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF15-02,Y,Giữ,"Phương án SRS nội thành 25.000đ, đã ghi mức thiết kế",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF15-03,Y,Giữ,Phương án KB-02 tại biên 500.000đ,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF10-01,Y,Sửa lớn,"Precondition/dữ liệu mơ hồ (""giỏ không hợp lệ … tùy quy định"") – không thực thi được",N,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF10-02,Y,Giữ,Đúng luật chuyển bước; dữ liệu @example.com,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF12-01,Y,Giữ,Đúng REQ-SF-12 thiếu Address,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF12-02,Y,Giữ,Đúng REQ-SF-12 thiếu City,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF13-01,Y,Sửa lớn,"Expected trộn phí vận chuyển (chưa có trên UAT, ngoài REQ-SF-13)",N,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF13-02,Y,Sửa lớn,"Expected ""áp dụng đúng quy tắc"" không kiểm chứng được + trộn phí vận chuyển",N,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF32-01,Y,Giữ,Đúng biên 7 ký tự (đủ các loại ký tự khác),Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF32-02,Y,Giữ,Đúng lớp thiếu chữ hoa,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF20-01,Y,Giữ,Đúng lớp số tài khoản có chữ/ký tự đặc biệt,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF20-02,Y,Giữ,Đúng lớp chỉ chữ số,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF21-01,Y,Giữ,Đúng biên 5.000.000đ COD,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF21-02,Y,Loại,"Trùng TC-SF21-01: cùng REQ, cùng lớp hợp lệ ≤5.000.000đ (duplicate rule 1.3)",N,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF24-01,Y,Giữ,Đúng biên 15 ký tự,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF24-02,Y,Sửa nhỏ,"Dữ liệu 15 ký tự trùng TC-SF24-01 → đổi sang 17 ký tự (giữ bước, expected)",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF04-01,Y,Giữ,Đúng REQ-SF-04 (cập nhật thành tiền + tổng),Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF04-02,Y,Sửa nhỏ,"Dữ liệu ""Remove item / Delete all"" mơ hồ → ghi rõ bấm nút X xóa dòng duy nhất",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF01-01,Y,Giữ,Đúng REQ-SF-01,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF02-01,Y,Giữ,Đúng REQ-SF-02 (sản phẩm Out of stock),Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF11-01,Y,Giữ,Đúng REQ-SF-11,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF14-01,Y,Sửa nhỏ,"Dữ liệu ""thông tin hợp lệ"" chung chung → ghi cụ thể (Cash on Delivery, địa chỉ hư cấu)",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF30-01,Y,Giữ,Đúng REQ-SF-30,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF31-01,Y,Giữ,"Đúng oracle 403 / UI không hiển thị (REQ-SF-31, 1.6)",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF06-01,Y,Sửa nhỏ,"Note ""mua sỉ chưa có trên UAT"" không có căn cứ (bảng ánh xạ không nêu) → sửa note: mâu thuẫn SF-03 (tối đa 10) – RV-01",Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-SF06-02,Y,Sửa nhỏ,Như TC-SF06-01,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-API02-01,Y,Giữ,Đúng 401 khi thiếu/sai token,Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05
+TC-NF01-01,Y,Giữ,Đúng REQ-NF-01 (4 số cuối),Y,"DatNM7 (Claude đề xuất, học viên duyệt)",2026-12-05

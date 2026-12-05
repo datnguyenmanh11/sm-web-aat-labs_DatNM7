@@ -1,0 +1,122 @@
+[
+  {
+    "condition_id": "v1-BVA-01",
+    "req_id": "REQ-SF-03",
+    "title": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 0",
+    "priority": "Cao",
+    "precondition": "Đang ở trang chi tiết sản phẩm còn hàng",
+    "steps": "1. Chọn số lượng sản phẩm là 0 tại trường quantity.\n2. Bấm \"Thêm vào giỏ\".",
+    "test_data": "quantity: 0",
+    "expected": "Hệ thống không chấp nhận và hiển thị thông báo lỗi.",
+    "technique": "BVA",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10)"
+  },
+  {
+    "condition_id": "v1-BVA-04",
+    "req_id": "REQ-SF-03",
+    "title": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 11",
+    "priority": "Cao",
+    "precondition": "Đang ở trang chi tiết sản phẩm còn hàng",
+    "steps": "1. Chọn số lượng sản phẩm là 11 tại trường quantity.\n2. Bấm \"Thêm vào giỏ\".",
+    "test_data": "quantity: 11",
+    "expected": "Hệ thống không chấp nhận và hiển thị thông báo lỗi.",
+    "technique": "BVA",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10) - Giải quyết mâu thuẫn RV-01 (Phương án 1)"
+  },
+  {
+    "condition_id": "v1-BVA-02",
+    "req_id": "REQ-SF-03",
+    "title": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 1",
+    "priority": "Cao",
+    "precondition": "Đang ở trang chi tiết sản phẩm còn hàng",
+    "steps": "1. Chọn số lượng sản phẩm là 1 tại trường quantity.\n2. Bấm \"Thêm vào giỏ\".",
+    "test_data": "quantity: 1",
+    "expected": "Giỏ có thêm 1 đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới.",
+    "technique": "BVA",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10); GỢI Ý TRÙNG với v1-EP-02"
+  },
+  {
+    "condition_id": "v1-BVA-03",
+    "req_id": "REQ-SF-03",
+    "title": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 10",
+    "priority": "Cao",
+    "precondition": "Đang ở trang chi tiết sản phẩm còn hàng",
+    "steps": "1. Chọn số lượng sản phẩm là 10 tại trường quantity.\n2. Bấm \"Thêm vào giỏ\".",
+    "test_data": "quantity: 10",
+    "expected": "Giỏ có thêm 10 đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới.",
+    "technique": "BVA",
+    "note": "Theo phương án REQ-SF-03 (tối đa 10) - Giải quyết mâu thuẫn RV-01 (Phương án 1); GỢI Ý TRÙNG với v1-EP-03"
+  },
+  {
+    "condition_id": "v1-BVA-13",
+    "req_id": "REQ-SF-22",
+    "title": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 2 chữ số",
+    "priority": "Cao",
+    "precondition": "Đang ở bước phương thức thanh toán Credit Card",
+    "steps": "1. Nhập thông tin thẻ tín dụng hợp lệ.\n2. Nhập mã CVV có 2 chữ số.\n3. Bấm thanh toán.",
+    "test_data": "Card number: 4532-0000-0000-0000, Expiration date: 12/2028, CVV: 12, Cardholder name: John Smith",
+    "expected": "Hệ thống hiển thị lỗi do CVV không đạt độ dài 3-4 chữ số.",
+    "technique": "BVA",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-EP-22",
+    "req_id": "REQ-SF-22",
+    "title": "Số thẻ tín dụng thuộc lớp tương đương không hợp lệ (sai định dạng)",
+    "priority": "Cao",
+    "precondition": "Đang ở bước phương thức thanh toán Credit Card",
+    "steps": "1. Nhập số thẻ tín dụng sai định dạng.\n2. Nhập đầy đủ các trường hợp lệ khác (Expiration date, CVV, Cardholder name).\n3. Bấm thanh toán.",
+    "test_data": "Card number: 1234567890123456, Expiration date: 12/2028, CVV: 123, Cardholder name: John Smith",
+    "expected": "Hệ thống hiển thị lỗi định dạng số thẻ tín dụng không đúng 0000-0000-0000-0000.",
+    "technique": "EP",
+    "note": "Kiểm tra định dạng sai (vd: 1234567890123456 hoặc 1234-5678)."
+  },
+  {
+    "condition_id": "v1-BVA-14",
+    "req_id": "REQ-SF-22",
+    "title": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 3 chữ số",
+    "priority": "Cao",
+    "precondition": "Đang ở bước phương thức thanh toán Credit Card",
+    "steps": "1. Nhập thông tin thẻ tín dụng hợp lệ.\n2. Nhập mã CVV có 3 chữ số.\n3. Bấm thanh toán.",
+    "test_data": "Card number: 4532-0000-0000-0000, Expiration date: 12/2028, CVV: 123, Cardholder name: John Smith",
+    "expected": "Hệ thống chấp nhận mã CVV và tiến hành xử lý thanh toán thành công.",
+    "technique": "BVA",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-BVA-15",
+    "req_id": "REQ-SF-22",
+    "title": "Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 4 chữ số",
+    "priority": "Cao",
+    "precondition": "Đang ở bước phương thức thanh toán Credit Card",
+    "steps": "1. Nhập thông tin thẻ tín dụng hợp lệ.\n2. Nhập mã CVV có 4 chữ số.\n3. Bấm thanh toán.",
+    "test_data": "Card number: 4532-0000-0000-0000, Expiration date: 12/2028, CVV: 1234, Cardholder name: John Smith",
+    "expected": "Hệ thống chấp nhận mã CVV và tiến hành xử lý thanh toán thành công.",
+    "technique": "BVA",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-DT-11",
+    "req_id": "REQ-SF-23",
+    "title": "Phương thức thanh toán Mua trước trả sau với đơn hàng lớn và kỳ hạn 3 hoặc 6 tháng",
+    "priority": "Cao",
+    "precondition": "Giỏ hàng có tổng giá trị từ 3.000.000đ trở lên, đã đăng nhập và đến bước phương thức thanh toán",
+    "steps": "1. Chọn phương thức Buy Now Pay Later.\n2. Chọn kỳ hạn trả góp 3 hoặc 6 tháng.\n3. Bấm hoàn tất thanh toán.",
+    "test_data": "Cart total: 3.500.000đ, Installment period: 3 months",
+    "expected": "Hệ thống áp dụng lãi suất 0% và tạo hóa đơn thành công với mã hóa đơn duy nhất.",
+    "technique": "Decision table",
+    "note": "Áp dụng lãi suất 0% theo KB-03.; CỜ: trích dẫn không có nguyên văn; Partial v1 TC-23: gộp kỳ hạn 3+6, 9+12; chưa tách từng kỳ"
+  },
+  {
+    "condition_id": "v1-EP-28",
+    "req_id": "REQ-SF-23",
+    "title": "Giá trị đơn hàng mua trước trả sau dưới 3.000.000đ",
+    "priority": "Cao",
+    "precondition": "Giỏ hàng có tổng giá trị dưới 3.000.000đ, đã đăng nhập và đến bước phương thức thanh toán",
+    "steps": "1. Chọn phương thức Buy Now Pay Later.\n2. Chọn kỳ hạn trả góp.\n3. Bấm hoàn tất thanh toán.",
+    "test_data": "Cart total: 2.999.999đ, Installment period: 3 months",
+    "expected": "Hệ thống không cho phép áp dụng phương thức Mua trước trả sau và hiển thị thông báo lỗi/không hợp lệ do giá trị đơn hàng chưa đạt mức tối thiểu.",
+    "technique": "EP",
+    "note": "Kiểm tra giá trị đơn hàng < 3.000.000đ (vd: 2.999.999đ).; GỢI Ý TRÙNG với v1-EP-27; Partial v1 TC-23: gộp kỳ hạn 3+6, 9+12; chưa tách từng kỳ"
+  }
+]

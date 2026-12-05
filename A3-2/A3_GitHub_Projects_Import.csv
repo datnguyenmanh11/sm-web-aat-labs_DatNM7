@@ -1,1 +1,40 @@
 title,tc_id,req_id,priority,status
+TC-SF03-01 Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 0,TC-SF03-01,REQ-SF-03,Cao,Todo
+TC-SF03-02 Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 11,TC-SF03-02,REQ-SF-03,Cao,Todo
+TC-SF03-03 Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 1,TC-SF03-03,REQ-SF-03,Cao,Todo
+TC-SF03-04 Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 10,TC-SF03-04,REQ-SF-03,Cao,Todo
+TC-SF22-01 Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 2 chữ số,TC-SF22-01,REQ-SF-22,Cao,Todo
+TC-SF22-02 Số thẻ tín dụng thuộc lớp tương đương không hợp lệ (sai định dạng),TC-SF22-02,REQ-SF-22,Cao,Todo
+TC-SF22-03 Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 3 chữ số,TC-SF22-03,REQ-SF-22,Cao,Todo
+TC-SF22-04 Kiểm tra độ dài CVV của thẻ tín dụng: CVV có 4 chữ số,TC-SF22-04,REQ-SF-22,Cao,Todo
+TC-SF23-01 Phương thức thanh toán Mua trước trả sau với đơn hàng lớn và kỳ hạn 3 hoặc 6 tháng,TC-SF23-01,REQ-SF-23,Cao,Todo
+TC-SF23-02 Giá trị đơn hàng mua trước trả sau dưới 3.000.000đ,TC-SF23-02,REQ-SF-23,Cao,Todo
+TC-SF23-03 Kiểm tra đơn hàng ngay trên ngưỡng tối thiểu mua trước trả sau theo KB-03: 3.000.001đ,TC-SF23-03,REQ-SF-23,Cao,Todo
+TC-SF15-01 Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 499.999đ (ngay ngoài biên theo KB-02),TC-SF15-01,REQ-SF-15,Trung bình,Todo
+"TC-SF15-02 Vùng giao hàng nội thành, giá trị đơn hàng < 300.000đ, phương án SRS",TC-SF15-02,REQ-SF-15,Trung bình,Todo
+TC-SF15-03 Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 500.000đ (ngay tại biên theo KB-02),TC-SF15-03,REQ-SF-15,Trung bình,Todo
+TC-SF10-01 Chặn chuyển từ bước Giỏ hàng sang bước Đăng nhập khi giỏ chưa hợp lệ (SL=11),TC-SF10-01,REQ-SF-10,Cao,Todo
+TC-SF10-02 Chuyển từ bước Đăng nhập sang bước Địa chỉ thanh toán khi bước Đăng nhập chưa hoàn thành/hợp lệ,TC-SF10-02,REQ-SF-10,Cao,Todo
+TC-SF12-01 Thiếu trường bắt buộc 'địa chỉ' trong thông tin thanh toán,TC-SF12-01,REQ-SF-12,Cao,Todo
+TC-SF12-02 Thiếu trường bắt buộc 'thành phố' trong thông tin thanh toán,TC-SF12-02,REQ-SF-12,Cao,Todo
+"TC-SF13-01 Phương thức thanh toán Chuyển khoản với tài khoản đã đăng nhập, nội thành, đơn dưới 300.000đ",TC-SF13-01,REQ-SF-13,Cao,Todo
+"TC-SF13-02 Phương thức thanh toán COD với tài khoản đã đăng nhập, tỉnh khác, đơn từ 300.000đ đến dưới 500.000đ",TC-SF13-02,REQ-SF-13,Cao,Todo
+TC-SF32-01 Kiểm tra mật khẩu đăng ký có 7 ký tự (ngay ngoài biên dưới),TC-SF32-01,REQ-SF-32,Trung bình,Todo
+TC-SF32-02 Kiểm tra mật khẩu đăng ký thiếu ký tự chữ hoa,TC-SF32-02,REQ-SF-32,Trung bình,Todo
+TC-SF20-01 Kiểm tra số tài khoản chuyển khoản chứa ký tự chữ cái hoặc ký tự đặc biệt,TC-SF20-01,REQ-SF-20,Cao,Todo
+TC-SF20-02 Kiểm tra số tài khoản chuyển khoản chỉ chứa chữ số,TC-SF20-02,REQ-SF-20,Cao,Todo
+TC-SF21-01 Kiểm tra giới hạn tổng thanh toán cho phương thức COD với đơn hàng đúng biên trên 5.000.000đ,TC-SF21-01,REQ-SF-21,Cao,Todo
+TC-SF24-01 Kiểm tra độ dài mã thẻ quà tặng có 15 ký tự (ngay ngoài biên),TC-SF24-01,REQ-SF-24,Cao,Todo
+TC-SF24-02 Kiểm tra mã thẻ quà tặng có độ dài khác 16 ký tự,TC-SF24-02,REQ-SF-24,Cao,Todo
+TC-SF04-01 Thay đổi số lượng sản phẩm hợp lệ trong giỏ hàng,TC-SF04-01,REQ-SF-04,Cao,Todo
+TC-SF04-02 Thao tác xóa toàn bộ sản phẩm đưa giỏ hàng về trạng thái rỗng,TC-SF04-02,REQ-SF-04,Cao,Todo
+TC-SF01-01 Thêm sản phẩm còn hàng vào giỏ với số lượng hợp lệ,TC-SF01-01,REQ-SF-01,Cao,Todo
+TC-SF02-01 Thao tác thêm sản phẩm hết hàng vào giỏ,TC-SF02-01,REQ-SF-02,Cao,Todo
+TC-SF11-01 Kiểm tra hiển thị form đăng nhập/đăng ký tại bước 2 khi chưa đăng nhập,TC-SF11-01,REQ-SF-11,Cao,Todo
+TC-SF14-01 Thanh toán đơn hàng thành công tạo mã hóa đơn và thông báo,TC-SF14-01,REQ-SF-14,Cao,Todo
+TC-SF30-01 Khách hàng xem danh sách và chi tiết hóa đơn cá nhân,TC-SF30-01,REQ-SF-30,Cao,Todo
+TC-SF31-01 Cố gắng truy cập hóa đơn của người khác qua URL hoặc API,TC-SF31-01,REQ-SF-31,Cao,Todo
+TC-SF06-01 Kiểm tra số lượng sản phẩm trong giỏ dưới biên mua sỉ (19 sản phẩm),TC-SF06-01,REQ-SF-06,Cao,Todo
+TC-SF06-02 Kiểm tra số lượng sản phẩm trong giỏ tại biên mua sỉ (20 sản phẩm),TC-SF06-02,REQ-SF-06,Cao,Todo
+TC-API02-01 Gửi request API xác thực với token thiếu hoặc sai,TC-API02-01,REQ-API-02,Cao,Todo
+TC-NF01-01 Kiểm tra màn hình xác nhận thanh toán thẻ tín dụng chỉ hiển thị 4 số cuối,TC-NF01-01,REQ-NF-01,Trung bình,Todo

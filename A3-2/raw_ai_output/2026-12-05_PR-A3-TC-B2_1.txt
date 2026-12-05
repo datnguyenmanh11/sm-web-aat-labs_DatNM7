@@ -1,0 +1,124 @@
+```json
+[
+  {
+    "condition_id": "v2-V2-28",
+    "req_id": "REQ-SF-23",
+    "title": "Kiểm tra đơn hàng ngay trên ngưỡng tối thiểu mua trước trả sau theo KB-03: 3.000.001đ",
+    "priority": "Cao",
+    "precondition": "Đăng nhập với tài khoản customer.1@example.com, giỏ hàng có tổng giá trị là 3.000.001đ.",
+    "steps": "1. Vào trang Cart. 2. Tiến hành Checkout đến bước phương thức thanh toán. 3. Chọn phương thức 'Buy Now Pay Later'. 4. Chọn kỳ hạn trả góp. 5. Bấm nút hoàn tất thanh toán.",
+    "test_data": "Giá trị đơn hàng: 3.000.001đ, Kỳ hạn: 3 tháng",
+    "expected": "Hệ thống chấp nhận phương thức Mua trước trả sau cho đơn hàng từ 3.000.000đ trở lên.",
+    "technique": "BVA",
+    "note": "SRS thiếu điều kiện giá trị đơn tối thiểu, nhưng KB-03 quy định từ 3.000.000đ. Kiểm thử mức thiết kế – chưa thực thi trên UAT."
+  },
+  {
+    "condition_id": "v1-BVA-09",
+    "req_id": "REQ-SF-15",
+    "title": "Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 499.999đ (ngay ngoài biên theo KB-02)",
+    "priority": "Trung bình",
+    "precondition": "Đăng nhập với tài khoản customer.2@example.com, giỏ hàng có tổng giá trị sản phẩm là 499.999đ.",
+    "steps": "1. Vào trang Cart. 2. Tiến hành Checkout đến bước xác nhận đơn hàng.",
+    "test_data": "Tổng giá trị sản phẩm: 499.999đ",
+    "expected": "Hiển thị phí vận chuyển đầy đủ (không được miễn phí vận chuyển theo KB-02)",
+    "technique": "BVA",
+    "note": "Theo phương án KB-02 (500.000đ) - Giải quyết mâu thuẫn RV-04 (Phương án 2). Kiểm thử mức thiết kế – chưa thực thi trên UAT."
+  },
+  {
+    "condition_id": "v1-DT-01",
+    "req_id": "REQ-SF-15",
+    "title": "Vùng giao hàng nội thành, giá trị đơn hàng < 300.000đ, phương án SRS",
+    "priority": "Trung bình",
+    "precondition": "Đăng nhập với tài khoản customer.3@example.com, giỏ hàng có tổng giá trị 250.000đ.",
+    "steps": "1. Vào trang Cart. 2. Tiến hành Checkout đến bước Billing address chọn địa chỉ nội thành. 3. Xem bước xác nhận.",
+    "test_data": "Địa chỉ nội thành Hà Nội, giá trị đơn: 250.000đ",
+    "expected": "Hiển thị phí vận chuyển 25.000đ nội thành ở bước xác nhận.",
+    "technique": "Decision table",
+    "note": "Phương án theo SRS (ngưỡng 300.000đ). Phí vận chuyển là 25.000đ. Kiểm thử mức thiết kế – chưa thực thi trên UAT."
+  },
+  {
+    "condition_id": "v1-BVA-10",
+    "req_id": "REQ-SF-15",
+    "title": "Kiểm tra ngưỡng giá trị đơn hàng miễn phí vận chuyển: Đơn hàng có giá trị 500.000đ (ngay tại biên theo KB-02)",
+    "priority": "Trung bình",
+    "precondition": "Đăng nhập với tài khoản customer.4@example.com, giỏ hàng có tổng giá trị sản phẩm là 500.000đ.",
+    "steps": "1. Vào trang Cart. 2. Tiến hành Checkout đến bước xác nhận đơn hàng.",
+    "test_data": "Tổng giá trị sản phẩm: 500.000đ",
+    "expected": "Hiển thị phí vận chuyển là 0đ (miễn phí vận chuyển theo KB-02)",
+    "technique": "BVA",
+    "note": "Theo phương án KB-02 (500.000đ) - Giải quyết mâu thuẫn RV-04 (Phương án 2). Kiểm thử mức thiết kế – chưa thực thi trên UAT."
+  },
+  {
+    "condition_id": "v1-ST-02",
+    "req_id": "REQ-SF-10",
+    "title": "Chuyển từ bước Giỏ hàng sang bước Đăng nhập khi Giỏ hàng chưa hợp lệ",
+    "priority": "Cao",
+    "precondition": "Chưa đăng nhập, giỏ hàng không hợp lệ (ví dụ chứa sản phẩm vượt quá số lượng cho phép hoặc giỏ trống không có sản phẩm hợp lệ tùy quy định bước)",
+    "steps": "1. Truy cập giỏ hàng ở trạng thái chưa hợp lệ. 2. Cố gắng bấm nút sang bước Đăng nhập.",
+    "test_data": "Giỏ hàng chứa số lượng không hợp lệ",
+    "expected": "Không thể sang bước sau khi bước trước chưa hợp lệ. Hệ thống chặn và giữ nguyên ở bước Giỏ hàng.",
+    "technique": "State transition",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-ST-04",
+    "req_id": "REQ-SF-10",
+    "title": "Chuyển từ bước Đăng nhập sang bước Địa chỉ thanh toán khi bước Đăng nhập chưa hoàn thành/hợp lệ",
+    "priority": "Cao",
+    "precondition": "Chưa đăng nhập, đang ở bước Đăng nhập trong quá trình Checkout.",
+    "steps": "1. Bỏ trống form đăng nhập hoặc nhập sai thông tin. 2. Cố gắng bấm nút tiếp tục sang bước Billing address.",
+    "test_data": "Email: invalid.user@example.com, Password: wrongpassword",
+    "expected": "Không thể sang bước sau khi bước trước chưa hợp lệ. Hệ thống hiển thị lỗi đăng nhập và không chuyển sang bước Địa chỉ thanh toán.",
+    "technique": "State transition",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-EP-08",
+    "req_id": "REQ-SF-12",
+    "title": "Thiếu trường bắt buộc 'địa chỉ' trong thông tin thanh toán",
+    "priority": "Cao",
+    "precondition": "Đăng nhập với tài khoản customer.5@example.com, giỏ hàng có sản phẩm, đang ở bước Billing address.",
+    "steps": "1. Bỏ trống trường Address. 2. Điền đầy đủ City, State, Country, Postal code. 3. Bấm nút tiếp tục.",
+    "test_data": "Address: [Bỏ trống], City: Hanoi, State: Hanoi, Country: Vietnam, Postal code: 100000",
+    "expected": "Không sang bước 4, hiển thị lỗi tại trường địa chỉ.",
+    "technique": "EP",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-EP-09",
+    "req_id": "REQ-SF-12",
+    "title": "Thiếu trường bắt buộc 'thành phố' trong thông tin thanh toán",
+    "priority": "Cao",
+    "precondition": "Đăng nhập với tài khoản customer.6@example.com, giỏ hàng có sản phẩm, đang ở bước Billing address.",
+    "steps": "1. Điền trường Address. 2. Bỏ trống trường City. 3. Điền State, Country, Postal code. 4. Bấm nút tiếp tục.",
+    "test_data": "Address: 123 Test Street, City: [Bỏ trống], State: Hanoi, Country: Vietnam, Postal code: 100000",
+    "expected": "Không sang bước 4, hiển thị lỗi tại trường thành phố.",
+    "technique": "EP",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-PW-01",
+    "req_id": "REQ-SF-13",
+    "title": "Phương thức thanh toán Chuyển khoản với tài khoản đã đăng nhập, nội thành, đơn dưới 300.000đ",
+    "priority": "Cao",
+    "precondition": "Đăng nhập với tài khoản customer.7@example.com, giỏ hàng có giá trị 150.000đ.",
+    "steps": "1. Vào Cart và tiến hành Checkout qua các bước. 2. Tại bước Billing address, chọn địa chỉ nội thành. 3. Tại bước phương thức thanh toán, chọn 'Bank Transfer'.",
+    "test_data": "Payment method: Bank Transfer, Address: 12 Nguyễn Trãi, Nội thành, Order value: 150.000đ",
+    "expected": "Hiển thị đúng các trường của Chuyển khoản (Tên ngân hàng, tên chủ tài khoản, số tài khoản) và hiển thị phí vận chuyển nội thành.",
+    "technique": "Pairwise",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-PW-02",
+    "req_id": "REQ-SF-13",
+    "title": "Phương thức thanh toán COD với tài khoản đã đăng nhập, tỉnh khác, đơn từ 300.000đ đến dưới 500.000đ",
+    "priority": "Cao",
+    "precondition": "Đăng nhập với tài khoản customer.8@example.com, giỏ hàng có giá trị 350.000đ.",
+    "steps": "1. Vào Cart và tiến hành Checkout qua các bước. 2. Tại bước Billing address, chọn địa chỉ tỉnh khác. 3. Tại bước phương thức thanh toán, chọn 'Cash on Delivery'.",
+    "test_data": "Payment method: Cash on Delivery, Address: 456 Le Duan, Da Nang, Order value: 350.000đ",
+    "expected": "Phương thức COD không yêu cầu thêm trường dữ liệu, hiển thị phí vận chuyển tỉnh khác và áp dụng đúng quy tắc.",
+    "technique": "Pairwise",
+    "note": "Theo RV-04 (Mâu thuẫn SRS–KB): Ngưỡng 300.000đ (Áp dụng theo SRS REQ-SF-15)."
+  }
+]
+```

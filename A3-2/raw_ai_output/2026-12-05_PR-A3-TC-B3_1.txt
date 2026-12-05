@@ -1,0 +1,124 @@
+```json
+[
+  {
+    "condition_id": "v1-BVA-19",
+    "req_id": "REQ-SF-32",
+    "title": "Kiểm tra mật khẩu đăng ký có 7 ký tự (ngay ngoài biên dưới)",
+    "priority": "Trung bình",
+    "precondition": "Chưa đăng nhập, đang ở trang đăng ký tài khoản (Register).",
+    "steps": "1. Nhập vào trường Password giá trị 7 ký tự hợp lệ có chứa chữ hoa, chữ thường, chữ số và ký tự đặc biệt.\n2. Điền đầy đủ các thông tin bắt buộc khác.\n3. Bấm nút Register.",
+    "test_data": "Password: Abc@127",
+    "expected": "Hệ thống hiển thị thông báo lỗi quy tắc mật khẩu và không cho phép đăng ký thành công do mật khẩu không đạt tối thiểu 8 ký tự.",
+    "technique": "BVA",
+    "note": ""
+  },
+  {
+    "condition_id": "v1-EP-35",
+    "req_id": "REQ-SF-32",
+    "title": "Kiểm tra mật khẩu đăng ký thiếu ký tự chữ hoa",
+    "priority": "Trung bình",
+    "precondition": "Chưa đăng nhập, đang ở trang đăng ký tài khoản (Register).",
+    "steps": "1. Nhập vào trường Password giá trị có đủ độ dài, chữ thường, chữ số, ký tự đặc biệt nhưng hoàn toàn thiếu chữ hoa.\n2. Điền đầy đủ các thông tin bắt buộc khác.\n3. Bấm nút Register.",
+    "test_data": "Password: abcd@123",
+    "expected": "Hệ thống không cho phép đăng ký, hiển thị quy tắc yêu cầu mật khẩu phải có chữ hoa.",
+    "technique": "EP",
+    "note": "Kiểm tra mật khẩu thiếu ký tự chữ hoa (vd: abcd@123)."
+  },
+  {
+    "condition_id": "v1-EP-18",
+    "req_id": "REQ-SF-20",
+    "title": "Kiểm tra số tài khoản chuyển khoản chứa ký tự chữ cái hoặc ký tự đặc biệt",
+    "priority": "Cao",
+    "precondition": "Đã đăng nhập, đang ở bước thanh toán (Checkout) và đã chọn phương thức thanh toán là Bank Transfer.",
+    "steps": "1. Nhập thông tin tên ngân hàng và tên chủ tài khoản.\n2. Nhập vào trường số tài khoản giá trị chứa chữ cái hoặc ký tự đặc biệt.\n3. Bấm nút tiếp theo để hoàn tất thanh toán.",
+    "test_data": "Account number: 1234AB@",
+    "expected": "Hệ thống không chấp nhận dữ liệu, hiển thị thông báo lỗi tại trường số tài khoản do chỉ cho phép chữ số.",
+    "technique": "EP",
+    "note": "Kiểm tra chuỗi chứa ký tự không phải chữ số (vd: 1234AB@)."
+  },
+  {
+    "condition_id": "v1-EP-17",
+    "req_id": "REQ-SF-20",
+    "title": "Kiểm tra số tài khoản chuyển khoản chỉ chứa chữ số",
+    "priority": "Cao",
+    "precondition": "Đã đăng nhập, đang ở bước thanh toán (Checkout) và đã chọn phương thức thanh toán là Bank Transfer.",
+    "steps": "1. Nhập thông tin tên ngân hàng và tên chủ tài khoản.\n2. Nhập vào trường số tài khoản giá trị chỉ gồm các chữ số hợp lệ.\n3. Hoàn tất các bước thanh toán và bấm xác nhận.",
+    "test_data": "Account number: 123456789",
+    "expected": "Hệ thống chấp nhận số tài khoản hợp lệ, tiến hành xử lý thanh toán thành công và tạo hóa đơn.",
+    "technique": "EP",
+    "note": "Kiểm tra chuỗi chỉ gồm các chữ số (vd: 123456789)."
+  },
+  {
+    "condition_id": "v1-BVA-11",
+    "req_id": "REQ-SF-21",
+    "title": "Kiểm tra giới hạn tổng thanh toán cho phương thức COD với đơn hàng đúng biên trên 5.000.000đ",
+    "priority": "Cao",
+    "precondition": "Đã đăng nhập, giỏ hàng có tổng giá trị chính xác 5.000.000đ, đang ở bước chọn phương thức thanh toán.",
+    "steps": "1. Chọn phương thức thanh toán Cash on Delivery (COD).\n2. Bấm xác nhận đặt hàng.",
+    "test_data": "Order total: 5.000.000đ",
+    "expected": "Hệ thống cho phép chọn và xử lý thành công phương thức COD vì nằm trong giới hạn tối đa 5.000.000đ.",
+    "technique": "BVA",
+    "note": "GỢI Ý TRÙNG với v1-EP-19"
+  },
+  {
+    "condition_id": "v1-EP-19",
+    "req_id": "REQ-SF-21",
+    "title": "Kiểm tra tổng thanh toán đơn hàng COD thuộc lớp tương đương hợp lệ tối đa 5.000.000đ",
+    "priority": "Cao",
+    "precondition": "Đã đăng nhập, giỏ hàng có tổng giá trị là 4.999.999đ, đang ở bước chọn phương thức thanh toán.",
+    "steps": "1. Chọn phương thức thanh toán Cash on Delivery (COD).\n2. Bấm xác nhận đặt hàng.",
+    "test_data": "Order total: 4.999.999đ",
+    "expected": "Hệ thống chấp nhận phương thức COD cho đơn hàng và tạo đơn hàng thành công.",
+    "technique": "EP",
+    "note": "Kiểm tra tổng thanh toán <= 5.000.000đ (vd: 4.999.999đ)."
+  },
+  {
+    "condition_id": "v1-BVA-17",
+    "req_id": "REQ-SF-24",
+    "title": "Kiểm tra độ dài mã thẻ quà tặng có 15 ký tự (ngay ngoài biên)",
+    "priority": "Cao",
+    "precondition": "Đã đăng nhập, đang ở bước chọn phương thức thanh toán và đã chọn Gift Card.",
+    "steps": "1. Nhập mã thẻ quà tặng có độ dài 15 ký tự.\n2. Nhập mã xác thực.\n3. Bấm áp dụng hoặc tiếp tục thanh toán.",
+    "test_data": "Gift card code: GFT123456789012, Authentication code: 123",
+    "expected": "Hệ thống hiển thị lỗi mã thẻ quà tặng không hợp lệ (vì không đủ 16 ký tự) và từ chối thanh toán.",
+    "technique": "BVA",
+    "note": "Partial v1 TC-24: chỉ có mã thẻ sai; thiếu mã xác thực"
+  },
+  {
+    "condition_id": "v1-EP-32",
+    "req_id": "REQ-SF-24",
+    "title": "Kiểm tra mã thẻ quà tặng có độ dài khác 16 ký tự",
+    "priority": "Cao",
+    "precondition": "Đã đăng nhập, đang ở bước chọn phương thức thanh toán và đã chọn Gift Card.",
+    "steps": "1. Nhập mã thẻ quà tặng có 15 ký tự hoặc 17 ký tự.\n2. Nhập mã xác thực.\n3. Bấm xác nhận.",
+    "test_data": "Gift card code: 123456789012345 (15 ký tự), Auth code: 999",
+    "expected": "Hệ thống từ chối mã thẻ quà tặng do sai định dạng độ dài (khác 16 ký tự) và hiển thị thông báo lỗi.",
+    "technique": "EP",
+    "note": "Kiểm tra mã thẻ quà tặng có độ dài khác 16 ký tự (vd: 15 ký tự hoặc 17 ký tự).; GỢI Ý TRÙNG với v1-EP-31; Partial v1 TC-24: chỉ có mã thẻ sai; thiếu mã xác thực"
+  },
+  {
+    "condition_id": "v1-EP11-09",
+    "req_id": "REQ-SF-04",
+    "title": "Thay đổi số lượng sản phẩm hợp lệ trong giỏ hàng",
+    "priority": "Cao",
+    "precondition": "Đang có ít nhất 1 sản phẩm trong giỏ hàng, đang ở trang Cart.",
+    "steps": "1. Thay đổi số lượng của dòng sản phẩm thành một giá trị hợp lệ trong khoảng từ 1 đến 10.\n2. Cập nhật giỏ hàng.",
+    "test_data": "Quantity: 3",
+    "expected": "Thành tiền của dòng sản phẩm đó và tổng tiền của toàn bộ giỏ hàng được tính toán lại ngay lập tức và chính xác.",
+    "technique": "EP",
+    "note": "Lớp tương đương hợp lệ cho việc thay đổi số lượng trong giỏ."
+  },
+  {
+    "condition_id": "v2-V2-02",
+    "req_id": "REQ-SF-04",
+    "title": "Thao tác xóa toàn bộ sản phẩm đưa giỏ hàng về trạng thái rỗng",
+    "priority": "Cao",
+    "precondition": "Đang có sản phẩm trong giỏ hàng, đang ở trang Cart.",
+    "steps": "1. Thực hiện xóa dòng sản phẩm hoặc xóa toàn bộ sản phẩm có trong giỏ hàng.\n2. Quan sát giao diện giỏ hàng và tổng tiền.",
+    "test_data": "Action: Remove item / Delete all",
+    "expected": "Giỏ hàng chuyển về trạng thái rỗng, tổng giỏ hàng được cập nhật về 0 và biểu tượng giỏ hàng hiển thị số lượng 0 hoặc trống.",
+    "technique": "State transition",
+    "note": ""
+  }
+]
+```

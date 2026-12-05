@@ -1,1 +1,17 @@
 data_id,type,value,used_in_tc,note
+TD-01,email,customer.1@example.com … customer.9@example.com,TC-SF23-03; TC-SF15-01..03; TC-SF12-01..02; TC-SF13-01..02; TC-SF14-01,"Tài khoản test tự đăng ký trên Toolshop, domain @example.com (REQ-NF-02)"
+TD-02,email,user.1@example.com,TC-SF30-01,Tài khoản có lịch sử hóa đơn (tạo bằng TC-SF14-01)
+TD-03,email + mật khẩu sai,invalid.user@example.com / wrongpassword,TC-SF10-02,Tài khoản không tồn tại
+TD-04,mật khẩu đăng ký,Abc@127 (7 ký tự); abcd@123 (thiếu chữ hoa),TC-SF32-01; TC-SF32-02,Dữ liệu biên/không hợp lệ REQ-SF-32
+TD-05,thẻ tín dụng,"4532-0000-0000-0000, 12/2028, CVV 12/123/1234, tên John Smith",TC-SF22-01; TC-SF22-03; TC-SF22-04,"Số thẻ giả đúng định dạng 0000-0000-0000-0000, không phải thẻ thật; tên chủ thẻ là tên mẫu"
+TD-06,thẻ tín dụng sai định dạng,1234567890123456,TC-SF22-02,Thiếu dấu gạch – lớp không hợp lệ
+TD-07,thẻ tín dụng,4111-2222-3333-4444,TC-NF01-01,Số thẻ giả; kỳ vọng chỉ hiển thị 4444
+TD-08,số tài khoản ngân hàng,123456789; 1234AB@,TC-SF20-02; TC-SF20-01,"Số giả, không gắn với tài khoản thật"
+TD-09,thẻ quà tặng,GFT123456789012 (15 ký tự) + mã xác thực 123; 12345678901234567 (17 ký tự) + 999,TC-SF24-01; TC-SF24-02,"Mã giả, kiểm biên độ dài 16 (KB-03)"
+TD-10,địa chỉ thanh toán,"12 Duong Thu Nghiem, Thanh pho Thu Nghiem, Tinh Thu Nghiem, Vietnam, 100000",TC-SF14-01; TC-SF13-01,Địa chỉ hư cấu
+TD-11,địa chỉ thanh toán,"45 Pho Gia Lap, Tinh Thu Nghiem, Vietnam",TC-SF13-02,Địa chỉ hư cấu
+TD-12,địa chỉ thiếu trường,"Address trống / City trống; 123 Test Street, Hanoi, Vietnam, 100000",TC-SF12-01; TC-SF12-02,Địa chỉ mẫu không gắn với người thật
+TD-13,giá trị đơn,150.000đ; 250.000đ; 350.000đ; 499.999đ; 500.000đ; 2.999.999đ; 3.000.001đ; 3.500.000đ; 5.000.000đ,TC-SF13/15/21/23,Tiền tệ UAT khác VNĐ – kiểm ở mức logic
+TD-14,số lượng,0; 1; 3; 10; 11; 19; 20,TC-SF03-01..04; TC-SF01-01; TC-SF04-01; TC-SF10-01; TC-SF06-01..02,Biên REQ-SF-03 và REQ-SF-06
+TD-15,token API,Bearer invalid_token_12345 / rỗng,TC-API02-01,Token giả
+TD-16,mã hóa đơn,INV-99999,TC-SF31-01,Mã hóa đơn giả của tài khoản khác
