@@ -71,8 +71,9 @@ test('API-TC-18 [REQ-API-03] POST /invoices thiếu billing_street, billing_city
   });
   await expectStatus(res, 422);
   const body = await res.json();
-  expectSchema(body, schemas.validationError);
-  expect(Object.keys(body.errors)).toEqual(expect.arrayContaining(['billing_street', 'billing_city']));
+  expectSchema(body, schemas.fieldErrors);                 // dạng lỗi riêng của /invoices: {trường: [thông điệp]}
+  expect(Object.keys(body)).toEqual(expect.arrayContaining(['billing_street', 'billing_city']));
+  expect(body.billing_street[0]).toMatch(/required/i);
 });
 
 test('API-TC-19 [REQ-API-04, REQ-SF-31] token A đọc hóa đơn của B → không 2xx và body không có dữ liệu hóa đơn', async ({ request, users }) => {

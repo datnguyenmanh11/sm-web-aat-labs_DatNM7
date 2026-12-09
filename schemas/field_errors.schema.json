@@ -1,0 +1,5 @@
+{
+  "$comment": "422 của POST /invoices (FormRequest StoreInvoice của Toolshop): body là object {trường: [thông điệp]} – KHÔNG có message/errors như lỗi validate giỏ hàng. Swagger chỉ ghi '422 UnprocessableEntityResponse' không kèm schema; dạng này lấy theo response thực tế run 48332352825 (bản chuẩn).",
+  "type": "object", "minProperties": 1,
+  "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+}

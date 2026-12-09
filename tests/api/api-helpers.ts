@@ -8,6 +8,7 @@ import message from '../../schemas/message.schema.json';
 import token from '../../schemas/token.schema.json';
 import invoice from '../../schemas/invoice.schema.json';
 import invoicePage from '../../schemas/invoice_page.schema.json';
+import fieldErrors from '../../schemas/field_errors.schema.json';
 
 // Helper dùng chung cho API suite A7-3. Không có token/mật khẩu trong code:
 // tài khoản test được ĐĂNG KÝ lúc chạy (email @example.com, mật khẩu sinh ngẫu nhiên, chỉ nằm trong bộ nhớ của lần chạy).
@@ -16,7 +17,7 @@ const ajv = new Ajv({ allErrors: true });
 export const schemas = {
   cartCreate: ajv.compile(cartCreate), cartItemAdded: ajv.compile(cartItemAdded), cart: ajv.compile(cart),
   validationError: ajv.compile(validationError), message: ajv.compile(message), token: ajv.compile(token),
-  invoice: ajv.compile(invoice), invoicePage: ajv.compile(invoicePage),
+  invoice: ajv.compile(invoice), invoicePage: ajv.compile(invoicePage), fieldErrors: ajv.compile(fieldErrors),
 };
 
 /** Oracle schema: body phải khớp JSON schema (lấy từ Swagger Toolshop). */
