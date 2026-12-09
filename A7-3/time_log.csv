@@ -1,1 +1,3 @@
 lab,task,start,end,minutes,output_count,output_definition,note
+A7-3,Đọc Swagger/SRS/mã nguồn + thiết kế 20 logical TC + viết suite (AI gợi ý) + workflow mutant,2026-12-09 22:01,2026-12-09 22:08,7,20,logical TC API (24 test),Ước lượng
+A7-3,Chạy CI bản chuẩn + mutant M1–M5 + sửa API-TC-18 + điền tài liệu,2026-12-09 22:08,2026-12-09 22:20,12,20,logical TC xanh bản chuẩn; 5/5 mutant bị bắt,Theo mốc run GitHub; gồm thời gian chờ CI

@@ -32,9 +32,12 @@ REQ-SF-01,Cao,v1-EP11-07,TC-SF01-01,tests/ui/cart.spec.ts › TC-SF01-01,,,
 REQ-SF-02,Cao,v1-EP11-08,TC-SF02-01,tests/ui/cart.spec.ts › TC-SF02-01,,,
 REQ-SF-11,Cao,v1-EP11-12,TC-SF11-01,,,,
 REQ-SF-14,Cao,v1-EP11-13,TC-SF14-01,,,,
-REQ-SF-30,Cao,v1-EP11-15,TC-SF30-01,,,,
-REQ-SF-31,Cao,v1-EP11-16,TC-SF31-01,,,,
+REQ-SF-30,Cao,v1-EP11-15,TC-SF30-01,,API-TC-16,,
+REQ-SF-31,Cao,v1-EP11-16,TC-SF31-01,,"API-TC-17, API-TC-19",,
 REQ-SF-06,Trung bình,v1-BVA-05,TC-SF06-01,,,,
 REQ-SF-06,Trung bình,v1-BVA-06,TC-SF06-02,,,,
 REQ-API-02,Cao (không có cột ưu tiên – theo test plan A1),v1-EP11-03,TC-API02-01,,,,
 REQ-NF-01,Cao (không có cột ưu tiên – theo test plan A1),v2-V2-44,TC-NF01-01,,,,
+REQ-API-01,Cao (không có cột ưu tiên – SRS mục 4),,,,"API-TC-01..06, API-TC-20",,A7-3 API suite
+REQ-API-03,Cao (không có cột ưu tiên – SRS mục 4),,,,"API-TC-06..10, API-TC-18",,A7-3 API suite
+REQ-API-04,Cao (không có cột ưu tiên – SRS mục 4),,,,"API-TC-13, API-TC-15, API-TC-19",,A7-3 API suite

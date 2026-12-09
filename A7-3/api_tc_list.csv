@@ -1,1 +1,21 @@
 api_tc_id,endpoint,method,input,oracle_status,oracle_schema,oracle_body,req_id,category,data_driven,spec_file,note
+API-TC-01,POST /carts,POST,–,201,schema cart_create,id ULID 26 ký tự,REQ-API-01,contract,N,tests/api/cart.api.spec.ts,
+API-TC-02,POST /carts/{id},POST,"product_id còn hàng, quantity 1",200,schema cart_item_added,"result=""item added or updated""",REQ-API-01,contract,N,tests/api/cart.api.spec.ts,
+API-TC-03,GET /carts/{id},GET,giỏ có 1 dòng SL 2,200,schema cart,"id = cartId; cart_items[0] = {product_id, quantity 2}",REQ-API-01,contract,N,tests/api/cart.api.spec.ts,Swagger CartResponse chỉ có id → phần cart_items theo CartService (ghi trong evidence)
+API-TC-04,PUT /carts/{id}/product/quantity,PUT,quantity 1 → 5,200,schema cart_item_added,GET giỏ quantity = 5,REQ-API-01,contract,N,tests/api/cart.api.spec.ts,
+API-TC-05,DELETE /carts/{cartId}/product/{productId},DELETE,giỏ có 1 dòng,204,body rỗng,GET giỏ cart_items = [],REQ-API-01,contract,N,tests/api/cart.api.spec.ts,
+API-TC-06,DELETE /carts/{id} rồi GET /carts/{id},DELETE/GET,giỏ vừa tạo,204 rồi 404,"schema message (có message), không 5xx",,"REQ-API-01, REQ-API-03",contract/negative,N,tests/api/cart.api.spec.ts,
+API-TC-07,POST /carts/{id},POST,"quantity ∈ {""abc"", -1, 0, null, 100}",422,schema validation_error,errors có quantity; không 5xx,REQ-API-03,negative,"Y (5 bộ dữ liệu, 1 logical case)",tests/api/cart.api.spec.ts,max 99 theo validate của API (SRS UI giới hạn 1–10 – Open Question RV-01)
+API-TC-08,POST /carts/{id},POST,thiếu product_id,422,schema validation_error,errors.product_id,REQ-API-03,negative,N,tests/api/cart.api.spec.ts,
+API-TC-09,POST /carts/{id},POST,product_id không tồn tại,422,schema validation_error,errors chỉ có product_id,REQ-API-03,negative,N,tests/api/cart.api.spec.ts,
+API-TC-10,POST /carts/{id không tồn tại},POST,sản phẩm hợp lệ,404,schema message,"message chứa ""Cart not found""",REQ-API-03,negative,N,tests/api/cart.api.spec.ts,
+API-TC-11,POST /users/login,POST,"email A, mật khẩu sai",401,body.error là chuỗi,không có access_token,REQ-API-02,auth,N,tests/api/auth-invoice.api.spec.ts,
+API-TC-12,GET /users/me,GET,không token,401,schema message,"message ""Unauthorized""",REQ-API-02,auth,N,tests/api/auth-invoice.api.spec.ts,
+API-TC-13,GET /invoices,GET,không token,401,schema message,không có data,"REQ-API-02, REQ-API-04",auth,N,tests/api/auth-invoice.api.spec.ts,
+API-TC-14,GET /invoices,GET,token giả,401,schema message,,REQ-API-02,auth,N,tests/api/auth-invoice.api.spec.ts,
+API-TC-15,GET /invoices,GET,"token A (A, B mỗi người 1 hóa đơn)",200,schema invoice_page,"chứa hóa đơn A, không chứa hóa đơn B; mọi user_id = A",REQ-API-04,auth/contract,N,tests/api/auth-invoice.api.spec.ts,
+API-TC-16,GET /invoices/{id},GET,"token A, hóa đơn của A",200,schema invoice,"id, user_id = A, billing_city đúng; total > 0",REQ-SF-30,contract,N,tests/api/auth-invoice.api.spec.ts,
+API-TC-17,GET /invoices/{id},GET,"token A, hóa đơn của B",403,body không chứa id hóa đơn B,,"REQ-API-02, REQ-SF-31",auth (BOLA),N,tests/api/auth-invoice.api.spec.ts,test.fail(): Toolshop trả 404 – OQ-A7-01 (Lab Guide 1.6)
+API-TC-18,POST /invoices,POST,"token A, thiếu billing_street, billing_city",422,schema field_errors,"có billing_street, billing_city; thông điệp ""required""",REQ-API-03,negative,N,tests/api/auth-invoice.api.spec.ts,Dạng lỗi /invoices khác 422 giỏ hàng (xem evidence)
+API-TC-19,GET /invoices/{id},GET,"token A, hóa đơn của B",4xx (không 2xx),schema message,"không có invoice_number, billing_city","REQ-API-04, REQ-SF-31",auth (BOLA),N,tests/api/auth-invoice.api.spec.ts,Oracle bảo mật độc lập với mã lỗi
+API-TC-20,GET /products,GET,page 1,200,"mỗi sản phẩm: in_stock boolean, id string, price number",,REQ-API-01,contract,N,tests/api/cart.api.spec.ts,Hợp đồng trường dùng để chọn sản phẩm cho giỏ
