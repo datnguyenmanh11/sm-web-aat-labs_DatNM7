@@ -1,0 +1,19 @@
+{
+  "$comment": "GET /carts/{id} – Swagger chỉ công bố CartResponse {id}; phần cart_items theo CartService::getCartById (Cart::with cartItems, cartItems.product). Ghi nhận khoảng trống Swagger trong A7_API_AI_Evidence.csv.",
+  "type": "object", "required": ["id", "cart_items"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "cart_items": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "product_id", "quantity"],
+        "properties": {
+          "id": { "type": "string" },
+          "product_id": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "product": { "type": "object", "required": ["id", "name", "price"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "price": { "type": "number" } } }
+        }
+      }
+    }
+  }
+}

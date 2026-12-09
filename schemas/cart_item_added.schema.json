@@ -1,0 +1,5 @@
+{
+  "$comment": "POST /carts/{id} – 200 CartItemAddedResponse (Swagger Toolshop sprint5: storage/api-docs/api-docs.json)",
+  "type": "object", "required": ["result"],
+  "properties": { "result": { "type": "string" } }
+}

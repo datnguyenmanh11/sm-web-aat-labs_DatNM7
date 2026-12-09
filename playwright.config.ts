@@ -18,6 +18,13 @@ export default defineConfig({
   },
   projects: [
     { name: 'ui', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'api', testMatch: /api\/.*\.spec\.ts/, use: { baseURL: process.env.API_URL || 'https://api.practicesoftwaretesting.com' } },
+    {
+      name: 'api', testMatch: /api\/.*\.spec\.ts/,
+      use: {
+        baseURL: process.env.API_URL || 'https://api.practicesoftwaretesting.com',
+        // Laravel trả lỗi validate dạng JSON 422 chỉ khi client xin JSON (thiếu header → 302 redirect)
+        extraHTTPHeaders: { Accept: 'application/json' },
+      },
+    },
   ],
 });

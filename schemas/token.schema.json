@@ -1,0 +1,5 @@
+{
+  "$comment": "POST /users/login – 200 TokenResponse (Swagger)",
+  "type": "object", "required": ["access_token", "token_type", "expires_in"],
+  "properties": { "access_token": { "type": "string", "minLength": 20 }, "token_type": { "type": "string" }, "expires_in": { "type": "integer" } }
+}

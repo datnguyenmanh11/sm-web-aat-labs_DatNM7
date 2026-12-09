@@ -1,0 +1,9 @@
+{
+  "$comment": "InvoiceResponse (Swagger) – các trường dùng làm oracle",
+  "type": "object", "required": ["id", "user_id", "invoice_number", "billing_street", "billing_city", "billing_country", "total"],
+  "properties": {
+    "id": { "type": "string" }, "user_id": { "type": "string" }, "invoice_number": { "type": "string", "pattern": "^INV-" },
+    "billing_street": { "type": "string" }, "billing_city": { "type": "string" }, "billing_country": { "type": "string" },
+    "total": { "type": "number" }, "invoicelines": { "type": "array" }
+  }
+}

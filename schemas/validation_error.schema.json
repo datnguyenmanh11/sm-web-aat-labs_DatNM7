@@ -1,0 +1,8 @@
+{
+  "$comment": "422 UnprocessableEntityResponse – dạng lỗi validate của Laravel: message + errors{trường: [thông điệp]}",
+  "type": "object", "required": ["message", "errors"],
+  "properties": {
+    "message": { "type": "string", "minLength": 1 },
+    "errors": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 1 } }
+  }
+}
