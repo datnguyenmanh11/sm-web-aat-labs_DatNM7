@@ -1,0 +1,22 @@
+{
+  "evidence_id": "E-05",
+  "bug": "BUG-A5-02 (adding a product already in the cart overwrites its quantity instead of adding to it)",
+  "method": "sessionStorage['cart'] read via JS before/after real clicks on Add to cart (with-bugs keeps the cart client-side; no cart API request was sent - XHR/fetch logger captured none)",
+  "runs": [
+    {"time_local": "2026-12-22 20:21", "product": "Pliers (id 2)",
+     "before": {"id": 2, "quantity": 1, "total": 12.01}, "action": "Add to cart, quantity 1",
+     "after": {"id": 2, "quantity": 1, "total": 12.01}, "badge_before": 4, "badge_after": 4,
+     "toast": "Oeps, something went wrong."},
+    {"time_local": "2026-12-22 20:24", "product": "Slip Joint Pliers (id 5)",
+     "before": {"id": 5, "quantity": 1, "total": 9.17}, "action": "Add to cart again, quantity 1",
+     "after": {"id": 5, "quantity": 1, "total": 9.17}, "badge_before": 6, "badge_after": 6},
+    {"time_local": "2026-12-22 20:32", "product": "Combination Pliers (id 1)", "purpose": "discriminating test: ignored vs overwritten",
+     "before": {"id": 1, "quantity": 3}, "action": "Add to cart, quantity 1",
+     "after": {"id": 1, "quantity": 1}, "cart_total_after": "$83.74 (14.15+12.01+48.41+9.17)", "screenshot": "E-04.jpg"}
+  ],
+  "standard_build": [
+    {"time_local": "2026-12-22 20:23", "action": "Combination Pliers qty 2 added twice", "badge_after": 4, "toast": "Product added to shopping cart. (x2)"},
+    {"time_local": "2026-12-22 20:32", "action": "cart had qty 1, added qty 3", "cart_quantity_after": 4, "line_total": "$56.60", "screenshot": "E-06.jpg"}
+  ],
+  "reproduced": "with-bugs 3/3"
+}

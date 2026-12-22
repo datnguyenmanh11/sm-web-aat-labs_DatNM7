@@ -1,0 +1,19 @@
+{
+  "evidence_id": "E-03",
+  "bug": "BUG-A5-01 (quantity + button has no effect)",
+  "method": "Built-in browser; values read from the DOM via DevTools-style JS (document.querySelector) right after real mouse clicks",
+  "runs": [
+    {"time_local": "2026-12-22 20:16", "build": "with-bugs", "url": "https://with-bugs.practicesoftwaretesting.com/#/product/1",
+     "action": "click [data-test=increase-quantity] x2 (button centre 621,608; disabled=false)",
+     "observed": {"quantity_value": "1"}, "network_requests_during_click": []},
+    {"time_local": "2026-12-22 20:17", "build": "standard", "url": "https://practicesoftwaretesting.com/product/01MAEXDDMM7RH02ZNQ74C47FZC",
+     "action": "click [data-test=increase-quantity] x1",
+     "observed": {"quantity_value": "2"}},
+    {"time_local": "2026-12-22 20:32", "build": "with-bugs", "url": "https://with-bugs.practicesoftwaretesting.com/#/product/1",
+     "action": "click + x2 (new session after sign-in)", "observed": {"quantity_value": "1"}, "screenshot": "E-01.jpg"},
+    {"time_local": "2026-12-22 20:32", "build": "standard", "action": "click + x2",
+     "observed": {"quantity_value": "3"}, "screenshot": "E-02.jpg"}
+  ],
+  "workaround_observed": "Typing a value into the quantity box works on with-bugs (typed 3 -> cart quantity 3).",
+  "reproduced": "with-bugs 2/2 sessions; standard behaves correctly 2/2"
+}

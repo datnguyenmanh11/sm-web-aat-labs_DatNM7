@@ -1,0 +1,201 @@
+E-15 – Source excerpts used to verify RCA hypotheses (public repo, read-only)
+Repo: https://github.com/testsmith-io/practice-software-testing  commit c78f7ed6bb0bd30ad1b3cbd91c5193210f404d1b (HEAD on 2026-12-22)
+Folder sprint5-with-bugs/UI = Angular UI of with-bugs build; sprint5/UI = standard build. Matching was checked by behaviour (every observed symptom matches the code below); the deployed bundle itself was not diffed.
+
+----- sprint5-with-bugs/UI/src/app/products/detail/detail.component.html (lines 63-69)
+  63        <button [disabled]="product.stock <= 0" class="btn btn-secondary" data-test="decrease-quantity"
+  64          id="btn-decrease-quantity" (click)="minus()"><i class="fa fa-minus"></i>
+  65        </button>
+  66        <input [disabled]="product.stock <= 0" type="number" min="1" [max]="MAX_QUANTITY" class="form-control" data-test="quantity"
+  67          [(ngModel)]="quantity" (input)="validateQuantity($event)">
+  68        <button [disabled]="product.stock <= 0" class="btn btn-secondary" data-test="increase-quantity"
+  69          id="btn-increase-quantity" (click)="plus()"><i class="fa fa-plus"></i></button>
+
+----- sprint5-with-bugs/UI/src/app/products/detail/detail.component.ts (lines 64-68)
+  64    plus() {
+  65    }
+  66  
+  67    minus() {
+  68    }
+
+----- sprint5/UI/src/app/products/detail/detail.component.ts (lines 79-91)
+  79    plus() {
+  80      if (this.quantity < this.MAX_QUANTITY) {
+  81        this.quantity = this.quantity + 1;
+  82      } else {
+  83        this.warnMaxQuantity();
+  84      }
+  85    }
+  86  
+  87    minus() {
+  88      if (this.quantity > 1) {
+  89        this.quantity = this.quantity - 1;
+  90      }
+  91    }
+
+----- sprint5-with-bugs/UI/src/app/products/detail/detail.component.ts (lines 117-131)
+ 117    addToCart(product: Product) {
+ 118      if (this.quantity >= 1 && this.quantity <= this.MAX_QUANTITY) {
+ 119        const price = (product.discount_price) ? product.discount_price : product.price;
+ 120        let item = {
+ 121          'id': product.id,
+ 122          'is_rental': product.is_rental,
+ 123          'name': product.name,
+ 124          'quantity': this.quantity,
+ 125          'price': price,
+ 126          'total': this.quantity * price
+ 127        }
+ 128        this.cartService.addItem(item);
+ 129        this.toastService.show('Oeps, something went wrong.', {classname: 'bg-danger text-light'})
+ 130      }
+ 131    }
+
+----- sprint5-with-bugs/UI/src/app/_services/cart.service.ts (lines 19-45)
+  19    addItem(item: any) {
+  20      if (sessionStorage.getItem('cart') == null) {
+  21        let items: any = [];
+  22        items[0] = item;
+  23        sessionStorage.setItem('cart', JSON.stringify(items));
+  24      } else {
+  25        let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
+  26  
+  27        if (item.name === 'Thor Hammer') {
+  28          let thorHammerInCart = itemsFromStorage.find((p: { name: string; }) => p.name === 'Thor Hammer');
+  29  
+  30          if (thorHammerInCart) {
+  31            this.toastService.show('You can only have one Thor Hammer in the cart.', {classname: 'bg-danger text-light'})
+  32            return;
+  33          }
+  34        }
+  35  
+  36        let itemFound = itemsFromStorage.find((p: { id: any; }) => p.id == item.id);
+  37  
+  38        if (!itemFound) {
+  39          itemsFromStorage.push(item);
+  40          sessionStorage.setItem('cart', JSON.stringify(itemsFromStorage));
+  41        } else {
+  42          this.updateQuantity(item.id, item.quantity);
+  43        }
+  44      }
+  45  
+
+----- sprint5-with-bugs/UI/src/app/_services/cart.service.ts (lines 72-92)
+  72  
+  73    updateQuantity(id: number, quantity: number) {
+  74      let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
+  75  
+  76      let item = itemsFromStorage.find((item: { id: number }) => item.id === id);
+  77  
+  78      if (item && item.name === 'Thor Hammer' && quantity > 1) {
+  79        this.toastService.show('You can only have one Thor Hammer in the cart.', {classname: 'bg-danger text-light'})
+  80        return;
+  81      }
+  82  
+  83      itemsFromStorage = itemsFromStorage.map((item: { quantity: number; id: number; total: number; price: number }) => {
+  84        if (item.id === id) {
+  85          item.quantity = quantity;
+  86        }
+  87        item.total = item.quantity * item.price;
+  88        return item;
+  89      });
+  90  
+  91      sessionStorage.setItem('cart', JSON.stringify(itemsFromStorage));
+  92      this.storageSub.next('changed');
+
+----- sprint5-with-bugs/UI/src/app/checkout/checkout.component.html (lines 20-32)
+  20                <tr>
+  21                  <td class="col-md-4"><span class="product-title" data-test="product-title">{{item.name}}</span><br>@if (item.is_rental) {
+  22                  <small>Item for rent, price per hour</small>
+  23                }</td>
+  24                <td class="col-md-2"></td>
+  25                <td class="col-md-2 align-middle">
+  26                  <input type="number" min="0" max="10" class="form-control quantity" data-test="product-quantity" (change)="updateQuantity($event, item)"
+  27                    value="{{item.quantity}}">
+  28                </td>
+  29                <td class="col-md-2 align-middle" data-test="product-price">${{item.price | number: '1.2-2'}}</td>
+  30                <td class="col-md-2 align-middle" data-test="line-price">$00.00</td>
+  31                <td class="col-md-1 align-middle"><a class="btn btn-danger"><i
+  32                class="fa fa-remove"></i></a></td>
+
+----- sprint5-with-bugs/UI/src/app/_services/cart.service.ts (lines 95-101)
+  95  
+  96    deleteItem(id: number) {
+  97      let itemsFromStorage = JSON.parse(<string>sessionStorage.getItem('cart'));
+  98      itemsFromStorage = itemsFromStorage.filter((item: { id: number; }) => item.id != id);
+  99      sessionStorage.setItem('cart', JSON.stringify(itemsFromStorage));
+ 100      this.storageSub.next('changed');
+ 101    }
+
+----- sprint5/UI/src/app/checkout/cart/cart.component.html (lines 55-55)
+  55              <td class="col-md-1 align-middle"><a class="btn btn-danger" (click)="delete(item.product_id)"><fa-icon [icon]="['fas', 'remove']"></fa-icon></a></td>
+
+----- sprint5-with-bugs/UI/src/app/checkout/checkout.component.ts (lines 37-37)
+  37    PaymentMethods: any = ['Bank Transfer', 'Cash on Delivery', 'Credit Card', 'Buy Now Pay Later', 'Gift Card'];
+
+----- sprint5-with-bugs/UI/src/app/checkout/checkout.component.html (lines 258-266)
+ 258            <form [formGroup]="cusPayment">
+ 259              <div class="input-group mb-3">
+ 260                <select data-test="payment-method" id="payment-method" class="form-select" formControlName="payment_method">
+ 261                  <option value="" disabled>Choose your payment method</option>
+ 262                  @for (method of PaymentMethods; track method) {
+ 263                    <option [ngValue]="method">{{method}}</option>
+ 264                  }
+ 265                  <option value="error">Errror 304 - Missing Payment Gateway</option>
+ 266                </select>
+
+----- sprint5-with-bugs/UI/src/app/checkout/checkout.component.html (lines 276-312)
+ 276                </div>
+ 277              }
+ 278              <div class="input-group mb-3">
+ 279                <input formControlName="account_name"
+ 280                  data-test="account-name"
+ 281                  class="form-control"
+ 282                  id="account-name"
+ 283                  [ngClass]="{ 'is-invalid': cusPayment && cusPayment['account_name']?.errors }" type="text"
+ 284                  placeholder="Your Account name *"
+ 285                  value=""/>
+ 286              </div>
+ 287              @if (p['account_name'].invalid && (p['account_name'].dirty || p['account_name'].touched)) {
+ 288                <div
+ 289                  class="alert alert-danger">
+ 290                  @if (p['account_name'].errors?.['required']) {
+ 291                    <div>
+ 292                      Account name is required.
+ 293                    </div>
+ 294                  }
+ 295                </div>
+ 296              }
+ 297              <div class="input-group mb-3">
+ 298                <input formControlName="account_number"
+ 299                  data-test="account-number"
+ 300                  class="form-control"
+ 301                  id="account-number"
+ 302                  [ngClass]="{ 'is-invalid': cusPayment && cusPayment['account_number']?.errors }" type="text"
+ 303                  placeholder="Your Account number *"
+ 304                  value=""/>
+ 305              </div>
+ 306              @if (p['account_number'].invalid && (p['account_number'].dirty || p['account_number'].touched)) {
+ 307                <div
+ 308                  class="alert alert-danger">
+ 309                  @if (p['account_number'].errors?.['required']) {
+ 310                    <div>
+ 311                      Account number is required.
+ 312                    </div>
+
+----- sprint5/UI/src/app/checkout/payment/payment.component.html (lines 45-50)
+  45  
+  46            <!-- Bank Transfer Fields -->
+  47            @if (cusPayment.get('payment_method')?.value === 'bank-transfer') {
+  48              <div>
+  49                <label for="bank_name"
+  50                       class="visually-hidden">{{ t('pages.checkout.payment.bank-transfer.bank-name') }}</label>
+
+----- sprint5-with-bugs/UI/src/app/checkout/checkout.component.ts (lines 128-135)
+ 128    }
+ 129  
+ 130    delete(id: number) {
+ 131      this.cartService.deleteItem(id);
+ 132      this.items = this.cartService.getItems();
+ 133      this.total = this.getTotal();
+ 134    }
+ 135  

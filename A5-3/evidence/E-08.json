@@ -1,0 +1,13 @@
+{
+  "evidence_id": "E-08",
+  "bug": "BUG-A5-03 (cart remove button does nothing)",
+  "with_bugs": [
+    {"time_local": "2026-12-22 20:22", "action": "click X on Pliers line (twice), then X on Combination Pliers line",
+     "rows_after": ["Combination Pliers $14.15 $00.00", "Pliers $12.01 $00.00", "Total $54.46"], "badge_after": 4,
+     "sessionStorage_changed": false, "network_requests": "none", "console_errors_new": "none"},
+    {"time_local": "2026-12-22 20:32", "action": "click X on Slip Joint Pliers line", "result": "line still shown, total $83.74 unchanged", "screenshot": "E-07.jpg"}
+  ],
+  "standard": {"time_local": "2026-12-22 20:23", "before_screenshot": "E-08.jpg", "action": "click X on Combination Pliers line",
+    "result": "toast 'Product deleted.', cart emptied"},
+  "reproduced": "with-bugs 2/2 sessions (4 clicks on 3 different lines)"
+}

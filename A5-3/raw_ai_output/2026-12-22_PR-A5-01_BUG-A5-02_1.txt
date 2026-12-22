@@ -1,0 +1,29 @@
+[
+  {
+    "id": "H1",
+    "layer": "frontend-logic",
+    "hypothesis": "Hàm xử lý sự kiện 'Add to cart' trong component Angular đang cố thực hiện một yêu cầu cập nhật API backend không tồn tại hoặc gửi sai cấu trúc dữ liệu cho hành động cộng dồn, dẫn đến lỗi ngoại lệ và hiển thị toast đỏ.",
+    "supporting_evidence": "Thực tế WB hiển thị toast đỏ 'Oeps, something went wrong.' khi thêm sản phẩm và quantity trong sessionStorage không thay đổi.",
+    "contradicting_evidence": "",
+    "verification_step": "Mở tab Network trên DevTools, bấm 'Add to cart' và kiểm tra xem có request HTTP nào (PUT/POST) bị lỗi 4xx/5xx hay không.",
+    "likelihood": "High"
+  },
+  {
+    "id": "H2",
+    "layer": "client-storage",
+    "hypothesis": "Logic thao tác trên mảng lưu trữ tại sessionStorage['cart'] bị lỗi khi kiểm tra sự tồn tại của sản phẩm cũ, khiến mã nguồn ghi đè (overwrite) thay vì cộng dồn số lượng hoặc thực hiện phép gán nhầm (quantity = quantity mới thay vì quantity cũ + quantity mới).",
+    "supporting_evidence": "Phép thử: giỏ có Combination Pliers SL=3, thêm lại SL=1 thì giỏ hiển thị SL=1 (giảm từ 3 xuống 1).",
+    "contradicting_evidence": "",
+    "verification_step": "Theo dõi giá trị của sessionStorage['cart'] trước và sau khi thêm sản phẩm để kiểm tra xem cấu trúc mảng và trường quantity bị thay đổi như thế nào.",
+    "likelihood": "High"
+  },
+  {
+    "id": "H3",
+    "layer": "frontend-template",
+    "hypothesis": "Badge hiển thị số lượng trên biểu tượng giỏ hàng lấy dữ liệu từ một biến đếm riêng biệt trên giao diện thay vì tính tổng (sum) từ mảng `quantity` trong sessionStorage, khiến badge không cập nhật khi trạng thái giỏ thay đổi.",
+    "supporting_evidence": "SessionStorage Pliers quantity vẫn giữ nguyên là 1 và badge giữ nguyên không thay đổi.",
+    "contradicting_evidence": "",
+    "verification_step": "Kiểm tra DOM của phần tử badge giỏ hàng trước và sau khi thêm sản phẩm để xem thuộc tính hiển thị có được liên kết dữ liệu (data-binding) đúng với giỏ hàng hay không.",
+    "likelihood": "Medium"
+  }
+]

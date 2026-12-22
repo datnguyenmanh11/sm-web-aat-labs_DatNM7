@@ -1,0 +1,19 @@
+{
+  "evidence_id": "E-14",
+  "bug": "BUG-A5-05 (payment fields do not change with the selected method)",
+  "with_bugs": {
+    "time_local": "2026-12-22 20:30-20:31",
+    "Credit Card": ["Your Account name *", "Your Account number *"],
+    "Cash on Delivery": ["Your Account name *", "Your Account number *"],
+    "Errror 304 option": ["Your Account name *", "Your Account number *"],
+    "screenshots": ["E-11.jpg (Credit Card)", "E-12.jpg (Cash on Delivery)"]
+  },
+  "standard": {
+    "time_local": "2026-12-22 20:31",
+    "Cash on Delivery": [],
+    "Credit Card": ["credit_card_number", "expiration_date", "cvv", "card_holder_name"],
+    "screenshot": "E-13.jpg (Credit Card)"
+  },
+  "requirement": "REQ-SF-13: each method shows its own fields (SRS section 3.3)",
+  "test_data": "fictional address only (12 Test Street, Testville); no order was confirmed"
+}

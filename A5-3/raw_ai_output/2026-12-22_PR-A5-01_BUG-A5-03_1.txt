@@ -1,0 +1,29 @@
+[
+  {
+    "id": "H1",
+    "layer": "frontend-logic",
+    "hypothesis": "Sự kiện click (click event listener) chưa được gán vào nút xóa dòng (X) hoặc hàm xử lý sự kiện bị thiếu logic gọi cập nhật giỏ hàng.",
+    "supporting_evidence": "Thực tế WB: dòng vẫn còn, tổng không đổi, sessionStorage không đổi, không request mạng, không lỗi console mới. Nút chỉ đổi màu lúc bấm.",
+    "contradicting_evidence": "",
+    "verification_step": "Kiểm tra tab Elements/DOM xem nút X có gắn event listener nào không, hoặc debug bằng cách đặt breakpoint tại sự kiện click trên nút X.",
+    "likelihood": "High"
+  },
+  {
+    "id": "H2",
+    "layer": "frontend-logic",
+    "hypothesis": "Hàm xử lý xóa sản phẩm được gọi nhưng sử dụng sai chỉ mục (index) hoặc sai định danh sản phẩm, dẫn đến việc không tìm thấy phần tử trong mảng giỏ hàng để xóa.",
+    "supporting_evidence": "Đổi số lượng trong giỏ thì tổng giỏ vẫn cập nhật bình thường (chứng tỏ logic thao tác giỏ hàng cơ bản có tồn tại nhưng riêng nút X đang bị lỗi hoặc gọi sai hàm).",
+    "contradicting_evidence": "sessionStorage hoàn toàn không đổi và không có request mạng.",
+    "verification_step": "Theo dõi nội dung sessionStorage['cart'] trong quá trình bấm nút X để xem mảng có bị thay đổi dù chỉ một phần hay không.",
+    "likelihood": "Medium"
+  },
+  {
+    "id": "H3",
+    "layer": "frontend-template",
+    "hypothesis": "Thẻ <a class=\"btn btn-danger\"> chứa icon nhưng thiếu thuộc tính định danh (như id, data-id hoặc routerLink/click binding đúng cú pháp Angular), khiến framework không truyền được tham số sản phẩm cần xóa.",
+    "supporting_evidence": "Phần tử nút là thẻ <a class=\"btn btn-danger\"> chứa icon, không có href.",
+    "contradicting_evidence": "",
+    "verification_step": "Kiểm tra mã HTML render của nút X trong DOM xem có thiếu các thuộc tính binding dữ liệu (như *ngFor index hoặc data attributes) hay không.",
+    "likelihood": "Medium"
+  }
+]

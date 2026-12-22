@@ -1,0 +1,38 @@
+[
+  {
+    "id": "H1",
+    "layer": "frontend-template",
+    "hypothesis": "Dropdown phương thức thanh toán trên giao diện được tĩnh hóa hoặc render cứng thêm một option giả lập lỗi thay vì dựa hoàn toàn vào danh sách chuẩn từ API cấu hình.",
+    "supporting_evidence": "Thực tế WB: thêm mục thứ 6 'Errror 304 - Missing Payment Gateway' (option value='error'), chọn được như một phương thức bình thường.",
+    "contradicting_evidence": "",
+    "verification_step": "Kiểm tra phần tử DOM của thẻ <select> hoặc danh sách dropdown tại bước Payment để xem option value='error' có được viết cứng trong template HTML hay không.",
+    "likelihood": "High"
+  },
+  {
+    "id": "H2",
+    "layer": "frontend-logic",
+    "hypothesis": "Đoạn mã JavaScript xử lý bước Payment trên bản with-bugs tự động chèn thêm một mục phương thức thanh toán giả lập lỗi (mock error option) để kiểm thử giao diện.",
+    "supporting_evidence": "Bản with-bugs (WB) xuất hiện thêm mục thứ 6 không có trong STD và REQ-SF-13.",
+    "contradicting_evidence": "",
+    "verification_step": "Sử dụng DevTools để debug các sự kiện hoặc hàm JS điền dữ liệu vào dropdown phương thức thanh toán tại bước Payment.",
+    "likelihood": "Medium"
+  },
+  {
+    "id": "H3",
+    "layer": "backend-API",
+    "hypothesis": "API trả về danh sách phương thức thanh toán của bản with-bugs bịa đặt hoặc trả dư một record lỗi 'Errror 304 - Missing Payment Gateway'.",
+    "supporting_evidence": "Mục lạ xuất hiện trong danh sách phương thức thanh toán tương tự như dữ liệu trả về từ API danh mục.",
+    "contradicting_evidence": "Bối cảnh kỹ thuật ghi nhận WB là SPA Angular, nhưng không có thông tin chi tiết về các request mạng gọi tới API lấy danh sách thanh toán trong phần BUG-A5-04.",
+    "verification_step": "Kiểm tra tab Network trong DevTools khi mở dropdown phương thức thanh toán để xem phản hồi (response) từ API lấy danh sách phương thức.",
+    "likelihood": "Medium"
+  },
+  {
+    "id": "H4",
+    "layer": "config-build",
+    "hypothesis": "Bản dựng (build variant) 'with-bugs' sử dụng tệp cấu hình môi trường hoặc bộ dữ liệu mock dành riêng cho kiểm thử tích hợp lỗi (bug injection).",
+    "supporting_evidence": "Nguồn ghi rõ bản with-bugs (WB) có các lỗi được cài cắm sẵn so với bản chuẩn (STD).",
+    "contradicting_evidence": "",
+    "verification_step": "So sánh các tệp cấu hình asset/environment hoặc file JSON mock data giữa bản WB và bản chuẩn STD nếu có thể truy cập.",
+    "likelihood": "High"
+  }
+]

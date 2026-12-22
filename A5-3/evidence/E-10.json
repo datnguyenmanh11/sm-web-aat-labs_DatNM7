@@ -1,0 +1,17 @@
+{
+  "evidence_id": "E-10",
+  "bug": "BUG-A5-04 (payment method list contains 'Errror 304 - Missing Payment Gateway')",
+  "with_bugs": {
+    "time_local": "2026-12-22 20:30",
+    "source": "accessibility tree of [data-test=payment-method] (read_page)",
+    "options": ["Choose your payment method", "Bank Transfer", "Cash on Delivery", "Credit Card", "Buy Now Pay Later", "Gift Card", "Errror 304 - Missing Payment Gateway (value=\"error\")"],
+    "selectable": true,
+    "screenshot": "E-09.jpg"
+  },
+  "standard": {
+    "time_local": "2026-12-22 20:31",
+    "source": "DOM options of [data-test=payment-method] (guest checkout, fictional address)",
+    "options": ["Choose your payment method", "Bank Transfer", "Cash on Delivery", "Credit Card", "Buy Now Pay Later", "Gift Card"]
+  },
+  "requirement": "REQ-SF-13 lists exactly 5 methods"
+}

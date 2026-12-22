@@ -1,0 +1,20 @@
+[
+  {
+    "id": "H1",
+    "layer": "frontend-logic",
+    "hypothesis": "Hàm xử lý sự kiện click (event listener) cho nút tăng số lượng (data-test=increase-quantity) chưa được gắn kết hoặc bị lỗi logic bên trong component Angular.",
+    "supporting_evidence": "Bấm nút '+' 2 lần nhưng ô số lượng vẫn là 1, nút không bị disabled, click trúng nút và không có lỗi console mới.",
+    "contradicting_evidence": "Gõ tay số 3 vào ô thì nhận đúng 3, chứng tỏ binding dữ liệu của ô input vẫn hoạt động.",
+    "verification_step": "Mở DevTools Console, kiểm tra các listener gắn trên nút '+' hoặc debug hàm tăng quantity trong component Angular tương ứng.",
+    "likelihood": "High"
+  },
+  {
+    "id": "H2",
+    "layer": "frontend-template",
+    "hypothesis": "Thuộc tính binding giá trị hoặc sự kiện (như (click) hoặc ngModel) trên nút '+' bị sai cấu hình trong template HTML của component.",
+    "supporting_evidence": "Nút không có tác dụng khi bấm, không có request mạng hay lỗi console xuất hiện.",
+    "contradicting_evidence": "Nút không bị disabled và elementFromPoint xác nhận bấm đúng nút.",
+    "verification_step": "Kiểm tra DOM elements và Angular DevTools tại phần tử nút '+' xem có thiếu binding sự kiện (click) hay không.",
+    "likelihood": "Medium"
+  }
+]
