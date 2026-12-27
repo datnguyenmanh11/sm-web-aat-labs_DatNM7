@@ -1,3 +1,5 @@
 timestamp,task,event,method,detail,ok
 2026-12-27T10:22:26+07:00,A1,start,Baseline,Review yêu cầu SAOMAI10,
 2026-12-27T10:23:32+07:00,A1,stop,Baseline,x phát hiện có trích dẫn,yes
+2026-12-27T10:29:35+07:00,A2,start,Baseline,Test condition SAOMAI10,
+2026-12-27T10:29:45+07:00,A2,stop,Baseline,…,yes
