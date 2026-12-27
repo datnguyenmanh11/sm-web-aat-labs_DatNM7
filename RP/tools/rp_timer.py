@@ -10,6 +10,7 @@ Cách dùng (chạy từ thư mục gốc repo):
   python RP/tools/rp_timer.py resume A1
   python RP/tools/rp_timer.py stop   A1 --ok yes --note "6 phát hiện có trích dẫn"   # kết thúc + tự đánh giá đạt/không
   python RP/tools/rp_timer.py fix    A1 "Lý do đính chính ..."         # dòng đính chính (không sửa dòng cũ)
+  python RP/tools/rp_timer.py void   A1 "Lý do hủy lần đo ..."        # hủy lần đo trước (giữ nguyên dòng cũ), cho phép start lại
   python RP/tools/rp_timer.py status                                  # xem tác vụ đang chạy
   python RP/tools/rp_timer.py summary                                 # phút làm thực tế (đã trừ gián đoạn)
 
@@ -36,7 +37,13 @@ def rows():
 
 def state(task):
     ev = [r["event"] for r in rows() if r["task"] == task and r["event"] != "fix"]
-    return ev[-1] if ev else None
+    if not ev or ev[-1] == "void":
+        return None   # chưa đo, hoặc lần đo trước đã bị hủy (void) → được start lại
+    return ev[-1]
+
+
+def voids(task):
+    return sum(1 for r in rows() if r["task"] == task and r["event"] == "void")
 
 
 def write(task, event, detail="", ok=""):
@@ -57,7 +64,9 @@ def minutes(task):
         if r["task"] != task:
             continue
         t = dt.datetime.fromisoformat(r["timestamp"])
-        if r["event"] == "start":
+        if r["event"] == "void":
+            t0 = None; total = 0.0; paused = 0.0; p0 = None   # chỉ tính lần đo sau lần void cuối
+        elif r["event"] == "start":
             t0 = t
         elif r["event"] == "pause":
             p0 = t
@@ -74,7 +83,7 @@ def main():
     except Exception:
         pass
     ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["start", "pause", "resume", "stop", "fix", "status", "summary"])
+    ap.add_argument("cmd", choices=["start", "pause", "resume", "stop", "fix", "void", "status", "summary"])
     ap.add_argument("task", nargs="?")
     ap.add_argument("detail", nargs="?", default="")
     ap.add_argument("--ok", choices=["yes", "no"], help="stop: tác vụ đạt tiêu chí chấm (tự đánh giá; mentor chấm lại)")
@@ -87,14 +96,15 @@ def main():
             if r["task"] not in seen:
                 seen.append(r["task"])
         for t in seen:
-            print(f"{t}: trạng thái={state(t)}  phút_làm={minutes(t) if state(t) == 'stop' else '-'}")
+            v = voids(t)
+            print(f"{t}: trạng thái={state(t)}  phút_làm={minutes(t) if state(t) == 'stop' else '-'}" + (f"  (đã hủy {v} lần đo trước)" if v else ""))
         return
     if a.task not in TASKS:
         sys.exit(f"Mã tác vụ phải là A1..A5 hoặc B1..B5 (nhận: {a.task})")
     s = state(a.task)
     if a.cmd == "start":
         if s is not None:
-            sys.exit(f"{a.task} đã có start – không bấm lại; nếu cần, dùng 'fix' để ghi đính chính")
+            sys.exit(f"{a.task} đã có start – không bấm lại; nếu lần đo trước không hợp lệ, dùng 'void' (có lý do) rồi start lại")
         running = [t for t in TASKS if state(t) in ("start", "resume", "pause")]
         if running:
             sys.exit(f"Đang có tác vụ chưa stop: {running} – stop trước (mỗi lúc chỉ 1 tác vụ)")
@@ -116,6 +126,15 @@ def main():
             sys.exit("stop cần --ok yes|no (tác vụ có đạt tiêu chí chấm không)")
         write(a.task, "stop", a.note or a.detail, a.ok)
         print(f"→ {a.task}: {minutes(a.task)} phút làm thực tế (đã trừ gián đoạn). Commit raw log ngay.")
+    elif a.cmd == "void":
+        if s in ("start", "resume", "pause"):
+            sys.exit(f"{a.task} đang chạy – stop trước rồi mới void")
+        if s is None:
+            sys.exit(f"{a.task} chưa có lần đo nào để hủy")
+        if not a.detail:
+            sys.exit("void cần ghi lý do hủy")
+        write(a.task, "void", a.detail)
+        print(f"→ Lần đo trước của {a.task} không tính (dòng cũ giữ nguyên trong log). Có thể start lại.")
     elif a.cmd == "fix":
         if not a.detail:
             sys.exit("fix cần ghi lý do đính chính")

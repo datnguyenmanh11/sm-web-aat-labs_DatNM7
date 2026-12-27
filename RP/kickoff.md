@@ -58,7 +58,7 @@
 2. Mỗi lúc chỉ một tác vụ. Gián đoạn ngoài tầm kiểm soát (mạng, Toolshop chậm, chờ BA) dùng `pause`/`resume` có lý do, ghi thành dòng riêng và không cộng vào thời gian tác vụ.
 3. Chuẩn bị (mở tài liệu, template, môi trường) làm **trước** khi bấm `start`.
 4. Vượt 20 phút thì không dừng đồng hồ giả tạo. Ghi thời gian thật và lý do.
-5. Ghi sai thì dùng `fix` (dòng đính chính có lý do, mentor xác nhận), không sửa dòng cũ.
+5. Ghi sai thì dùng `fix` (dòng đính chính có lý do, mentor xác nhận), không sửa dòng cũ. Lần đo không hợp lệ (ví dụ bấm thử lệnh, không có sản phẩm) thì dùng `void` (có lý do) rồi đo lại. Dòng cũ vẫn giữ nguyên trong log; chỉ tính lần đo sau `void` cuối.
 6. Commit raw log và sản phẩm ngay sau mỗi tác vụ. Commit cuối của Baseline: **"RP-1 Baseline"**.
 7. Báo cáo cả kết quả xấu; không cherry-pick.
 8. Hiệu ứng học: Baseline luôn làm trước. Ghi nhận trong T13 mục 4.
