@@ -18,6 +18,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'ui', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    // RP (CR-01): spec regression chạy trên v4 (R0) và bản hiện tại (R1) qua workflow rp-two-versions
+    { name: 'rp', testMatch: /rp\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     {
       name: 'api', testMatch: /api\/.*\.spec\.ts/,
       use: {

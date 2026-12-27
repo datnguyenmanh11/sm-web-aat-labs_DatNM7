@@ -1,0 +1,48 @@
+name: rp-two-versions
+# RP (CR-01) – chạy MỘT spec regression trên 2 bản Toolshop: R0 = sprint4 (v4) và R1 = sprint5 (bản hiện tại).
+# Toolshop hosted chặn runner GitHub Actions (Cloudflare 403, xem A4-3) → dựng Docker trên runner cho từng bản.
+# Chạy: Actions → rp-two-versions → Run workflow → nhập đường dẫn spec (vd tests/rp/A4_regression.spec.ts).
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: 'Spec cần chạy (đường dẫn trong repo, nằm dưới tests/rp/)'
+        required: true
+        default: 'tests/rp/env_smoke.spec.ts'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: 'R0-v4', sprint: 'sprint4' }
+          - { label: 'R1-current', sprint: 'sprint5' }
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PW_RETRIES: '0'           # chuẩn khóa học: không retry
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/start-toolshop.sh
+        env:
+          SPRINT: ${{ matrix.sprint }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=rp "$SPEC"
+        env:
+          SPEC: ${{ inputs.spec }}         # qua biến môi trường, không chèn thẳng input vào lệnh shell
+          BASE_URL: http://localhost:4200
+          API_URL: http://localhost:8091
+          TOOLSHOP_SPRINT: ${{ matrix.sprint }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rp-${{ matrix.label }}
+          path: |
+            playwright-report
+            results
+          retention-days: 30
