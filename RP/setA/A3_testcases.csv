@@ -1,1 +1,1 @@
-﻿tc_id,req_id,condition_id,title,priority,precondition,steps,test_data,expected,technique,ai_generated,review_status,note
+﻿tc_id,req_id,condition_id,title,priority,preconditions,steps,test_data,expected_result,technique,ai_generated(Y/N),raw_output_ref,review_decision(Keep/Minor-edit/Major-edit/Reject),accepted(Y/N),notes

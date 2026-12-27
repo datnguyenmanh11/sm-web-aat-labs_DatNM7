@@ -1,43 +1,48 @@
-req_id,req_priority,condition_id,tc_id,automated_ui_id,automated_api_id,bug_id,note
-REQ-SF-03,Cao,v1-BVA-01,TC-SF03-01,,,,
-REQ-SF-03,Cao,v1-BVA-04,TC-SF03-02,,,,
-REQ-SF-03,Cao,v1-BVA-02,TC-SF03-03,,,,
-REQ-SF-03,Cao,v1-BVA-03,TC-SF03-04,,,,
-REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-13,TC-SF22-01,tests/ui/checkout.spec.ts › TC-SF22-01,,,
-REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-22,TC-SF22-02,tests/ui/checkout.spec.ts › TC-SF22-02,,,
-REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-14,TC-SF22-03,,,,
-REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-15,TC-SF22-04,,,,
-REQ-SF-23,Cao (không có cột ưu tiên – theo test plan A1),v1-DT-11,TC-SF23-01,,,,
-REQ-SF-23,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-28,TC-SF23-02,,,,
-REQ-SF-23,Cao (không có cột ưu tiên – theo test plan A1),v2-V2-28,TC-SF23-03,,,,
-REQ-SF-15,Trung bình,v1-BVA-09,TC-SF15-01,,,,Mức thiết kế
-REQ-SF-15,Trung bình,v1-DT-01,TC-SF15-02,,,,Mức thiết kế
-REQ-SF-15,Trung bình,v1-BVA-10,TC-SF15-03,,,,Mức thiết kế
-REQ-SF-10,Cao,v1-ST-02,TC-SF10-01,,,,
-REQ-SF-10,Cao,v1-ST-04,TC-SF10-02,,,,
-REQ-SF-12,Cao,v1-EP-08,TC-SF12-01,tests/ui/checkout.spec.ts › TC-SF12-01,,,
-REQ-SF-12,Cao,v1-EP-09,TC-SF12-02,tests/ui/checkout.spec.ts › TC-SF12-02,,,
-REQ-SF-13,Cao,v1-PW-01,TC-SF13-01,tests/ui/checkout.spec.ts › TC-SF13-01,,BUG-A5-04;BUG-A5-05,
-REQ-SF-13,Cao,v1-PW-02,TC-SF13-02,tests/ui/checkout.spec.ts › TC-SF13-02,,BUG-A5-04;BUG-A5-05,
-REQ-SF-32,Trung bình,v1-BVA-19,TC-SF32-01,,,,
-REQ-SF-32,Trung bình,v1-EP-35,TC-SF32-02,,,,
-REQ-SF-20,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-18,TC-SF20-01,,,,
-REQ-SF-20,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-17,TC-SF20-02,,,,
-REQ-SF-21,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-11,TC-SF21-01,,,,
-REQ-SF-24,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-17,TC-SF24-01,,,,
-REQ-SF-24,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-32,TC-SF24-02,,,,
-REQ-SF-04,Cao,v1-EP11-09,TC-SF04-01,tests/ui/cart.spec.ts › TC-SF04-01,,BUG-A5-03,
-REQ-SF-04,Cao,v2-V2-02,TC-SF04-02,tests/ui/cart.spec.ts › TC-SF04-02,,BUG-A5-03,
-REQ-SF-01,Cao,v1-EP11-07,TC-SF01-01,tests/ui/cart.spec.ts › TC-SF01-01,,BUG-A5-01;BUG-A5-02,
-REQ-SF-02,Cao,v1-EP11-08,TC-SF02-01,tests/ui/cart.spec.ts › TC-SF02-01,,,
-REQ-SF-11,Cao,v1-EP11-12,TC-SF11-01,,,,
-REQ-SF-14,Cao,v1-EP11-13,TC-SF14-01,,,,
-REQ-SF-30,Cao,v1-EP11-15,TC-SF30-01,,API-TC-16,,
-REQ-SF-31,Cao,v1-EP11-16,TC-SF31-01,,"API-TC-17, API-TC-19",,
-REQ-SF-06,Trung bình,v1-BVA-05,TC-SF06-01,,,,
-REQ-SF-06,Trung bình,v1-BVA-06,TC-SF06-02,,,,
-REQ-API-02,Cao (không có cột ưu tiên – theo test plan A1),v1-EP11-03,TC-API02-01,,,,
-REQ-NF-01,Cao (không có cột ưu tiên – theo test plan A1),v2-V2-44,TC-NF01-01,,,,
-REQ-API-01,Cao (không có cột ưu tiên – SRS mục 4),,,,"API-TC-01..06, API-TC-20",,A7-3 API suite
-REQ-API-03,Cao (không có cột ưu tiên – SRS mục 4),,,,"API-TC-06..10, API-TC-18",,A7-3 API suite
-REQ-API-04,Cao (không có cột ưu tiên – SRS mục 4),,,,"API-TC-13, API-TC-15, API-TC-19",,A7-3 API suite
+req_id,req_priority,condition_ids,tc_ids,automated_ui(tc_id),automated_api(tc_id),coverage_status(Covered/Partial/Not covered),notes
+REQ-SF-03,Cao,v1-BVA-01,TC-SF03-01,,,Covered,
+REQ-SF-03,Cao,v1-BVA-04,TC-SF03-02,,,Covered,
+REQ-SF-03,Cao,v1-BVA-02,TC-SF03-03,,,Covered,
+REQ-SF-03,Cao,v1-BVA-03,TC-SF03-04,,,Covered,
+REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-13,TC-SF22-01,TC-SF22-01 (tests/ui/checkout.spec.ts),,Covered,
+REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-22,TC-SF22-02,TC-SF22-02 (tests/ui/checkout.spec.ts),,Covered,
+REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-14,TC-SF22-03,,,Covered,
+REQ-SF-22,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-15,TC-SF22-04,,,Covered,
+REQ-SF-23,Cao (không có cột ưu tiên – theo test plan A1),v1-DT-11,TC-SF23-01,,,Covered,
+REQ-SF-23,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-28,TC-SF23-02,,,Covered,
+REQ-SF-23,Cao (không có cột ưu tiên – theo test plan A1),v2-V2-28,TC-SF23-03,,,Covered,
+REQ-SF-15,Trung bình,v1-BVA-09,TC-SF15-01,,,Partial,"Có TC nhưng chỉ ở mức thiết kế – phí vận chuyển chưa có trên UAT Toolshop, chưa thực thi được"
+REQ-SF-15,Trung bình,v1-DT-01,TC-SF15-02,,,Partial,"Có TC nhưng chỉ ở mức thiết kế – phí vận chuyển chưa có trên UAT Toolshop, chưa thực thi được"
+REQ-SF-15,Trung bình,v1-BVA-10,TC-SF15-03,,,Partial,"Có TC nhưng chỉ ở mức thiết kế – phí vận chuyển chưa có trên UAT Toolshop, chưa thực thi được"
+REQ-SF-10,Cao,v1-ST-02,TC-SF10-01,,,Covered,TC Major-edit: đã sửa lớn khi review (không tính accepted)
+REQ-SF-10,Cao,v1-ST-04,TC-SF10-02,,,Covered,
+REQ-SF-12,Cao,v1-EP-08,TC-SF12-01,TC-SF12-01 (tests/ui/checkout.spec.ts),,Covered,
+REQ-SF-12,Cao,v1-EP-09,TC-SF12-02,TC-SF12-02 (tests/ui/checkout.spec.ts),,Covered,
+REQ-SF-13,Cao,v1-PW-01,TC-SF13-01,TC-SF13-01 (tests/ui/checkout.spec.ts),,Covered,"TC Major-edit: đã sửa lớn khi review (không tính accepted); Lỗi liên quan: BUG-A5-04, BUG-A5-05 (A5-3, bản with-bugs)"
+REQ-SF-13,Cao,v1-PW-02,TC-SF13-02,TC-SF13-02 (tests/ui/checkout.spec.ts),,Covered,"TC Major-edit: đã sửa lớn khi review (không tính accepted); Lỗi liên quan: BUG-A5-04, BUG-A5-05 (A5-3, bản with-bugs)"
+REQ-SF-32,Trung bình,v1-BVA-19,TC-SF32-01,,,Covered,
+REQ-SF-32,Trung bình,v1-EP-35,TC-SF32-02,,,Covered,
+REQ-SF-20,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-18,TC-SF20-01,,,Covered,
+REQ-SF-20,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-17,TC-SF20-02,,,Covered,
+REQ-SF-21,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-11,TC-SF21-01,,,Covered,
+REQ-SF-24,Cao (không có cột ưu tiên – theo test plan A1),v1-BVA-17,TC-SF24-01,,,Covered,
+REQ-SF-24,Cao (không có cột ưu tiên – theo test plan A1),v1-EP-32,TC-SF24-02,,,Covered,
+REQ-SF-04,Cao,v1-EP11-09,TC-SF04-01,TC-SF04-01 (tests/ui/cart.spec.ts),,Covered,"Lỗi liên quan: BUG-A5-03 (A5-3, bản with-bugs)"
+REQ-SF-04,Cao,v2-V2-02,TC-SF04-02,TC-SF04-02 (tests/ui/cart.spec.ts),,Covered,"Lỗi liên quan: BUG-A5-03 (A5-3, bản with-bugs)"
+REQ-SF-01,Cao,v1-EP11-07,TC-SF01-01,TC-SF01-01 (tests/ui/cart.spec.ts),,Covered,"Lỗi liên quan: BUG-A5-01, BUG-A5-02 (A5-3, bản with-bugs)"
+REQ-SF-02,Cao,v1-EP11-08,TC-SF02-01,TC-SF02-01 (tests/ui/cart.spec.ts),,Covered,
+REQ-SF-11,Cao,v1-EP11-12,TC-SF11-01,,,Covered,
+REQ-SF-14,Cao,v1-EP11-13,TC-SF14-01,,,Covered,
+REQ-SF-30,Cao,v1-EP11-15,TC-SF30-01,,API-TC-16,Covered,
+REQ-SF-31,Cao,v1-EP11-16,TC-SF31-01,,"API-TC-17, API-TC-19",Covered,
+REQ-SF-06,Trung bình,v1-BVA-05,TC-SF06-01,,,Covered,
+REQ-SF-06,Trung bình,v1-BVA-06,TC-SF06-02,,,Covered,
+REQ-API-02,Cao (không có cột ưu tiên – theo test plan A1),v1-EP11-03,TC-API02-01,,,Covered,
+REQ-NF-01,Cao (không có cột ưu tiên – theo test plan A1),v2-V2-44,TC-NF01-01,,,Covered,
+REQ-API-01,Cao (không có cột ưu tiên – SRS mục 4),(không có – xem A7-3),"API-TC-01..06, API-TC-20",,"API-TC-01..06, API-TC-20",Covered,"Phủ bằng logical TC API của A7-3 (A7-3/api_tc_list.csv), không có TC thủ công T02"
+REQ-API-03,Cao (không có cột ưu tiên – SRS mục 4),(không có – xem A7-3),"API-TC-06..10, API-TC-18",,"API-TC-06..10, API-TC-18",Covered,"Phủ bằng logical TC API của A7-3 (A7-3/api_tc_list.csv), không có TC thủ công T02"
+REQ-API-04,Cao (không có cột ưu tiên – SRS mục 4),(không có – xem A7-3),"API-TC-13, API-TC-15, API-TC-19",,"API-TC-13, API-TC-15, API-TC-19",Covered,"Phủ bằng logical TC API của A7-3 (A7-3/api_tc_list.csv), không có TC thủ công T02"
+REQ-SF-05,Trung bình,v1-EP11-11,,,,Not covered,A2-3 có condition nhưng A3-2 không chọn (ưu tiên REQ Cao/TB kiểm thử được). A1-4 RV-02: REQ mơ hồ/không đo được (không có tiêu chí) – chờ BA
+REQ-SF-07,Thấp,v1-ST-01,,,,Not covered,A2-3 có condition nhưng A3-2 không chọn (ưu tiên Thấp) – bổ sung ở đồ án CP-1
+REQ-SF-16,Trung bình,v1-EP11-14,,,,Not covered,A2-3 có condition nhưng A3-2 không chọn. A1-4 RV-05: 'thân thiện' không có tiêu chí – chờ BA
+REQ-NF-02,— (SRS không ghi ưu tiên),,,,,Not covered,"Không có condition/TC riêng; được áp dụng như quy tắc test data (A3-2/test_data/test_data.csv: @example.com, thẻ test công khai, địa chỉ hư cấu)"
+REQ-NF-03,— (SRS không ghi ưu tiên),,,,,Not covered,Chưa có condition/TC – bổ sung ở đồ án CP-1
