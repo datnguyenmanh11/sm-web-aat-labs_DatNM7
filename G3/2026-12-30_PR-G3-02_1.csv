@@ -1,0 +1,15 @@
+condition_id,req_id,condition,technique(EP/BVA),partition_or_boundary,expected,priority,ai_generated(Y/N),review_decision(Keep/Edit/Reject),note
+COND-REG02-01,REQ-REG-02,Mật khẩu đạt đủ quy tắc REQ-SF-32: ≥ 8 ký tự; có chữ hoa; chữ thường; chữ số; ký tự đặc biệt,EP,Phân vùng hợp lệ (vd Kx7#mQ2v!a),Cho đăng ký thành công,Trung bình (REQ-SF-32),Y,,UAT còn chặn mật khẩu đã lộ (RG-06) → dùng mật khẩu ngẫu nhiên không phổ biến
+COND-REG02-02,REQ-REG-02,Mật khẩu thiếu chữ hoa (đủ các quy tắc còn lại),EP,Phân vùng không hợp lệ: không có A–Z,Không cho đăng ký; hiển thị quy tắc mật khẩu,Trung bình (REQ-SF-32),Y,,
+COND-REG02-03,REQ-REG-02,Mật khẩu thiếu chữ thường (đủ các quy tắc còn lại),EP,Phân vùng không hợp lệ: không có a–z,Không cho đăng ký; hiển thị quy tắc mật khẩu,Trung bình (REQ-SF-32),Y,,
+COND-REG02-04,REQ-REG-02,Mật khẩu thiếu chữ số (đủ các quy tắc còn lại),EP,Phân vùng không hợp lệ: không có 0–9,Không cho đăng ký; hiển thị quy tắc mật khẩu,Trung bình (REQ-SF-32),Y,,
+COND-REG02-05,REQ-REG-02,Mật khẩu thiếu ký tự đặc biệt (đủ các quy tắc còn lại),EP,Phân vùng không hợp lệ: không có ký tự đặc biệt,Không cho đăng ký; hiển thị quy tắc mật khẩu,Trung bình (REQ-SF-32),Y,,Tập ký tự đặc biệt chưa định nghĩa (RG-05) – dùng ký tự phổ biến như ! # @
+COND-REG02-06,REQ-REG-02,Độ dài mật khẩu = 7 (dưới biên tối thiểu; đủ 4 nhóm ký tự),BVA,Biên dưới − 1 = 7,Không cho đăng ký; hiển thị quy tắc mật khẩu,Trung bình (REQ-SF-32),Y,,
+COND-REG02-07,REQ-REG-02,Độ dài mật khẩu = 8 (đúng biên tối thiểu; đủ 4 nhóm ký tự),BVA,Biên dưới = 8,Cho đăng ký thành công,Trung bình (REQ-SF-32),Y,,
+COND-REG02-08,REQ-REG-02,Độ dài mật khẩu = 9 (trên biên tối thiểu; đủ 4 nhóm ký tự),BVA,Biên dưới + 1 = 9,Cho đăng ký thành công,Trung bình (REQ-SF-32),Y,,Không có biên trên (RG-05) → không thiết kế condition độ dài tối đa
+COND-REG04-01,REQ-REG-04,Khách đủ 18 tuổi trở lên,EP,Phân vùng hợp lệ: tuổi ≥ 18 (vd 30 tuổi),Cho đăng ký thành công,— (mini-SRS không ghi ưu tiên; RG-01),Y,,
+COND-REG04-02,REQ-REG-04,Khách dưới 18 tuổi,EP,Phân vùng không hợp lệ: tuổi < 18 (vd 10 tuổi),Không cho đăng ký; báo chưa đủ 18 tuổi,— (mini-SRS không ghi ưu tiên; RG-01),Y,,Thông báo cụ thể chưa có trong SRS (RG-02)
+COND-REG04-03,REQ-REG-04,Ngày sinh = hôm nay − 18 năm + 1 ngày (17 tuổi 364 ngày; vd 2008-12-31 khi đăng ký 2026-12-30),BVA,Biên − 1 ngày,Không cho đăng ký; báo chưa đủ 18 tuổi,— (mini-SRS không ghi ưu tiên; RG-01),Y,,
+COND-REG04-04,REQ-REG-04,Ngày sinh = hôm nay − 18 năm (tròn 18 tuổi đúng ngày đăng ký; vd 2008-12-30),BVA,Đúng biên,Cho đăng ký thành công (đã đủ 18 tuổi),— (mini-SRS không ghi ưu tiên; RG-01),Y,,Open Question RG-09: UAT dùng before:(hôm nay−18 năm) strict → có thể từ chối; nếu UAT từ chối ghi defect/OQ
+COND-REG04-05,REQ-REG-04,Ngày sinh = hôm nay − 18 năm − 1 ngày (18 tuổi 1 ngày; vd 2008-12-29),BVA,Biên + 1 ngày,Cho đăng ký thành công,— (mini-SRS không ghi ưu tiên; RG-01),Y,,
+COND-REG04-06,REQ-REG-04,Ngày sinh ở tương lai (vd ngày mai),EP,Phân vùng không hợp lệ: tuổi < 0 (con của phân vùng < 18),Không cho đăng ký,— (mini-SRS không ghi ưu tiên; RG-01),Y,,Suy từ REG-04 (tuổi < 18); không phải yêu cầu mới
