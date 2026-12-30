@@ -84,4 +84,5 @@
 ## 11. Thay đổi sau kick-off
 | Thời điểm | Mục | Thay đổi | Ai đồng ý |
 |---|---|---|---|
+| 2026-12-30 | 8 | **Công khai rủi ro nhiễm Baseline:** chạy thử RP-2 (trial #6) cho thấy fixture `cartWithProduct` (A4-3) fail trên Docker sprint4 (v4), pass trên bản hiện tại. Chưa chẩn đoán để không ảnh hưởng A4; HV đã biết thông tin này trước khi làm Baseline A4 | (chờ mentor ghi nhận) |
 | 2026-12-30 | 4, 7, 9 | Ghi câu trả lời 3 câu hỏi mở: codegen được dùng (Baseline + After); Docker sprint4 = v4; OBS A5-3 dùng được cho tác vụ 5 | Mentor Loandtt1 (HV chuyển lời) |
