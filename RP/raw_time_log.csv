@@ -3,3 +3,5 @@ timestamp,task,event,method,detail,ok
 2026-12-27T10:23:32+07:00,A1,stop,Baseline,x phát hiện có trích dẫn,yes
 2026-12-27T10:29:35+07:00,A2,start,Baseline,Test condition SAOMAI10,
 2026-12-27T10:29:45+07:00,A2,stop,Baseline,…,yes
+2026-12-30T18:26:33+07:00,A1,void,Baseline,"Bam thu lenh 27/12, khong co san pham",
+2026-12-30T18:26:42+07:00,A2,void,Baseline,"Bam thu lenh 27/12, khong co san pham",
