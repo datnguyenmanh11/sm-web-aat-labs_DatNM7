@@ -2,7 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
-| Version | **v0.2 – NHÁP** (khung RP-2, đã chốt công cụ, chưa soạn prompt / chạy thử) |
+| Version | **v0.3 – NHÁP** (đã chốt công cụ, đã soạn 5 prompt v0.1 + runner Colab; chưa chạy thử) |
 | Trạng thái | Draft → Trial (RP-2) → Reviewed (RP-3, PR "RP workflow v1" được mentor approve) → **Frozen** (trước RP-4) |
 | Commit freeze | (điền khi freeze – mọi thay đổi sau freeze phải ghi kickoff mục 11 và báo mentor) |
 | Người soạn / review | DatNM7 (soạn, trợ lý AI Claude hỗ trợ dựng khung) / mentor Loandtt1 (RP-3) |
@@ -33,13 +33,14 @@
 | B5 RCA 1 lỗi with-bugs | Lỗi mới (không trùng A5-3, bộ A) + bằng chứng hộp đen | PR-RP-B5 v0.1 (từ PR-A5-01) → giả thuyết RCA | Giả thuyết nào có bằng chứng cho/chống; loại giả thuyết sai có lý do; tái hiện ≥ 2 lần | `setB/B5_BUG-RP-B.md`, `setB/B5_RCA_worksheet.md` | tác vụ 5 |
 
 ## 3. Ghi chép bắt buộc
+- Chạy AI: `RP/workflow/rp_ai_runner.py` trên Colab (sửa khối CẤU HÌNH: MODE, TASK, VERSION, INPUTS). Lưu raw output + input đã gửi + log token; gắn cờ Q✓/Q✗ cho trích dẫn.
 - `RP/prompt_record.md`: mỗi lần gọi AI (prompt ID + version, model + tham số, input, raw output, nguồn kiểm chứng, quyết định, phút).
 - `RP/workflow/trial_log.md`: mọi lần chạy thử ở RP-2 và thay đổi workflow kèm lý do.
 - `RP/raw_time_log.csv`: append-only, commit ngay sau mỗi tác vụ.
 
 ## 4. Checklist freeze (trước RP-4)
 - [x] Đã chốt mục 1 (công cụ, tham số) – 2026-12-30.
-- [ ] 5 prompt PR-RP-B1..B5 có nội dung cuối, version v1.0, nằm trong `prompts/`.
+- [ ] 5 prompt PR-RP-B1..B5 có nội dung cuối, version v1.0, nằm trong `prompts/` (hiện: v0.1 nháp, 2026-12-30).
 - [ ] Chạy thử ≥ 1 lần mỗi tác vụ trên dữ liệu không phải bộ B; lỗi đã sửa ghi `trial_log.md`.
 - [ ] Mentor review RP-3 (biên bản `RP/review_RP3.md`) + PR "RP workflow v1" approve.
 - [ ] Ghi commit freeze ở bảng đầu file; đổi trạng thái thành **Frozen**.
@@ -48,4 +49,5 @@
 | Version | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | v0.1 | 2026-12-30 | Dựng khung (chưa chạy thử) | RP-2 |
+| v0.3 | 2026-12-30 | Soạn PR-RP-B1..B5 v0.1 (từ library v2) + `rp_ai_runner.py` (chặn input bộ B ở chế độ trial) | Chuẩn bị chạy thử |
 | v0.2 | 2026-12-30 | Chốt công cụ: Gemini qua Colab `llm_client`, temperature 0.2; B4 AI viết code theo PR-RP-B4 | HV chọn theo đề xuất (tái lập, đúng công cụ khóa duyệt) |
