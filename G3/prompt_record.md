@@ -48,7 +48,7 @@ Phủ đủ từng quy tắc; biên lấy từ con số trong SRS. Không tạo 
 | 1 | 13:30 | 13:37 | 76ba853 |
 | 2 | 13:51 | 13:53 | d6fdfec |
 | 3 | 13:55 | 13:58 | fb56bbc |
-| 4 | 14:00 | | |
+| 4 | 14:00 | 14:08 | 8c67539 |
 
 ## Link run tự động hóa (nhiệm vụ 4)
-- Workflow g3: (HV dán link run xanh sau khi push)
+- Workflow g3: https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52700370614
