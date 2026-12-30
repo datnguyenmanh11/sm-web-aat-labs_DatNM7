@@ -49,13 +49,13 @@ for k, v in vals.items():                      # thay thế có tên (không dù
 PID = f"PR-RP-{TASK} {VERSION}"
 stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
 RAW = REPO / "RP/raw_ai_output"; RAW.mkdir(parents=True, exist_ok=True)
-n = len(list(RAW.glob(f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_*.txt"))) + 1
+n = len([f for f in RAW.glob(f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_*.txt") if not f.name.endswith("_input.txt")]) + 1   # chỉ đếm raw output
 (RAW / f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_{n}_input.txt").write_text(prompt, encoding="utf-8")   # input đã gửi AI
 llm = LLM(log_file=str(REPO / "RP/rp_llm_calls.csv"))
 text = llm.chat([{"role": "user", "content": prompt}], **CFG)
 raw_file = RAW / f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_{n}.txt"
 raw_file.write_text(text, encoding="utf-8")                      # NGUYÊN VĂN – không sửa file này
-print(f"{PID} | {MODE} | model {llm.model} | {CFG} | {stamp:%Y-%m-%d %H:%M:%S} (+07) -> {raw_file.name}")
+print(f"{PID} | file prompt {pfile.name} | {MODE} | model {llm.model} | {CFG} | {stamp:%Y-%m-%d %H:%M:%S} (+07) -> {raw_file.name}")
 print("→ Ghi 1 dòng vào RP/prompt_record.md" + (" và RP/workflow/trial_log.md" if MODE == "trial" else ""))
 
 # Kiểm tra máy (chỉ gắn cờ): trích dẫn có nguyên văn trong input không

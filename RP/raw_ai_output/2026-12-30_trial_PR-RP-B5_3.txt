@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H1",
+    "layer": "frontend-logic",
+    "hypothesis": "Sự kiện click vào nút xóa dòng (X) chưa được gắn hàm xử lý (event listener) tương ứng trong component Angular của trang giỏ hàng.",
+    "supporting_evidence": "Thực tế WB: dòng vẫn còn, tổng không đổi, sessionStorage không đổi, không request mạng, không lỗi console mới. Nút chỉ đổi màu lúc bấm.",
+    "contradicting_evidence": "",
+    "verification_step": "Sử dụng DevTools, kiểm tra tab Event Listeners trên phần tử nút <a class="btn btn-danger"> để xác nhận xem có sự kiện click nào được đăng ký hay không.",
+    "likelihood": "High",
+    "kb_or_req": "REQ-SF-04"
+  },
+  {
+    "id": "H2",
+    "layer": "frontend-logic",
+    "hypothesis": "Hàm xử lý sự kiện xóa sản phẩm đã được gọi nhưng bị lỗi logic bên trong (ví dụ: truyền sai ID hoặc gọi nhầm phương thức), dẫn đến việc mảng giỏ hàng không bị thay đổi.",
+    "supporting_evidence": "sessionStorage không đổi, không request mạng, không lỗi console mới. Đổi số lượng trong giỏ thì tổng giỏ vẫn cập nhật bình thường (chứng tỏ logic cập nhật tổng hoạt động nhưng logic xóa bị bỏ quên hoặc sai).",
+    "contradicting_evidence": "",
+    "verification_step": "Đặt điểm dừng (breakpoint) tại hàm xử lý sự kiện click của nút xóa trong Sources của DevTools và thực hiện bấm nút X để theo dõi luồng thực thi.",
+    "likelihood": "Medium",
+    "kb_or_req": "REQ-SF-04"
+  },
+  {
+    "id": "H3",
+    "layer": "frontend-template",
+    "hypothesis": "Thẻ <a class=\"btn btn-danger\"> thiếu thuộc tính hoặc binding sự kiện (như (click)) trong template HTML của Angular, khiến cú pháp template không kích hoạt hành động xóa.",
+    "supporting_evidence": "Phần tử nút là thẻ <a class=\"btn btn-danger\"> chứa icon, không có href.",
+    "contradicting_evidence": "",
+    "verification_step": "Kiểm tra cấu trúc DOM hoặc Angular DevTools để xem template của nút X có thiếu binding sự kiện hay không.",
+    "likelihood": "Medium",
+    "kb_or_req": "REQ-SF-04"
+  }
+]

@@ -1,0 +1,124 @@
+```json
+[
+  {
+    "tc_id": "TC-B3-01",
+    "req_id": "REQ-SF-01",
+    "condition_id": "v1-EP11-07",
+    "title": "Thêm sản phẩm còn hàng với số lượng hợp lệ vào giỏ hàng",
+    "priority": "Cao",
+    "preconditions": "Khách hàng đã truy cập vào Toolshop và đang ở trang chi tiết của một sản phẩm còn hàng.",
+    "steps": "1. Chọn số lượng sản phẩm.\n2. Bấm nút 'Add to basket'.",
+    "test_data": {
+      "quantity": 3
+    },
+    "expected_result": "Giỏ hàng có thêm 3 đơn vị sản phẩm đó và biểu tượng giỏ hàng hiển thị số lượng mới là 3.",
+    "technique": "EP",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-02",
+    "req_id": "REQ-SF-02",
+    "condition_id": "v1-EP11-08",
+    "title": "Không thể thêm sản phẩm hết hàng vào giỏ hàng",
+    "priority": "Cao",
+    "preconditions": "Khách hàng đang ở trang chi tiết của một sản phẩm hiển thị trạng thái 'Out of stock'.",
+    "steps": "1. Quan sát trạng thái nút thêm vào giỏ.\n2. Thử bấm nút thêm vào giỏ (nếu nút còn hiển thị).",
+    "test_data": {
+      "product_status": "Out of stock"
+    },
+    "expected_result": "Nút thêm vào giỏ bị vô hiệu hóa hoặc hệ thống báo lỗi, giỏ hàng không thay đổi.",
+    "technique": "EP",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-03",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v1-BVA-01",
+    "title": "Kiểm tra biên dưới: Nhập số lượng 0 (ngoài biên dưới)",
+    "priority": "Cao",
+    "preconditions": "Khách hàng đang ở trang chi tiết sản phẩm hoặc trong giỏ hàng.",
+    "steps": "1. Nhập số lượng sản phẩm.\n2. Xác nhận thay đổi/thêm vào giỏ.",
+    "test_data": {
+      "quantity": 0
+    },
+    "expected_result": "Hệ thống không chấp nhận và hiển thị thông báo lỗi số lượng từ 1 đến 10.",
+    "technique": "BVA",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-04",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v1-BVA-03",
+    "title": "Kiểm tra biên trên: Nhập số lượng 10 (tại biên trên)",
+    "priority": "Cao",
+    "preconditions": "Khách hàng đang ở trang chi tiết sản phẩm hoặc trong giỏ hàng.",
+    "steps": "1. Nhập số lượng sản phẩm.\n2. Xác nhận thay đổi/thêm vào giỏ.",
+    "test_data": {
+      "quantity": 10
+    },
+    "expected_result": "Hệ thống chấp nhận số lượng 10 và cập nhật thành công vào giỏ hàng.",
+    "technique": "BVA",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-05",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v1-BVA-04",
+    "title": "Kiểm tra biên trên: Nhập số lượng 11 (ngoài biên trên)",
+    "priority": "Cao",
+    "preconditions": "Khách hàng đang ở trang chi tiết sản phẩm hoặc trong giỏ hàng.",
+    "steps": "1. Nhập số lượng sản phẩm.\n2. Xác nhận thay đổi/thêm vào giỏ.",
+    "test_data": {
+      "quantity": 11
+    },
+    "expected_result": "Hệ thống không chấp nhận và hiển thị thông báo lỗi do vượt quá giới hạn cho phép.",
+    "technique": "BVA",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-06",
+    "req_id": "REQ-SF-04",
+    "condition_id": "v1-EP11-09",
+    "title": "Thay đổi số lượng sản phẩm trong giỏ hàng tính lại tổng tiền đúng",
+    "priority": "Cao",
+    "preconditions": "Giỏ hàng đã có sẵn ít nhất một sản phẩm.",
+    "steps": "1. Truy cập vào trang giỏ hàng (Cart).\n2. Thay đổi số lượng của dòng sản phẩm.\n3. Nhấn cập nhật (nếu có) hoặc kiểm tra tự động.",
+    "test_data": {
+      "new_quantity": 4
+    },
+    "expected_result": "Thành tiền dòng và tổng giỏ hàng được tính toán và cập nhật lại chính xác.",
+    "technique": "EP",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-07",
+    "req_id": "REQ-SF-04",
+    "condition_id": "v1-EP11-10",
+    "title": "Xóa một dòng sản phẩm khỏi giỏ hàng cập nhật đúng tổng tiền",
+    "priority": "Cao",
+    "preconditions": "Giỏ hàng có chứa từ hai dòng sản phẩm trở lên.",
+    "steps": "1. Truy cập vào trang giỏ hàng (Cart).\n2. Bấm nút xóa (Delete/Remove) một dòng sản phẩm.",
+    "test_data": {
+      "removed_item": "Product A.1"
+    },
+    "expected_result": "Dòng sản phẩm bị xóa khỏi giỏ, thành tiền dòng biến mất và tổng giỏ hàng được cập nhật lại đúng.",
+    "technique": "EP",
+    "notes": "Thực thi trực tiếp trên UAT."
+  },
+  {
+    "tc_id": "TC-B3-08",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v2-V2-04",
+    "title": "Nhập số lượng sản phẩm là số âm",
+    "priority": "Cao",
+    "preconditions": "Khách hàng đang ở trang chi tiết sản phẩm hoặc trang giỏ hàng.",
+    "steps": "1. Nhập giá trị số lượng âm vào trường số lượng.\n2. Bấm nút thêm vào giỏ hoặc cập nhật.",
+    "test_data": {
+      "quantity": -1
+    },
+    "expected_result": "Hệ thống không chấp nhận giá trị âm và hiển thị thông báo lỗi phù hợp.",
+    "technique": "EP",
+    "notes": "Thực thi trực tiếp trên UAT."
+  }
+]
+```

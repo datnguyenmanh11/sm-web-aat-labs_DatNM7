@@ -1,0 +1,28 @@
+```ts
+import { test, expect, PRODUCT } from '../fixtures';
+
+const testData = [
+  { quantity: 3 }
+];
+
+for (const data of testData) {
+  test(`TC-SF04-01 - Thay đổi số lượng sản phẩm hợp lệ trong giỏ hàng thành ${data.quantity}`, async ({ cartWithProduct }) => {
+    // Lấy đơn giá ban đầu của sản phẩm
+    const row = cartWithProduct.cartRow(PRODUCT);
+    const unitPriceText = await row.getByTestId('product-price').textContent();
+    const unitPrice = parseFloat(unitPriceText?.replace(/[^0-9.]/g, '') || '0');
+
+    // Bước 1 & 2: Thay đổi số lượng sản phẩm trong giỏ hàng và cập nhật (thực hiện qua phương thức changeQuantity có sẵn trong POM)
+    await cartWithProduct.changeQuantity(PRODUCT, data.quantity);
+
+    // Expected result: Thành tiền của dòng sản phẩm và tổng tiền giỏ hàng được tính toán lại chính xác
+    const expectedLinePrice = unitPrice * data.quantity;
+    
+    // Kiểm tra thành tiền của dòng sản phẩm
+    await expect(row.getByTestId('line-price')).toContainText(expectedLinePrice.toFixed(2));
+
+    // Kiểm tra tổng tiền của toàn bộ giỏ hàng khớp với thành tiền của sản phẩm (giỏ hàng hiện chỉ có 1 sản phẩm này)
+    await expect(cartWithProduct.cartTotal).toContainText(expectedLinePrice.toFixed(2));
+  });
+}
+```
