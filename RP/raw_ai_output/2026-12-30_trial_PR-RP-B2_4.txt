@@ -1,0 +1,462 @@
+[
+  {
+    "condition_id": "T2-01",
+    "req_id": "KB 1",
+    "condition": "Thời gian giao hàng cho đơn nội thành Hà Nội là 1 ngày làm việc (cận dưới của khoảng 1-2 ngày)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "nội thành Hà Nội và TP. Hồ Chí Minh: **1–2 ngày làm việc**",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-02",
+    "req_id": "KB 1",
+    "condition": "Thời gian giao hàng cho đơn nội thành TP. Hồ Chí Minh là 2 ngày làm việc (cận trên của khoảng 1-2 ngày)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "nội thành Hà Nội và TP. Hồ Chí Minh: **1–2 ngày làm việc**",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-03",
+    "req_id": "KB 1",
+    "condition": "Thời gian giao hàng cho đơn các tỉnh khác là 3 ngày làm việc (cận dưới của khoảng 3-5 ngày)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "các tỉnh khác: **3–5 ngày làm việc**",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-04",
+    "req_id": "KB 1",
+    "condition": "Thời gian giao hàng cho đơn các tỉnh khác là 5 ngày làm việc (cận trên của khoảng 3-5 ngày)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "các tỉnh khác: **3–5 ngày làm việc**",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-05",
+    "req_id": "KB 1",
+    "condition": "Kiểm tra việc không giao hàng vào ngày lễ, Tết",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Không giao vào ngày lễ, Tết.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-06",
+    "req_id": "KB 2",
+    "condition": "Phí vận chuyển cho đơn nội thành Hà Nội/TP. Hồ Chí Minh là 25.000đ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "**25.000đ** nội thành Hà Nội/TP. Hồ Chí Minh",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-07",
+    "req_id": "KB 2",
+    "condition": "Phí vận chuyển cho các khu vực khác là 35.000đ",
+    "technique": "**35.000đ** các khu vực khác.",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "**35.000đ** các khu vực khác.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-08",
+    "req_id": "KB 3",
+    "condition": "Giá trị hàng tính sau khi áp dụng mã giảm giá là 499.999đ (ngay dưới ngưỡng 500.000đ)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "cho đơn có giá trị hàng từ **500.000đ** trở lên, tính **sau khi áp dụng mã giảm giá**.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-09",
+    "req_id": "KB 3",
+    "condition": "Giá trị hàng tính sau khi áp dụng mã giảm giá là 500.000đ (tại ngưỡng)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "cho đơn có giá trị hàng từ **500.000đ** trở lên, tính **sau khi áp dụng mã giảm giá**.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-10",
+    "req_id": "KB 3",
+    "condition": "Giá trị hàng tính sau khi áp dụng mã giảm giá là 500.001đ (ngay trên ngưỡng)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "cho đơn có giá trị hàng từ **500.000đ** trở lên, tính **sau khi áp dụng mã giảm giá**.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-11",
+    "req_id": "KB 3",
+    "condition": "Thành viên Vàng được miễn phí vận chuyển mọi đơn",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Thành viên Vàng được miễn phí vận chuyển mọi đơn (KB-06).",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-12",
+    "req_id": "KB 4",
+    "condition": "Kiện nặng 30 kg (tại ngưỡng trọng lượng cồng kềnh)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "đơn có kiện nặng trên **30 kg** cộng thêm **100.000đ** phụ phí, không áp dụng miễn phí vận chuyển cho phần phụ phí này.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-13",
+    "req_id": "KB 4",
+    "condition": "Kiện nặng 30,1 kg (ngay trên ngưỡng trọng lượng cồng kềnh)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "đơn có kiện nặng trên **30 kg** cộng thêm **100.000đ** phụ phí, không áp dụng miễn phí vận chuyển cho phần phụ phí này.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-14",
+    "req_id": "KB 4",
+    "condition": "Kiện nặng 29,9 kg (ngay dưới ngưỡng trọng lượng cồng kềnh)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "đơn có kiện nặng trên **30 kg** cộng thêm **100.000đ** phụ phí, không áp dụng miễn phí vận chuyển cho phần phụ phí này.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-15",
+    "req_id": "KB 5",
+    "condition": "Đơn hàng ở trạng thái Chờ xử lý và lý do hủy là 'không còn nhu cầu'",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "chỉ đơn ở trạng thái **Chờ xử lý** mới được hủy. Lý do hủy hợp lệ: \"không còn nhu cầu\" hoặc \"đặt nhầm\".",
+    "note": "Luật 1: Trạng thái Chờ xử lý + Lý do 'không còn nhu cầu' -> Cho phép hủy"
+  },
+  {
+    "condition_id": "T2-16",
+    "req_id": "KB 5",
+    "condition": "Đơn hàng ở trạng thái Chờ xử lý và lý do hủy là 'đặt nhầm'",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "chỉ đơn ở trạng thái **Chờ xử lý** mới được hủy. Lý do hủy hợp lệ: \"không còn nhu cầu\" hoặc \"đặt nhầm\".",
+    "note": "Luật 2: Trạng thái Chờ xử lý + Lý do 'đặt nhầm' -> Cho phép hủy"
+  },
+  {
+    "condition_id": "T2-17",
+    "req_id": "KB 5",
+    "condition": "Đơn hàng ở trạng thái không phải Chờ xử lý (ví dụ: Đang giao) và lý do hủy là 'không còn nhu cầu'",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "chỉ đơn ở trạng thái **Chờ xử lý** mới được hủy. Lý do hủy hợp lệ: \"không còn nhu cầu\" hoặc \"đặt nhầm\".",
+    "note": "Luật 3: Trạng thái khác Chờ xử lý + Lý do hợp lệ -> Không cho phép hủy"
+  },
+  {
+    "condition_id": "T2-18",
+    "req_id": "KB 5",
+    "condition": "Đơn hàng ở trạng thái Chờ xử lý và lý do hủy không hợp lệ (ví dụ: 'doi y')",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "chỉ đơn ở trạng thái **Chờ xử lý** mới được hủy. Lý do hủy hợp lệ: \"không còn nhu cầu\" hoặc \"đặt nhầm\".",
+    "note": "Luật 4: Trạng thái Chờ xử lý + Lý do không hợp lệ -> Không cho phép hủy"
+  },
+  {
+    "condition_id": "T2-19",
+    "req_id": "KB 6",
+    "condition": "Đổi địa chỉ giao hàng khi đơn đang ở trạng thái Chờ xử lý",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "chỉ khi đơn đang ở trạng thái **Chờ xử lý**.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-20",
+    "req_id": "KB 6",
+    "condition": "Đổi địa chỉ giao hàng khi đơn đã chuyển sang Đang giao",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Đơn đã chuyển sang **Đang giao** thì không đổi được địa chỉ.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-21",
+    "req_id": "KB 7",
+    "condition": "Chuyển trạng thái hợp lệ từ Chờ xử lý sang Đang giao",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Chờ xử lý → Đang giao → Đã giao",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-22",
+    "req_id": "KB 7",
+    "condition": "Chuyển trạng thái hợp lệ từ Đang giao sang Đã giao",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Chờ xử lý → Đang giao → Đã giao",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-23",
+    "req_id": "KB 7",
+    "condition": "Chuyển trạng thái hợp lệ từ Chờ xử lý sang Đã hủy",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "hoặc Chờ xử lý → Đã hủy.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-24",
+    "req_id": "KB 7",
+    "condition": "Chuyển trạng thái không hợp lệ trực tiếp từ Chờ xử lý sang Đã giao",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Chờ xử lý → Đang giao → Đã giao; hoặc Chờ xử lý → Đã hủy.",
+    "note": "Chuyển trạng thái trái quy luật vòng đời"
+  },
+  {
+    "condition_id": "T2-25",
+    "req_id": "KB 7",
+    "condition": "Chuyển trạng thái không hợp lệ từ Đã hủy sang Đang giao",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Chờ xử lý → Đang giao → Đã giao; hoặc Chờ xử lý → Đã hủy.",
+    "note": "Chuyển trạng thái từ trạng thái kết thúc (Đã hủy)"
+  },
+  {
+    "condition_id": "T2-26",
+    "req_id": "REQ-SF-01",
+    "condition": "Thêm sản phẩm vào giỏ hàng từ trang chi tiết sản phẩm còn hàng với số lượng N",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Given đang ở trang chi tiết sản phẩm còn hàng, When chọn số lượng N và bấm \"Thêm vào giỏ\", Then giỏ có thêm N đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-27",
+    "req_id": "REQ-SF-02",
+    "condition": "Thêm sản phẩm vào giỏ khi sản phẩm hiển thị 'Hết hàng'",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Given sản phẩm hiển thị \"Hết hàng\", Then nút thêm vào giỏ bị vô hiệu hoặc hệ thống báo lỗi, giỏ không thay đổi.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-28",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ là 0 (ngay dưới cận dưới của khoảng 1-10)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-29",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ là 1 (tại cận dưới của khoảng 1-10)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-30",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ là 10 (tại cận trên của khoảng 1-10)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-31",
+    "req_id": "REQ-SF-03",
+    "condition": "Nhập số lượng sản phẩm trong giỏ là 11 (ngay trên cận trên của khoảng 1-10)",
+    "technique": "BVA",
+    "priority": "Cao",
+    "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-32",
+    "req_id": "REQ-SF-04",
+    "condition": "Thay đổi số lượng dòng sản phẩm trong giỏ",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-33",
+    "req_id": "REQ-SF-04",
+    "condition": "Xóa dòng sản phẩm trong giỏ hàng",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-34",
+    "req_id": "REQ-SF-05",
+    "condition": "Kiểm tra hiển thị nhanh giỏ hàng với phương án thời gian tải dưới mức cho phép (RV-02)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Giỏ hàng hiển thị nhanh.",
+    "note": "Phương án RV-02: Kiểm tra theo thời gian tải tối đa giả định"
+  },
+  {
+    "condition_id": "T2-35",
+    "req_id": "REQ-SF-06",
+    "condition": "Số lượng sản phẩm cùng loại trong đơn là 19 (ngay dưới ngưỡng mua sỉ)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "When số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-36",
+    "req_id": "REQ-SF-06",
+    "condition": "Số lượng sản phẩm cùng loại trong đơn là 20 (tại ngưỡng mua sỉ)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "When số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-37",
+    "req_id": "REQ-SF-06",
+    "condition": "Số lượng sản phẩm cùng loại trong đơn là 21 (ngay trên ngưỡng mua sỉ)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "When số lượng dòng ≥ 20, Then giảm 5% thành tiền dòng.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-38",
+    "req_id": "REQ-SF-07",
+    "condition": "Giữ lại giỏ hàng của khách đã đăng nhập khi đăng xuất và đăng nhập lại",
+    "technique": "EP",
+    "priority": "Thấp",
+    "source_quote": "Given giỏ có sản phẩm, When đăng xuất rồi đăng nhập lại, Then giỏ còn nguyên.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-39",
+    "req_id": "REQ-SF-10",
+    "condition": "Không thể sang bước sau khi bước trước chưa hợp lệ theo thứ tự 4 bước checkout",
+    "technique": "State transition",
+    "priority": "Cao",
+    "source_quote": "Checkout gồm 4 bước theo thứ tự: Giỏ hàng → Đăng nhập → Địa chỉ thanh toán → Phương thức thanh toán.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-40",
+    "req_id": "REQ-SF-11",
+    "condition": "Hiển thị form đăng nhập/đăng ký khi khách chưa đăng nhập ở bước 2",
+    "technique": "EP",
+    "priority": "Cao",
+    "source_quote": "Given chưa đăng nhập, When ở bước 2, Then hiển thị form đăng nhập/đăng ký.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-41",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường địa chỉ trong các trường bắt buộc thanh toán",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Địa chỉ thanh toán bắt buộc: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính.",
+    "note": "Luật 1: Thiếu trường địa chỉ -> Không sang bước 4, báo lỗi"
+  },
+  {
+    "condition_id": "T2-42",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường thành phố trong các trường bắt buộc thanh toán",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Địa chỉ thanh toán bắt buộc: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính.",
+    "note": "Luật 2: Thiếu trường thành phố -> Không sang bước 4, báo lỗi"
+  },
+  {
+    "condition_id": "T2-43",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường tỉnh/bang trong các trường bắt buộc thanh toán",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Địa chỉ thanh toán bắt buộc: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính.",
+    "note": "Luật 3: Thiếu trường tỉnh/bang -> Không sang bước 4, báo lỗi"
+  },
+  {
+    "condition_id": "T2-44",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường quốc gia trong các trường bắt buộc thanh toán",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Địa chỉ thanh toán bắt buộc: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính.",
+    "note": "Luật 4: Thiếu trường quốc gia -> Không sang bước 4, báo lỗi"
+  },
+  {
+    "condition_id": "T2-45",
+    "req_id": "REQ-SF-12",
+    "condition": "Thiếu trường mã bưu chính trong các trường bắt buộc thanh toán",
+    "technique": "Decision table",
+    "priority": "Cao",
+    "source_quote": "Địa chỉ thanh toán bắt buộc: địa chỉ, thành phố, tỉnh/bang, quốc gia, mã bưu chính.",
+    "note": "Luật 5: Thiếu trường mã bưu chính -> Không sang bước 4, báo lỗi"
+  },
+  {
+    "condition_id": "T2-46",
+    "req_id": "REQ-SF-15",
+    "condition": "Kiểm tra phí vận chuyển nội thành hiển thị ở bước xác nhận",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-47",
+    "req_id": "REQ-SF-15",
+    "condition": "Kiểm tra phí vận chuyển tỉnh khác hiển thị ở bước xác nhận",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "note": ""
+  },
+  {
+    "condition_id": "T2-48",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị đơn hàng là 299.999đ (ngay dưới ngưỡng miễn phí 300.000đ theo phương án RV-04)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "note": "Phương án RV-04: Kiểm thử theo ngưỡng 300.000đ của SRS"
+  },
+  {
+    "condition_id": "T2-49",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị đơn hàng là 300.000đ (tại ngưỡng miễn phí 300.000đ theo phương án RV-04)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "note": "Phương án RV-04: Kiểm thử theo ngưỡng 300.000đ của SRS"
+  },
+  {
+    "condition_id": "T2-50",
+    "req_id": "REQ-SF-15",
+    "condition": "Giá trị đơn hàng là 300.001đ (ngay trên ngưỡng miễn phí 300.000đ theo phương án RV-04)",
+    "technique": "BVA",
+    "priority": "Trung bình",
+    "source_quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "note": "Phương án RV-04: Kiểm thử theo ngưỡng 300.000đ của SRS"
+  },
+  {
+    "condition_id": "T2-51",
+    "req_id": "REQ-SF-16",
+    "condition": "Kiểm tra giao diện thanh toán thân thiện theo tiêu chí UI/UX cụ thể (RV-05)",
+    "technique": "EP",
+    "priority": "Trung bình",
+    "source_quote": "Giao diện thanh toán thân thiện với người dùng.",
+    "note": "Phương án RV-05: Kiểm tra theo hướng dẫn/tiêu chí UI/UX giả định"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H1",
+    "layer": "frontend-logic",
+    "hypothesis": "Trình xử lý sự kiện (event listener/handler) gắn vào nút xóa dòng (X) chưa được liên kết hoặc hàm xóa trong component Angular không được kích hoạt khi người dùng bấm nút.",
+    "supporting_evidence": "Bấm nút X đỏ ở một dòng nhưng dòng vẫn còn, tổng không đổi, sessionStorage không đổi, không có request mạng và không có lỗi console mới. Nút chỉ đổi màu lúc bấm.",
+    "contradicting_evidence": "Đổi số lượng trong giỏ thì tổng giỏ vẫn cập nhật bình thường, chứng tỏ vòng đời component hoặc cơ chế cập nhật giao diện tổng thể vẫn hoạt động.",
+    "verification_step": "Kiểm tra thuộc tính (click binding) như (click) hoặc listener gắn trên phần tử thẻ <a class='btn btn-danger'> trong DOM bằng công cụ DevTools để xem hàm xử lý sự kiện có tồn tại hay không.",
+    "likelihood": "High",
+    "kb_or_req": "REQ-SF-04"
+  },
+  {
+    "id": "H2",
+    "layer": "frontend-logic",
+    "hypothesis": "Hàm xử lý sự kiện xóa sản phẩm được gọi khi bấm nút, nhưng truyền sai tham số định danh (như id hoặc chỉ mục index) khiến logic tìm kiếm và cắt bỏ phần tử trong mảng giỏ hàng thất bại.",
+    "supporting_evidence": "Đã thử 4 lần trên 3 dòng khác nhau nhưng kết quả giống nhau là dòng vẫn còn và sessionStorage['cart'] không đổi.",
+    "contradicting_evidence": "",
+    "verification_step": "Debug bằng cách đặt breakpoint tại sự kiện click của nút xóa trong DevTools hoặc kiểm tra hàm xóa giỏ hàng xem có nhận diện đúng sản phẩm cần xóa hay không.",
+    "likelihood": "Medium",
+    "kb_or_req": "REQ-SF-04"
+  },
+  {
+    "id": "H3",
+    "layer": "frontend-template",
+    "hypothesis": "Thẻ <a class='btn btn-danger'> thiếu thuộc tính điều hướng hoặc liên kết sự kiện (như routerLink, href, hoặc (click)), khiến nó chỉ đóng vai trò là giao diện tĩnh thay đổi màu sắc khi active/hover.",
+    "supporting_evidence": "Phần tử nút là thẻ <a class='btn btn-danger'> chứa icon, không có href, và không gây ra bất kỳ thay đổi nào về dữ liệu hay mạng khi bấm.",
+    "contradicting_evidence": "",
+    "verification_step": "Kiểm tra mã HTML hiển thị của nút X qua Elements panel trong DevTools để xác nhận thiếu các ràng buộc sự kiện Angular.",
+    "likelihood": "Medium",
+    "kb_or_req": "REQ-SF-04"
+  }
+]

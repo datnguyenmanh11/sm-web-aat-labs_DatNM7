@@ -49,7 +49,9 @@ for k, v in vals.items():                      # thay thế có tên (không dù
 PID = f"PR-RP-{TASK} {VERSION}"
 stamp = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
 RAW = REPO / "RP/raw_ai_output"; RAW.mkdir(parents=True, exist_ok=True)
-n = len([f for f in RAW.glob(f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_*.txt") if not f.name.endswith("_input.txt")]) + 1   # chỉ đếm raw output
+idx = [int(m.group(1)) for f in RAW.glob(f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_*.txt")
+       if (m := re.search(r"_(\d+)\.txt$", f.name))]
+n = max(idx, default=0) + 1                     # số lần = lớn nhất hiện có + 1 (không ghi đè lần cũ)
 (RAW / f"{stamp:%Y-%m-%d}_{MODE}_PR-RP-{TASK}_{n}_input.txt").write_text(prompt, encoding="utf-8")   # input đã gửi AI
 llm = LLM(log_file=str(REPO / "RP/rp_llm_calls.csv"))
 text = llm.chat([{"role": "user", "content": prompt}], **CFG)
@@ -76,3 +78,7 @@ if TASK in ("B1", "B2", "B3", "B5"):
                 q = norm(it.get(qkey, "")); flag = "Q✓" if q and q in corpus else "Q✗"
             print(f"{i:02d} [{flag}] " + " | ".join(norm(it.get(k, ""))[:70] for k in list(it)[:4]))
         if qkey: print("\nQ✗ = trích dẫn không có nguyên văn trong input → nghi bịa, kiểm chứng tay trước khi Keep/Edit/Reject.")
+        if TASK == "B3":                          # cổng máy cho tiêu chí tác vụ 3 (chỉ gắn cờ)
+            bad_id = [it.get("tc_id") for it in items if not re.fullmatch(r"TC-B3-0[1-8]", str(it.get("tc_id", "")))]
+            hoac = [it.get("tc_id") for it in items if re.search(r"\bhoặc\b|có thể", str(it.get("expected_result", "")), re.I)]
+            print(f"Cờ B3: số TC = {len(items)} (cần 8) | tc_id sai định dạng: {bad_id or 'không'} | expected có 'hoặc/có thể': {hoac or 'không'}")

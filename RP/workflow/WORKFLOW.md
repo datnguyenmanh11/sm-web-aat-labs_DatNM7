@@ -2,7 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
-| Version | **v0.4 – NHÁP** (chạy thử lần 1 xong; B1 v0.1, B2–B5 v0.2 chờ chạy lại) |
+| Version | **v0.5 – NHÁP** (trial #11–14: B1, B2, B5 đạt; B3 → v0.3; B4 chờ CI) |
 | Trạng thái | Draft → Trial (RP-2) → Reviewed (RP-3, PR "RP workflow v1" được mentor approve) → **Frozen** (trước RP-4) |
 | Commit freeze | (điền khi freeze – mọi thay đổi sau freeze phải ghi kickoff mục 11 và báo mentor) |
 | Người soạn / review | DatNM7 (soạn, trợ lý AI Claude hỗ trợ dựng khung) / mentor Loandtt1 (RP-3) |
@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | B1 Review yêu cầu | KB-06 mục 4 + SRS liên quan | PR-RP-B1 v0.1 (từ PR-A1-01) → danh sách phát hiện có trích dẫn | Mỗi phát hiện: trích dẫn có thật trong KB/SRS? đúng loại? không bịa? câu hỏi rõ? → Keep/Edit/Reject + lý do | `setB/B1_review_log.csv` | kickoff mục 2, tác vụ 1 |
 | B2 Test condition | KB-06 mục 4 + review log B1 | PR-RP-B2 v0.2 (từ PR-A2 khung + PR-A2-V2) → condition theo EP/BVA/DT/ST | Mỗi condition: có `req/KB`, kỹ thuật đúng, không trùng, không suy diễn ngoài KB; mọi điều khoản đã có condition | `setB/B2_conditions.csv` | tác vụ 2 |
-| B3 8 test case | `B2_conditions.csv` + bảng ánh xạ Toolshop | PR-RP-B3 v0.2 (từ PR-A3-TC) → 8 TC T02 | Từng TC: precondition, steps khả thi trên UAT, data giả, expected kiểm chứng được, truy vết → Keep/Minor/Major/Reject | `setB/B3_testcases.csv` | tác vụ 3; acceptance ≥ 90,0% |
+| B3 8 test case | `B2_conditions.csv` + bảng ánh xạ Toolshop | PR-RP-B3 v0.3 (từ PR-A3-TC) → 8 TC T02 | Từng TC: precondition, steps khả thi trên UAT, data giả, expected kiểm chứng được, truy vết → Keep/Minor/Major/Reject | `setB/B3_testcases.csv` | tác vụ 3; acceptance ≥ 90,0% |
 | B4 Script regression hóa đơn | 1 TC của B3 + POM/fixture repo | PR-RP-B4 v0.2 (từ PR-A4-CODE, Gemini) → spec; codegen lấy locator | Đọc từng đoạn code: locator `data-test`/role, web-first, không `waitForTimeout`/skip, retries 0; chạy `rp-two-versions` | `tests/rp/B4_regression.spec.ts`, `setB/B4_ci_run.md` | tác vụ 4 (link run) |
 | B5 RCA 1 lỗi with-bugs | Lỗi mới (không trùng A5-3, bộ A) + bằng chứng hộp đen | PR-RP-B5 v0.2 (từ PR-A5-01) → giả thuyết RCA | Giả thuyết nào có bằng chứng cho/chống; loại giả thuyết sai có lý do; tái hiện ≥ 2 lần | `setB/B5_BUG-RP-B.md`, `setB/B5_RCA_worksheet.md` | tác vụ 5 |
 
@@ -49,6 +49,7 @@
 | Version | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | v0.1 | 2026-12-30 | Dựng khung (chưa chạy thử) | RP-2 |
+| v0.5 | 2026-12-30 | Chạy lại v0.2 (trial #11–14): B2 0/51 Q✗, B3 gộp data-driven nhưng còn tc_id sai + "hoặc" → v0.3, B4 assertion giá trị, B5 JSON hợp lệ; runner: cờ máy B3, đánh số lần theo số lớn nhất | `trial_log.md` #11–14 |
 | v0.4 | 2026-12-30 | Chạy thử lần 1 (trial #1–5, dữ liệu lab cũ): B1 đạt; sửa B2 (trích 1 ô), B3 (gộp data-driven, expected xác định), B4 (assertion giá trị), B5 (JSON hợp lệ) → v0.2. Rủi ro: B2 sinh 55 condition – review có thể vượt 20 phút | `trial_log.md` #1–5 |
 | v0.3 | 2026-12-30 | Soạn PR-RP-B1..B5 v0.1 (từ library v2) + `rp_ai_runner.py` (chặn input bộ B ở chế độ trial) | Chuẩn bị chạy thử |
 | v0.2 | 2026-12-30 | Chốt công cụ: Gemini qua Colab `llm_client`, temperature 0.2; B4 AI viết code theo PR-RP-B4 | HV chọn theo đề xuất (tái lập, đúng công cụ khóa duyệt) |

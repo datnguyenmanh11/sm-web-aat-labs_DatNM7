@@ -37,7 +37,7 @@ exec(open(RUN, encoding="utf-8").read())
 
 ## Ô 3 – B3 8 test case (trial: 16 condition Keep REQ-SF-01..04 của A2-3)
 ```python
-MODE, TASK, VERSION = "trial", "B3", "v0.2"
+MODE, TASK, VERSION = "trial", "B3", "v0.3"
 CFG = {"temperature": 0.2, "max_tokens": 8000}
 INPUTS = {"kb": "KB-02_Van_chuyen.md", "srs": "repo:A1-4/input_srs_12req.md",
           "map": "repo:RP/workflow/trial_inputs/toolshop_map.md",
