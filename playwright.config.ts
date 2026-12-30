@@ -20,6 +20,8 @@ export default defineConfig({
     { name: 'ui', testMatch: /ui\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     // RP (CR-01): spec regression chạy trên v4 (R0) và bản hiện tại (R1) qua workflow rp-two-versions
     { name: 'rp', testMatch: /rp\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    // G3 (gate thi): test tự động của đề nằm trong tests/g3/, chạy bằng workflow g3
+    { name: 'g3', testMatch: /g3\/.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     {
       name: 'api', testMatch: /api\/.*\.spec\.ts/,
       use: {
