@@ -1,0 +1,34 @@
+```json
+[
+  {
+    "id": "H1",
+    "layer": "frontend-logic",
+    "hypothesis": "Trình xử lý sự kiện (event handler) của nút xóa (thẻ a.btn.danger) chưa được gắn kết hoặc hàm xóa bị thiếu logic thao tác trên mảng giỏ hàng.",
+    "supporting_evidence": "Thực tế WB: dòng vẫn còn, tổng không đổi, sessionStorage không đổi, không request mạng, không lỗi console mới. Phần tử nút là thẻ <a class="btn btn-danger"> chứa icon, không có href.",
+    "contradicting_evidence": "Đổi số lượng trong giỏ thì tổng giỏ vẫn cập nhật bình thường.",
+    "verification_step": "Mở DevTools Console, gắn breakpoint vào sự kiện click trên nút xóa hoặc kiểm tra DOM/Listeners của thẻ a.btn.danger xem có hàm JS nào được gán hay không.",
+    "likelihood": "High",
+    "kb_or_req": "REQ-SF-04"
+  },
+  {
+    "id": "H2",
+    "layer": "frontend-logic",
+    "hypothesis": "Hàm xử lý sự kiện click của nút xóa có gọi nhưng truyền sai định danh sản phẩm (id) hoặc index, dẫn đến việc tìm kiếm phần tử trong mảng giỏ hàng thất bại và không làm gì cả.",
+    "supporting_evidence": "bấm nút X đỏ ở một dòng (đã thử 4 lần trên 3 dòng khác nhau). Thực tế WB: dòng vẫn còn, tổng không đổi, sessionStorage không đổi.",
+    "contradicting_evidence": "",
+    "verification_step": "Debug hàm xóa khi bấm nút X để theo dõi tham số truyền vào (id hoặc index) so với cấu trúc mảng trong sessionStorage['cart'].",
+    "likelihood": "Medium",
+    "kb_or_req": "REQ-SF-04"
+  },
+  {
+    "id": "H3",
+    "layer": "client-storage",
+    "hypothesis": "Dữ liệu lưu trong sessionStorage['cart'] bị khóa cấu trúc hoặc cơ chế binding của Angular không nhận biết sự thay đổi ngầm, tuy nhiên thực tế sessionStorage không đổi nên khả năng cao code chưa thực hiện thao tác xóa mảng.",
+    "supporting_evidence": "sessionStorage không đổi, không request mạng.",
+    "contradicting_evidence": "Đổi số lượng trong giỏ thì tổng giỏ vẫn cập nhật bình thường (chứng tỏ cơ chế update tổng/giao diện vẫn hoạt động khi có thay đổi dữ liệu hợp lệ).",
+    "verification_step": "Thực hiện lệnh xóa dữ liệu hoặc can thiệp sửa trực tiếp sessionStorage['cart'] qua Console xem UI có phản hồi lại hay không.",
+    "likelihood": "Low",
+    "kb_or_req": "REQ-SF-04"
+  }
+]
+```

@@ -28,7 +28,7 @@ exec(open(RUN, encoding="utf-8").read())
 
 ## Ô 2 – B2 test condition (trial: như A2-3, review = câu hỏi mở A1-4)
 ```python
-MODE, TASK, VERSION = "trial", "B2", "v0.1"
+MODE, TASK, VERSION = "trial", "B2", "v0.2"
 CFG = {"temperature": 0.2, "max_tokens": 8000}
 INPUTS = {"kb": "KB-02_Van_chuyen.md", "srs": "repo:A1-4/input_srs_12req.md",
           "rv": "repo:A2-3/notebook/A1_open_questions.md", "pfx": "text:T2"}
@@ -37,7 +37,7 @@ exec(open(RUN, encoding="utf-8").read())
 
 ## Ô 3 – B3 8 test case (trial: 16 condition Keep REQ-SF-01..04 của A2-3)
 ```python
-MODE, TASK, VERSION = "trial", "B3", "v0.1"
+MODE, TASK, VERSION = "trial", "B3", "v0.2"
 CFG = {"temperature": 0.2, "max_tokens": 8000}
 INPUTS = {"kb": "KB-02_Van_chuyen.md", "srs": "repo:A1-4/input_srs_12req.md",
           "map": "repo:RP/workflow/trial_inputs/toolshop_map.md",
@@ -47,7 +47,7 @@ exec(open(RUN, encoding="utf-8").read())
 
 ## Ô 4 – B4 script regression (trial: TC-SF04-01 của A3-2, POM/fixture A4-3)
 ```python
-MODE, TASK, VERSION = "trial", "B4", "v0.1"
+MODE, TASK, VERSION = "trial", "B4", "v0.2"
 CFG = {"temperature": 0.2, "max_tokens": 6000}
 INPUTS = {"tc": "repo:RP/workflow/trial_inputs/b4_tc_A3-2_TC-SF04-01.json",
           "pom": "repo:tests/fixtures.ts + repo:pages/ProductPage.ts + repo:pages/CheckoutPage.ts",
@@ -59,7 +59,7 @@ Sau khi chạy: copy khối ```ts trong raw output thành `tests/rp/TRIAL_B4.spe
 
 ## Ô 5 – B5 RCA (trial: BUG-A5-03 của A5-3)
 ```python
-MODE, TASK, VERSION = "trial", "B5", "v0.1"
+MODE, TASK, VERSION = "trial", "B5", "v0.2"
 CFG = {"temperature": 0.2, "max_tokens": 4000}
 INPUTS = {"bug": "repo:RP/workflow/trial_inputs/b5_bug_A5-3_BUG-A5-03.md"}
 exec(open(RUN, encoding="utf-8").read())

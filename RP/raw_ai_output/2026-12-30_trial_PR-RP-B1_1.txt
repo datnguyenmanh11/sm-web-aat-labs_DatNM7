@@ -1,0 +1,83 @@
+[
+  {
+    "req_id": "REQ-SF-05",
+    "kb_section": "",
+    "issue_type": "Mo ho",
+    "quote": "Giỏ hàng hiển thị nhanh.",
+    "explanation": "Tiêu chí chấp nhận để trống và thuật ngữ 'hiển thị nhanh' không có định nghĩa kỹ thuật cụ thể (ví dụ: thời gian phản hồi dưới bao nhiêu mili-giây), dẫn đến không rõ ràng khi kiểm thử.",
+    "clarification_question": "'Hiển thị nhanh' được định nghĩa chính xác bằng mốc thời gian phản hồi (latency/load time) là bao nhiêu giây/mili-giây?",
+    "severity": "Minor"
+  },
+  {
+    "req_id": "REQ-SF-15",
+    "kb_section": "3",
+    "issue_type": "Mau thuan",
+    "quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "explanation": "Yêu cầu REQ-SF-15 quy định miễn phí vận chuyển cho đơn từ 300.000đ, mâu thuẫn với quy định tại mục 3 của KB-02 yêu cầu giá trị hàng từ 500.000đ trở lên mới được miễn phí vận chuyển.",
+    "clarification_question": "Ngưỡng giá trị đơn hàng được áp dụng miễn phí vận chuyển chính xác là bao nhiêu: 300.000đ (theo SRS) hay 500.000đ (theo KB-02)?",
+    "severity": "Critical"
+  },
+  {
+    "req_id": "REQ-SF-15",
+    "kb_section": "3",
+    "issue_type": "Thieu",
+    "quote": "miễn phí vận chuyển cho đơn từ 300.000đ",
+    "explanation": "SRS thiếu quy tắc tính toán phí vận chuyển liên quan đến điều kiện 'tính sau khi áp dụng mã giảm giá' và quy tắc 'Thành viên Vàng được miễn phí vận chuyển mọi đơn' được nêu tại mục 3 của KB-02.",
+    "clarification_question": "Hệ thống có cần áp dụng quy tắc tính phí vận chuyển sau khi trừ mã giảm giá và miễn phí cho Thành viên Vàng như trong KB-02 không?",
+    "severity": "Major"
+  },
+  {
+    "req_id": "REQ-SF-15",
+    "kb_section": "4",
+    "issue_type": "Thieu",
+    "quote": "Phí vận chuyển: 25.000đ nội thành, 35.000đ tỉnh khác; miễn phí vận chuyển cho đơn từ 300.000đ.",
+    "explanation": "SRS không đề cập đến quy định phụ phí hàng cồng kềnh (đơn có kiện nặng trên 30 kg cộng thêm 100.000đ phụ phí và không áp dụng miễn phí vận chuyển cho phần phụ phí này) được quy định tại mục 4 của KB-02.",
+    "clarification_question": "Tính năng tính phí vận chuyển có cần tích hợp phụ phí cho hàng cồng kềnh trên 30kg theo KB-02 không?",
+    "severity": "Major"
+  },
+  {
+    "req_id": "REQ-SF-16",
+    "kb_section": "",
+    "issue_type": "Khong kiem thu duoc",
+    "quote": "Giao diện thanh toán thân thiện với người dùng.",
+    "explanation": "Tiêu chí chấp nhận để trống và cụm từ 'thân thiện với người dùng' mang tính chủ quan, không có tiêu chí đo lường cụ thể nên không thể kiểm thử tự động hay kiểm thử chức năng một cách khách quan.",
+    "clarification_question": "Những tiêu chí cụ thể nào (ví dụ: chuẩn UX, số bước thao tác, hoặc tuân thủ guideline thiết kế nào) định nghĩa tính 'thân thiện với người dùng' cho giao diện thanh toán?",
+    "severity": "Minor"
+  },
+  {
+    "req_id": "KB",
+    "kb_section": "1",
+    "issue_type": "Thieu",
+    "quote": "1. Thời gian giao: nội thành Hà Nội và TP. Hồ Chí Minh: 1–2 ngày làm việc; các tỉnh khác: 3–5 ngày làm việc. Không giao vào ngày lễ, Tết.",
+    "explanation": "Toàn bộ thông tin về thời gian giao hàng, khu vực nội thành/tỉnh khác và quy định không giao ngày lễ, Tết theo KB-02 hoàn toàn không được đưa vào bất kỳ REQ nào trong phạm vi SRS của giỏ hàng và checkout.",
+    "clarification_question": "Thông tin về thời gian giao hàng dự kiến có cần hiển thị tại bước checkout hoặc trang xác nhận đơn hàng không?",
+    "severity": "Major"
+  },
+  {
+    "req_id": "KB",
+    "kb_section": "5",
+    "issue_type": "Thieu",
+    "quote": "5. Hủy đơn: chỉ đơn ở trạng thái Chờ xử lý mới được hủy. Lý do hủy hợp lệ: \"không còn nhu cầu\" hoặc \"đặt nhầm\".",
+    "explanation": "Quy định về việc hủy đơn hàng (trạng thái cho phép hủy và lý do hủy hợp lệ) trong KB-02 không được đặc tả ở bất kỳ REQ nào trong SRS.",
+    "clarification_question": "Luồng hủy đơn hàng có nằm trong phạm vi phát triển của giai đoạn này không, và hệ thống cần cho phép chọn lý do hủy hay không?",
+    "severity": "Major"
+  },
+  {
+    "req_id": "KB",
+    "kb_section": "6",
+    "issue_type": "Thieu",
+    "quote": "6. Đổi địa chỉ giao hàng: chỉ khi đơn đang ở trạng thái Chờ xử lý. Đơn đã chuyển sang Đang giao thì không đổi được địa chỉ.",
+    "explanation": "Quy định về việc đổi địa chỉ giao hàng theo trạng thái đơn hàng trong KB-02 hoàn toàn thiếu trong SRS.",
+    "clarification_question": "Khách hàng hoặc quản trị viên có tính năng đổi địa chỉ giao hàng khi đơn ở trạng thái 'Chờ xử lý' trong hệ thống này không?",
+    "severity": "Major"
+  },
+  {
+    "req_id": "KB",
+    "kb_section": "7",
+    "issue_type": "Thieu",
+    "quote": "7. Trạng thái đơn: Chờ xử lý → Đang giao → Đã giao; hoặc Chờ xử lý → Đã hủy. Đơn đã giao có thể phát sinh trạng thái Đổi/Trả theo KB-01.",
+    "explanation": "Sơ đồ trạng thái đơn hàng quy định tại KB-02 không được ánh xạ hoặc đặc tả trong các yêu cầu của SRS.",
+    "clarification_question": "Hệ thống có cần quản lý các trạng thái đơn hàng (Chờ xử lý, Đang giao, Đã giao, Đã hủy) tương ứng với các hành động trong giỏ hàng/checkout không?",
+    "severity": "Major"
+  }
+]
