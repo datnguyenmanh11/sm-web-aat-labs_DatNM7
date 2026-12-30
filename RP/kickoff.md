@@ -30,6 +30,7 @@
 - **Không dùng GenAI** dưới bất kỳ hình thức nào để sinh, đánh giá hay rà soát nội dung: không Gemini, không ChatGPT, **không trợ lý Claude**, không Copilot hay gợi ý code AI trong IDE.
 - **Được dùng** (như trước khóa): IDE (đã tắt gợi ý AI), DevTools, Playwright và trình chạy test, template T02/T03/RCA, khung POM/fixture có sẵn của repo (tái sử dụng từ A4-3, ghi nguồn), tài liệu SRS/KB.
 - **Câu hỏi cho mentor:** Playwright codegen (ghi thao tác, không phải GenAI) có được dùng ở Baseline không? Nếu được thì cũng được dùng ở After (giữ công bằng).
+  - **Trả lời (2026-12-30, mentor Loandtt1 – HV ghi lại):** Có. Codegen được dùng ở cả Baseline và After.
 - Lỡ dùng AI thì ghi trung thực vào F3 log và báo mentor.
 
 ## 5. Mốc acceptance rate
@@ -47,7 +48,7 @@
 | Toolshop R0 (v4) hosted | https://v4.practicesoftwaretesting.com – title "Toolshop - v4.0"; API `api-v4…/status` = `{"version":"4.0"}` |
 | Toolshop R1 (bản hiện tại) hosted | https://practicesoftwaretesting.com – title "Toolshop - v5.0", footer "v2.5 \| Built 2026-12-22 \| Angular 20.0.5"; API `/status` = `{"version":"5.0"}`. **Khác build lúc làm lab (2026-12-14)** |
 | Toolshop with-bugs | https://with-bugs.practicesoftwaretesting.com (v5.0 with bugs); API `api-with-bugs…/status` 200 |
-| CI (tác vụ 4) | Workflow `rp-two-versions`: Docker image dựng sẵn `testsmith/practice-software-testing-sprint4-*` (R0) và `…-sprint5-*` (R1), clone repo testsmith-io/practice-software-testing nhánh `main` (commit 296d0fb lúc chuẩn bị). Lý do: hosted chặn runner GitHub Actions (Cloudflare, xem A4-3). Docker sprint4 tương ứng v4 hosted (cần mentor chấp nhận) |
+| CI (tác vụ 4) | Workflow `rp-two-versions`: Docker image dựng sẵn `testsmith/practice-software-testing-sprint4-*` (R0) và `…-sprint5-*` (R1), clone repo testsmith-io/practice-software-testing nhánh `main` (commit 296d0fb lúc chuẩn bị). Lý do: hosted chặn runner GitHub Actions (Cloudflare, xem A4-3). Docker sprint4 tương ứng v4 hosted – **mentor Loandtt1 chấp nhận Docker sprint4 = bản v4 (R0), 2026-12-30** |
 | Trình duyệt / máy | Cùng máy và cùng trình duyệt cho A và B (học viên ghi: …) |
 | Playwright | `@playwright/test` 1.48.2 (ghim trong package.json), Chromium của Playwright |
 | SRS / KB | Bộ tài liệu khóa học (U05, file ngày 2026-11-03): `02_SRS_Storefront.md` sha256 `fad8c2bcf0c9458c…`; `KB-06_Khuyen_mai_thanh_vien.md` (hiệu lực 01/01/2026) sha256 `523f01d4e9902786…` |
@@ -72,6 +73,7 @@
   - BUG-A5-05: trường Payment không đổi theo phương thức.
 - **Quan sát đã ghi trong test summary A5-3 (OBS-01..06):** thành tiền dòng "$00.00"; header cột xóa; nút Address không nhãn; lỗi chính tả; menu Home → Contact; nút favourites đè nút cart.
 - **Câu hỏi cho mentor:** các OBS chưa phân tích có được dùng cho tác vụ 5 không, hay phải chọn lỗi hoàn toàn mới?
+  - **Trả lời (2026-12-30, mentor Loandtt1 – HV ghi lại):** Có. OBS-01..06 của A5-3 được dùng cho tác vụ 5.
 
 ## 10. Xác nhận
 | Vai trò | Tên | Thời điểm | Ghi chú |
@@ -82,4 +84,4 @@
 ## 11. Thay đổi sau kick-off
 | Thời điểm | Mục | Thay đổi | Ai đồng ý |
 |---|---|---|---|
-| | | | |
+| 2026-12-30 | 4, 7, 9 | Ghi câu trả lời 3 câu hỏi mở: codegen được dùng (Baseline + After); Docker sprint4 = v4; OBS A5-3 dùng được cho tác vụ 5 | Mentor Loandtt1 (HV chuyển lời) |
