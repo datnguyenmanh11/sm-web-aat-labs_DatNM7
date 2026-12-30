@@ -8,6 +8,7 @@
 | 1 | 2026-12-30 13:30 | PR-G3-01 v1.0 (dựa trên PR-A1-01) | Review mini-SRS REQ-REG: lỗi yêu cầu + câu hỏi làm rõ | Claude claude-opus-5-5 (hội thoại, không chỉnh tham số) | Đề G3-A mini-SRS; REQ-SF-32 (02_SRS_Storefront.md sha256 fad8c2bc…); mã nguồn Toolshop ad84108 | `raw_ai_output/2026-12-30_PR-G3-01_1.md` | SRS, UAT (mã nguồn) | Giữ nội dung 11/11, sửa severity cả 11 → High, 0 loại | 7 |
 | 2 | 2026-12-30 13:51 | PR-G3-02 v1.0 (dựa trên PR-A2-EP/BVA) | Test condition EP/BVA cho REQ-REG-02 (theo REQ-SF-32) và REQ-REG-04 | Claude claude-opus-5-5 (hội thoại, không chỉnh tham số) | Đề G3-A REG-02, REG-04; REQ-SF-32; kết quả review nhiệm vụ 1 (RG-05, RG-06, RG-09) | `raw_ai_output/2026-12-30_PR-G3-02_1.csv` | SRS, UAT (mã nguồn) | 14 AI → 13 giữ: 8 Keep, 5 Edit (ưu tiên REG-04 — → High), 1 Reject (COND-REG04-06) | 2 |
 | 3 | 2026-12-30 13:55 | PR-G3-03 v1.0 (dựa trên PR-A3-TC) | 8 test case T02 có truy vết REQ/condition | Claude claude-opus-5-5 (hội thoại, không chỉnh tham số) | Đề G3-A; `G3/test_conditions.csv` (13 condition sau review); review nhiệm vụ 1 | `raw_ai_output/2026-12-30_PR-G3-03_1.csv` | SRS, UAT (mã nguồn) | 8/8 Keep (giữ ưu tiên theo SRS; chọn TC-REG-001, 002 để tự động hóa) | 3 |
+| 4 | 2026-12-30 14:00 | PR-G3-04 v1.0 (dựa trên PR-A4-CODE) | Code Playwright TC-REG-001, TC-REG-002 | Claude claude-opus-5-5 (hội thoại, không chỉnh tham số) | `G3/test_cases.csv`; mã nguồn trang Register Toolshop ad84108 (data-test, validator); fixture/POM A4-3 | `tests/g3/register.spec.ts` (bản AI đầu tiên, commit task4) | UAT (CI Docker sprint5) | (HV điền sau khi đọc code + run) | (HV điền) |
 
 ## Nội dung prompt (theo version)
 ### PR-G3-01 v1.0
@@ -21,6 +22,12 @@ Không thêm yêu cầu ngoài đề.
 Viết đúng 8 test case theo header T02 cho mini-SRS REQ-REG, mỗi REQ có ít nhất 1 TC; mỗi TC truy vết req_id + condition_id
 (từ G3/test_conditions.csv). Dữ liệu giả @example.com, mật khẩu ngẫu nhiên. Nhóm các condition cùng expected thành 1 TC data-driven.
 TC không kiểm chứng được trên UAT thì ghi Blocked + lý do. Đề xuất 2 TC phù hợp tự động hóa.
+```
+### PR-G3-04 v1.0
+```
+Viết Playwright TypeScript cho TC-REG-001 và TC-REG-002 (data-driven 4 bộ) theo mẫu A4-3: tên test bắt đầu TC ID,
+locator getByTestId theo data-test của trang Register, web-first assertion, không waitForTimeout/retry/skip,
+dữ liệu giả @example.com riêng mỗi test, tái dùng ADDRESS + CheckoutPage.fillBillingAddress (chờ postcode lookup).
 ```
 ### PR-G3-02 v1.0
 ```
@@ -40,6 +47,8 @@ Phủ đủ từng quy tắc; biên lấy từ con số trong SRS. Không tạo 
 |---|---|---|---|
 | 1 | 13:30 | 13:37 | 76ba853 |
 | 2 | 13:51 | 13:53 | d6fdfec |
-| 3 | 13:55 | 13:58 | (HV điền hash sau khi commit) |
+| 3 | 13:55 | 13:58 | fb56bbc |
+| 4 | 14:00 | | |
 
 ## Link run tự động hóa (nhiệm vụ 4)
+- Workflow g3: (HV dán link run xanh sau khi push)
