@@ -1,0 +1,160 @@
+```json
+[
+  {
+    "tc_id": "TC-B3-01",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v1-BVA-01, v2-V2-04",
+    "title": "Kiểm tra hệ thống từ chối khi nhập số lượng sản phẩm không hợp lệ (số lượng < 1)",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập vào Toolshop, đang ở trang chi tiết của một sản phẩm còn hàng.",
+    "steps": "1. Tại trường quantity, xóa giá trị cũ.\n2. Nhập giá trị test_data.\n3. Bấm nút 'Add to cart'.",
+    "test_data": [
+      {
+        "quantity": "0"
+      },
+      {
+        "quantity": "-1"
+      }
+    ],
+    "expected_result": "Hệ thống không chấp nhận và hiển thị thông báo lỗi, giỏ hàng không thay đổi.",
+    "technique": "BVA / EP",
+    "notes": "Cần BA chốt: thông báo lỗi cụ thể cho giá trị nhỏ hơn 1."
+  },
+  {
+    "tc_id": "TC-B3-02",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v1-BVA-04",
+    "title": "Kiểm tra hệ thống từ chối khi nhập số lượng sản phẩm vượt quá biên trên (> 10)",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập vào Toolshop, đang ở trang chi tiết của một sản phẩm còn hàng.",
+    "steps": "1. Tại trường quantity, xóa giá trị cũ.\n2. Nhập giá trị 11.\n3. Bấm nút 'Add to cart'.",
+    "test_data": [
+      {
+        "quantity": "11"
+      }
+    ],
+    "expected_result": "Hệ thống không chấp nhận và hiển thị thông báo, giỏ hàng không thay đổi.",
+    "technique": "BVA",
+    "notes": "Mâu thuẫn với chính sách mua sỉ >= 20, cần BA làm rõ giới hạn tối đa của giỏ hàng."
+  },
+  {
+    "tc_id": "TC-B3-03",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v2-V2-05, v2-V2-06",
+    "title": "Kiểm tra hệ thống từ chối khi nhập số lượng sản phẩm không phải là số nguyên hợp lệ",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập vào Toolshop, đang ở trang chi tiết của một sản phẩm còn hàng.",
+    "steps": "1. Tại trường quantity, xóa giá trị cũ.\n2. Nhập giá trị test_data.\n3. Bấm nút 'Add to cart'.",
+    "test_data": [
+      {
+        "quantity": "abc"
+      },
+      {
+        "quantity": "2.5"
+      }
+    ],
+    "expected_result": "Hệ thống không chấp nhận và hiển thị thông báo, giỏ hàng không thay đổi.",
+    "technique": "EP",
+    "notes": ""
+  },
+  {
+    "tc_id": "TC-B3-04",
+    "req_id": "REQ-SF-03",
+    "condition_id": "v1-BVA-02, v1-BVA-03, v1-EP-01, v2-V2-10, v2-V2-11",
+    "title": "Kiểm tra thêm sản phẩm vào giỏ với các giá trị số lượng hợp lệ thuộc khoảng [1, 10]",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập vào Toolshop, đang ở trang chi tiết của một sản phẩm còn hàng.",
+    "steps": "1. Tại trường quantity, nhập giá trị test_data.\n2. Bấm nút 'Add to cart'.\n3. Kiểm tra biểu tượng giỏ hàng (Cart) và số lượng hiển thị.",
+    "test_data": [
+      {
+        "quantity": "1"
+      },
+      {
+        "quantity": "2"
+      },
+      {
+        "quantity": "5"
+      },
+      {
+        "quantity": "9"
+      },
+      {
+        "quantity": "10"
+      }
+    ],
+    "expected_result": "Giỏ có thêm N đơn vị sản phẩm tương ứng và biểu tượng giỏ hiển thị số lượng mới chính xác.",
+    "technique": "EP / BVA",
+    "notes": "Kết hợp các giá trị biên và miền hợp lệ có chung kết quả chấp nhận."
+  },
+  {
+    "tc_id": "TC-B3-05",
+    "req_id": "REQ-SF-01",
+    "condition_id": "v1-EP11-07, v2-V2-01",
+    "title": "Thêm sản phẩm mới và thêm lặp lại sản phẩm đã có trong giỏ hàng",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập vào Toolshop, đang ở trang chi tiết sản phẩm còn hàng.",
+    "steps": "1. Chọn số lượng 3 cho sản phẩm A và bấm 'Add to cart'.\n2. Tiếp tục chọn số lượng 2 cho sản phẩm A và bấm 'Add to cart'.\n3. Truy cập vào trang Cart kiểm tra.",
+    "test_data": [
+      {
+        "product": "Combination Pliers",
+        "first_quantity": "3",
+        "second_quantity": "2"
+      }
+    ],
+    "expected_result": "Giỏ có thêm tổng số lượng đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới cập nhật.",
+    "technique": "EP / State transition",
+    "notes": ""
+  },
+  {
+    "tc_id": "TC-B3-06",
+    "req_id": "REQ-SF-02",
+    "condition_id": "v1-EP11-08",
+    "title": "Kiểm tra sản phẩm hết hàng không được thêm vào giỏ",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập vào Toolshop, đang ở trang chi tiết của một sản phẩm hiển thị trạng thái 'Out of stock'.",
+    "steps": "1. Quan sát trạng thái nút thêm vào giỏ.\n2. Thử thao tác bấm nút 'Add to cart' (nếu nút chưa bị vô hiệu hóa).",
+    "test_data": [
+      {
+        "product_status": "Out of stock"
+      }
+    ],
+    "expected_result": "Nút thêm vào giỏ bị vô hiệu hoặc hệ thống báo lỗi, giỏ không thay đổi.",
+    "technique": "EP",
+    "notes": ""
+  },
+  {
+    "tc_id": "TC-B3-07",
+    "req_id": "REQ-SF-04",
+    "condition_id": "v1-EP11-09",
+    "title": "Kiểm tra thay đổi số lượng dòng sản phẩm hợp lệ trong giỏ hàng",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập, giỏ hàng đã có sẵn ít nhất một sản phẩm.",
+    "steps": "1. Truy cập trang Cart.\n2. Thay đổi số lượng tại dòng sản phẩm thành giá trị mới.\n3. Kiểm tra thành tiền dòng và tổng giỏ hàng.",
+    "test_data": [
+      {
+        "new_quantity": "4"
+      }
+    ],
+    "expected_result": "Thành tiền dòng và tổng giỏ được tính lại đúng theo số lượng mới.",
+    "technique": "EP",
+    "notes": ""
+  },
+  {
+    "tc_id": "TC-B3-08",
+    "req_id": "REQ-SF-04",
+    "condition_id": "v1-EP11-10, v2-V2-02",
+    "title": "Kiểm tra xóa dòng sản phẩm và xóa toàn bộ đưa giỏ hàng về trạng thái rỗng",
+    "priority": "Cao",
+    "preconditions": "Đã đăng nhập, giỏ hàng có chứa sản phẩm.",
+    "steps": "1. Truy cập trang Cart.\n2. Bấm nút xóa (Delete/Trash icon) trên dòng sản phẩm.\n3. Kiểm tra trạng thái hiển thị của giỏ hàng và tổng tiền.",
+    "test_data": [
+      {
+        "action": "Delete item"
+      }
+    ],
+    "expected_result": "Thành tiền dòng và tổng giỏ được cập nhật đúng, giỏ hàng chuyển về trạng thái rỗng (tổng = 0).",
+    "technique": "EP / State transition",
+    "notes": ""
+  }
+]
+```

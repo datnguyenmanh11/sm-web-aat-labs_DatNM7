@@ -3,8 +3,8 @@
 | Bài | Sản phẩm | Trạng thái |
 |---|---|---|
 | RP-1 | `kickoff.md` (protocol, mentor xác nhận), `raw_time_log.csv` + `T06_KPI_AAT.csv` (Baseline), `setA/` | Đã chuẩn bị – chờ kick-off |
-| RP-2 | `workflow/WORKFLOW.md`, `workflow/trial_log.md`, `workflow/prompts/`, `prompt_record.md`, `raw_ai_output/`; khung `setB/` | Khung v0.1 – chờ chốt công cụ AI, soạn prompt, chạy thử |
-| RP-3 | `review_RP3.md` (biên bản mentor) + PR "RP workflow v1" được approve | Chưa |
+| RP-2 | `workflow/WORKFLOW.md`, `workflow/trial_log.md`, `workflow/prompts/`, `prompt_record.md`, `raw_ai_output/`; khung `setB/` | Workflow v0.6: trial #1–16 xong; B1, B2, B3, B5 v1.0; B4 chờ phần v4 sau Baseline A4 |
+| RP-3 | `review_RP3.md` (biên bản mentor) + PR "RP workflow v1" được approve | Biên bản đã chuẩn bị mục 1–3 – chờ họp mentor |
 | RP-4 | `workflow/WORKFLOW.md` (frozen), `setB/`, T06 (After) | Chưa |
 | RP-5 | `T13_RP_Report.md`, evidence index (E-RP-xx) | Chưa |
 

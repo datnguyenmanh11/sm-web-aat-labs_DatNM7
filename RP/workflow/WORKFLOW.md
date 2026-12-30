@@ -2,7 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
-| Version | **v0.5 – NHÁP** (trial #11–14: B1, B2, B5 đạt; B3 → v0.3; B4 chờ CI) |
+| Version | **v0.6 – NHÁP** (B1, B2, B3, B5 prompt v1.0; B4 v0.2 đạt bản hiện tại, phần v4 chờ sau Baseline A4) |
 | Trạng thái | Draft → Trial (RP-2) → Reviewed (RP-3, PR "RP workflow v1" được mentor approve) → **Frozen** (trước RP-4) |
 | Commit freeze | (điền khi freeze – mọi thay đổi sau freeze phải ghi kickoff mục 11 và báo mentor) |
 | Người soạn / review | DatNM7 (soạn, trợ lý AI Claude hỗ trợ dựng khung) / mentor Loandtt1 (RP-3) |
@@ -26,11 +26,11 @@
 ## 2. Quy trình từng tác vụ
 | Tác vụ | Input | Bước AI (prompt) | Cổng review của HV (checklist) | Output | Đạt khi |
 |---|---|---|---|---|---|
-| B1 Review yêu cầu | KB-06 mục 4 + SRS liên quan | PR-RP-B1 v0.1 (từ PR-A1-01) → danh sách phát hiện có trích dẫn | Mỗi phát hiện: trích dẫn có thật trong KB/SRS? đúng loại? không bịa? câu hỏi rõ? → Keep/Edit/Reject + lý do | `setB/B1_review_log.csv` | kickoff mục 2, tác vụ 1 |
-| B2 Test condition | KB-06 mục 4 + review log B1 | PR-RP-B2 v0.2 (từ PR-A2 khung + PR-A2-V2) → condition theo EP/BVA/DT/ST | Mỗi condition: có `req/KB`, kỹ thuật đúng, không trùng, không suy diễn ngoài KB; mọi điều khoản đã có condition | `setB/B2_conditions.csv` | tác vụ 2 |
-| B3 8 test case | `B2_conditions.csv` + bảng ánh xạ Toolshop | PR-RP-B3 v0.3 (từ PR-A3-TC) → 8 TC T02 | Từng TC: precondition, steps khả thi trên UAT, data giả, expected kiểm chứng được, truy vết → Keep/Minor/Major/Reject | `setB/B3_testcases.csv` | tác vụ 3; acceptance ≥ 90,0% |
+| B1 Review yêu cầu | KB-06 mục 4 + SRS liên quan | PR-RP-B1 v1.0 (từ PR-A1-01) → danh sách phát hiện có trích dẫn | Mỗi phát hiện: trích dẫn có thật trong KB/SRS? đúng loại? không bịa? câu hỏi rõ? → Keep/Edit/Reject + lý do | `setB/B1_review_log.csv` | kickoff mục 2, tác vụ 1 |
+| B2 Test condition | KB-06 mục 4 + review log B1 | PR-RP-B2 v1.0 (từ PR-A2 khung + PR-A2-V2) → condition theo EP/BVA/DT/ST | Mỗi condition: có `req/KB`, kỹ thuật đúng, không trùng, không suy diễn ngoài KB; mọi điều khoản đã có condition | `setB/B2_conditions.csv` | tác vụ 2 |
+| B3 8 test case | `B2_conditions.csv` + bảng ánh xạ Toolshop | PR-RP-B3 v1.0 (từ PR-A3-TC) → 8 TC T02 | Từng TC: precondition, steps khả thi trên UAT, data giả, expected kiểm chứng được, truy vết → Keep/Minor/Major/Reject. Cờ máy runner (số TC = 8, tc_id, "hoặc/có thể") phải xử lý hết; expected có "hoặc" **chỉ chấp nhận khi là nguyên văn tiêu chí SRS/KB** (oracle đạt khi một trong các kết quả đó xảy ra), ngược lại Sửa nhỏ | `setB/B3_testcases.csv` | tác vụ 3; acceptance ≥ 90,0% |
 | B4 Script regression hóa đơn | 1 TC của B3 + POM/fixture repo | PR-RP-B4 v0.2 (từ PR-A4-CODE, Gemini) → spec; codegen lấy locator | Đọc từng đoạn code: locator `data-test`/role, web-first, không `waitForTimeout`/skip, retries 0; chạy `rp-two-versions` | `tests/rp/B4_regression.spec.ts`, `setB/B4_ci_run.md` | tác vụ 4 (link run) |
-| B5 RCA 1 lỗi with-bugs | Lỗi mới (không trùng A5-3, bộ A) + bằng chứng hộp đen | PR-RP-B5 v0.2 (từ PR-A5-01) → giả thuyết RCA | Giả thuyết nào có bằng chứng cho/chống; loại giả thuyết sai có lý do; tái hiện ≥ 2 lần | `setB/B5_BUG-RP-B.md`, `setB/B5_RCA_worksheet.md` | tác vụ 5 |
+| B5 RCA 1 lỗi with-bugs | Lỗi mới (không trùng A5-3, bộ A) + bằng chứng hộp đen | PR-RP-B5 v1.0 (từ PR-A5-01) → giả thuyết RCA | Giả thuyết nào có bằng chứng cho/chống; loại giả thuyết sai có lý do; tái hiện ≥ 2 lần | `setB/B5_BUG-RP-B.md`, `setB/B5_RCA_worksheet.md` | tác vụ 5 |
 
 ## 3. Ghi chép bắt buộc
 - Chạy AI: `RP/workflow/rp_ai_runner.py` trên Colab (sửa khối CẤU HÌNH: MODE, TASK, VERSION, INPUTS). Lưu raw output + input đã gửi + log token; gắn cờ Q✓/Q✗ cho trích dẫn.
@@ -40,8 +40,9 @@
 
 ## 4. Checklist freeze (trước RP-4)
 - [x] Đã chốt mục 1 (công cụ, tham số) – 2026-12-30.
-- [ ] 5 prompt PR-RP-B1..B5 có nội dung cuối, version v1.0, nằm trong `prompts/` (hiện: v0.1 nháp, 2026-12-30).
-- [ ] Chạy thử ≥ 1 lần mỗi tác vụ trên dữ liệu không phải bộ B; lỗi đã sửa ghi `trial_log.md`.
+- [ ] 5 prompt PR-RP-B1..B5 có nội dung cuối, version v1.0, nằm trong `prompts/` (2026-12-30: B1, B2, B3, B5 v1.0; B4 chờ bổ sung `{versions}` cho v4).
+- [x] Chạy thử ≥ 1 lần mỗi tác vụ trên dữ liệu không phải bộ B; lỗi đã sửa ghi `trial_log.md` (trial #1–16, 2026-12-30).
+- [ ] Xóa `tests/rp/TRIAL_B4.spec.ts` (chỉ dùng chạy thử).
 - [ ] Mentor review RP-3 (biên bản `RP/review_RP3.md`) + PR "RP workflow v1" approve.
 - [ ] Ghi commit freeze ở bảng đầu file; đổi trạng thái thành **Frozen**.
 
@@ -49,6 +50,7 @@
 | Version | Ngày | Thay đổi | Lý do |
 |---|---|---|---|
 | v0.1 | 2026-12-30 | Dựng khung (chưa chạy thử) | RP-2 |
+| v0.6 | 2026-12-30 | Trial #16: B3 v0.3 đạt (tc_id, gộp); chọn cách A – "hoặc" nguyên văn SRS xử lý ở cổng review B3. Nâng B1, B2, B3, B5 lên v1.0 | HV chọn cách A |
 | v0.5 | 2026-12-30 | Chạy lại v0.2 (trial #11–14): B2 0/51 Q✗, B3 gộp data-driven nhưng còn tc_id sai + "hoặc" → v0.3, B4 assertion giá trị, B5 JSON hợp lệ; runner: cờ máy B3, đánh số lần theo số lớn nhất | `trial_log.md` #11–14 |
 | v0.4 | 2026-12-30 | Chạy thử lần 1 (trial #1–5, dữ liệu lab cũ): B1 đạt; sửa B2 (trích 1 ô), B3 (gộp data-driven, expected xác định), B4 (assertion giá trị), B5 (JSON hợp lệ) → v0.2. Rủi ro: B2 sinh 55 condition – review có thể vượt 20 phút | `trial_log.md` #1–5 |
 | v0.3 | 2026-12-30 | Soạn PR-RP-B1..B5 v0.1 (từ library v2) + `rp_ai_runner.py` (chặn input bộ B ở chế độ trial) | Chuẩn bị chạy thử |
