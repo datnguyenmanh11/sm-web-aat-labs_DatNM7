@@ -1,0 +1,17 @@
+{
+ "tc_id": "TC-SF04-01",
+ "req_id": "REQ-SF-04",
+ "condition_id": "v1-EP11-09",
+ "title": "Thay đổi số lượng sản phẩm hợp lệ trong giỏ hàng",
+ "priority": "Cao",
+ "preconditions": "Đang có ít nhất 1 sản phẩm trong giỏ hàng, đang ở trang Cart.",
+ "steps": "1. Thay đổi số lượng của dòng sản phẩm thành một giá trị hợp lệ trong khoảng từ 1 đến 10.\n2. Cập nhật giỏ hàng.",
+ "test_data": "Quantity: 3",
+ "expected_result": "Thành tiền của dòng sản phẩm đó và tổng tiền của toàn bộ giỏ hàng được tính toán lại ngay lập tức và chính xác.",
+ "technique": "EP",
+ "ai_generated(Y/N)": "Y",
+ "raw_output_ref": "A3-2/raw_ai_output/2026-12-05_PR-A3-TC-B3_1.txt",
+ "review_decision(Keep/Minor-edit/Major-edit/Reject)": "Keep",
+ "accepted(Y/N)": "Y",
+ "notes": "Lớp tương đương hợp lệ cho việc thay đổi số lượng trong giỏ."
+}

@@ -7,15 +7,16 @@
 import os, sys, re, json, pathlib, datetime as dt
 
 # ===================== CẤU HÌNH (sửa mỗi lần chạy) =====================
-MODE = "trial"            # "trial" (RP-2, dữ liệu lab cũ / bộ A đã đo) hoặc "after" (RP-4, bộ B – chỉ sau freeze)
-TASK = "B1"               # B1..B5
-VERSION = "v0.1"          # version prompt trong RP/workflow/prompts/
-INPUTS = {                # biến trong prompt -> file trong /content/rp_input (hoặc chuỗi trực tiếp với tiền tố "text:")
+# Có thể đặt MODE/TASK/VERSION/INPUTS/CFG ở ô trước rồi exec(open(...).read()) – giá trị đã đặt sẽ được giữ.
+MODE = globals().get("MODE", "trial")        # "trial" (RP-2, dữ liệu lab cũ / bộ A đã đo) hoặc "after" (RP-4, bộ B – chỉ sau freeze)
+TASK = globals().get("TASK", "B1")           # B1..B5
+VERSION = globals().get("VERSION", "v0.1")   # version prompt trong RP/workflow/prompts/
+INPUTS = globals().get("INPUTS", {           # biến -> "text:<chuỗi>" | "repo:<đường dẫn trong repo>" | "<file trong /content/rp_input>"; nhiều nguồn nối bằng " + "
     "scope": "text:<mô tả phạm vi 1 dòng>",
     "kb": "<file KB>.md",
     "srs": "<file REQ liên quan>.md",
-}
-CFG = {"temperature": 0.2, "max_tokens": 6000}   # giữ đúng tham số trong file prompt; đổi thì ghi prompt_record
+})
+CFG = globals().get("CFG", {"temperature": 0.2, "max_tokens": 6000})   # giữ đúng tham số trong file prompt; đổi thì ghi prompt_record
 # =======================================================================
 
 assert os.environ.get("GEMINI_API_KEY") and os.environ.get("LLM_MODEL"), "Chạy Cell 1 (nạp Secrets) trước"
@@ -32,7 +33,14 @@ assert MODE in ("trial", "after") and re.fullmatch(r"B[1-5]", TASK)
 pfile = REPO / f"RP/workflow/prompts/PR-RP-{TASK}_{VERSION}.md"
 md = pfile.read_text(encoding="utf-8")
 prompt = re.search(r"```text\n(.*?)\n```", md, re.S).group(1)
-vals = {k: (v[5:] if v.startswith("text:") else (IN / v).read_text(encoding="utf-8")) for k, v in INPUTS.items()}
+def load(spec):
+    if spec.startswith("text:"): return spec[5:]
+    parts = []
+    for one in spec.split(" + "):
+        path = REPO / one[5:] if one.startswith("repo:") else IN / one
+        parts.append(path.read_text(encoding="utf-8"))
+    return "\n\n".join(parts)
+vals = {k: load(v) for k, v in INPUTS.items()}
 need = set(re.findall(r"\{([a-z_]+)\}", prompt))      # mọi biến trong prompt phải có trong INPUTS (B2 cần cả pfx)
 missing = need - set(vals); assert not missing, f"Thiếu biến: {missing}"
 for k, v in vals.items():                      # thay thế có tên (không dùng str.format: prompt B4 có ${...})

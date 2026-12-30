@@ -1,0 +1,146 @@
+[
+ {
+  "condition_id": "v1-EP11-07",
+  "req_id": "REQ-SF-01",
+  "condition": "Khách ở trang chi tiết sản phẩm còn hàng, chọn số lượng sản phẩm hợp lệ N (ví dụ: N = 3) và bấm 'Thêm vào giỏ'.",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "Given đang ở trang chi tiết sản phẩm còn hàng, When chọn số lượng N và bấm 'Thêm vào giỏ', Then giỏ có thêm N đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới.",
+  "note": "Lớp tương đương hợp lệ khi thêm sản phẩm vào giỏ.; CỜ: trích dẫn không có nguyên văn"
+ },
+ {
+  "condition_id": "v1-EP11-08",
+  "req_id": "REQ-SF-02",
+  "condition": "Khách thao tác với sản phẩm hiển thị trạng thái 'Hết hàng', nút thêm vào giỏ bị vô hiệu hoặc báo lỗi và giỏ không thay đổi.",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "Given sản phẩm hiển thị 'Hết hàng', Then nút thêm vào giỏ bị vô hiệu hoặc hệ thống báo lỗi, giỏ không thay đổi.",
+  "note": "Lớp tương đương không hợp lệ (sản phẩm hết hàng).; CỜ: trích dẫn không có nguyên văn"
+ },
+ {
+  "condition_id": "v1-BVA-01",
+  "req_id": "REQ-SF-03",
+  "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 0 (ngay ngoài biên dưới)",
+  "technique": "BVA",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": "Theo phương án REQ-SF-03 (tối đa 10)"
+ },
+ {
+  "condition_id": "v1-BVA-02",
+  "req_id": "REQ-SF-03",
+  "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên dưới: Nhập số lượng 1 (ngay tại biên dưới)",
+  "technique": "BVA",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": "Theo phương án REQ-SF-03 (tối đa 10); GỢI Ý TRÙNG với v1-EP-02"
+ },
+ {
+  "condition_id": "v1-BVA-03",
+  "req_id": "REQ-SF-03",
+  "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 10 (ngay tại biên trên)",
+  "technique": "BVA",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": "Theo phương án REQ-SF-03 (tối đa 10) - Giải quyết mâu thuẫn RV-01 (Phương án 1); GỢI Ý TRÙNG với v1-EP-03"
+ },
+ {
+  "condition_id": "v1-BVA-04",
+  "req_id": "REQ-SF-03",
+  "condition": "Kiểm tra số lượng sản phẩm trong giỏ với giá trị biên trên: Nhập số lượng 11 (ngay ngoài biên trên)",
+  "technique": "BVA",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": "Theo phương án REQ-SF-03 (tối đa 10) - Giải quyết mâu thuẫn RV-01 (Phương án 1)"
+ },
+ {
+  "condition_id": "v1-EP-01",
+  "req_id": "REQ-SF-03",
+  "condition": "Nhập số lượng sản phẩm trong giỏ hợp lệ thuộc lớp tương đương hợp lệ [1, 10]",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": "Kiểm tra giá trị hợp lệ (vd: 5). Theo RV-01 có mâu thuẫn về giới hạn tối đa 10 với chính sách mua sỉ >= 20, cần BA làm rõ."
+ },
+ {
+  "condition_id": "v1-EP11-09",
+  "req_id": "REQ-SF-04",
+  "condition": "Khách thực hiện thay đổi số lượng của dòng sản phẩm hợp lệ trong giỏ hàng, thành tiền dòng và tổng giỏ được tính lại đúng.",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+  "note": "Lớp tương đương hợp lệ cho việc thay đổi số lượng trong giỏ."
+ },
+ {
+  "condition_id": "v1-EP11-10",
+  "req_id": "REQ-SF-04",
+  "condition": "Khách thực hiện xóa một dòng sản phẩm khỏi giỏ hàng, thành tiền dòng và tổng giỏ được cập nhật đúng.",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+  "note": "Lớp tương đương hợp lệ cho việc xóa dòng sản phẩm.; Partial v1 TC-10: xóa dòng nhưng chưa xét giỏ rỗng, tổng = 0"
+ },
+ {
+  "condition_id": "v2-V2-01",
+  "req_id": "REQ-SF-01",
+  "condition": "Thêm lặp lại sản phẩm đã có trong giỏ hàng",
+  "technique": "State transition",
+  "priority": "Cao",
+  "source_quote": "Given đang ở trang chi tiết sản phẩm còn hàng, When chọn số lượng N và bấm \"Thêm vào giỏ\", Then giỏ có thêm N đơn vị sản phẩm đó và biểu tượng giỏ hiển thị số lượng mới.",
+  "note": ""
+ },
+ {
+  "condition_id": "v2-V2-02",
+  "req_id": "REQ-SF-04",
+  "condition": "Thao tác xóa toàn bộ sản phẩm đưa giỏ hàng về trạng thái rỗng",
+  "technique": "State transition",
+  "priority": "Cao",
+  "source_quote": "When đổi số lượng hoặc xóa dòng, Then thành tiền dòng và tổng giỏ được tính lại đúng.",
+  "note": ""
+ },
+ {
+  "condition_id": "v2-V2-04",
+  "req_id": "REQ-SF-03",
+  "condition": "Nhập số lượng sản phẩm là số âm (-1)",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+  "note": ""
+ },
+ {
+  "condition_id": "v2-V2-05",
+  "req_id": "REQ-SF-03",
+  "condition": "Nhập số lượng sản phẩm là ký tự chữ ('abc')",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+  "note": ""
+ },
+ {
+  "condition_id": "v2-V2-06",
+  "req_id": "REQ-SF-03",
+  "condition": "Nhập số lượng sản phẩm là số thập phân (2.5)",
+  "technique": "EP",
+  "priority": "Cao",
+  "source_quote": "When nhập số lượng < 1 hoặc > 10, Then hệ thống không chấp nhận và hiển thị thông báo.",
+  "note": ""
+ },
+ {
+  "condition_id": "v2-V2-10",
+  "req_id": "REQ-SF-03",
+  "condition": "Kiểm tra số lượng sản phẩm ngay trên ngưỡng tối thiểu: 2",
+  "technique": "BVA",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": ""
+ },
+ {
+  "condition_id": "v2-V2-11",
+  "req_id": "REQ-SF-03",
+  "condition": "Kiểm tra số lượng sản phẩm ngay dưới ngưỡng tối đa: 9",
+  "technique": "BVA",
+  "priority": "Cao",
+  "source_quote": "Số lượng mỗi sản phẩm trong giỏ từ 1 đến 10.",
+  "note": ""
+ }
+]
