@@ -12,7 +12,8 @@
 | [52928767277](https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52928767277) | 6fb11cc | ✅ pass | ❌ fail | 0 | Bản hiện tại không ra #order-confirmation sau Confirm lần 2 |
 | [52929083805](https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52929083805) | 421754e | ✅ pass | ❌ fail | 0 | Đổi chờ `payment-success-message` – vẫn fail |
 | [52929356039](https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52929356039) | 381cc98 | ✅ pass | ❌ fail | 0 | Thêm kiểm POST /invoices → lộ nguyên nhân: **422** "The billing_country does not match the entered address. The city does not belong to the selected country." |
-| [52930015928](https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52930015928) | 713eee4 | ✅ pass (2.0s) | ✅ pass (4.4s) | 0 | **Kết quả cuối** – giữ city/state do postcode lookup điền ở bản hiện tại |
+| [52930015928](https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52930015928) | 713eee4 | ✅ pass (2.0s) | ✅ pass (4.4s) | 0 | Giữ city/state do postcode lookup điền ở bản hiện tại |
+| [52940342191](https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7/actions/runs/52940342191) | 00643f5 | ✅ pass | ✅ pass | 0 | **Kết quả cuối** – sau khi đổi comment/tên test sang REQ-SF-xx (logic không đổi) |
 
 - Khác biệt v4 ↔ bản hiện tại xử lý trong script (đọc mã nguồn công khai testsmith-io/practice-software-testing sprint4/ vs sprint5/):
   - Giỏ v4 không có data-test trên dòng (product-title, product-quantity, line-price, cart-total) → định vị bằng role `row` / `spinbutton` (đây cũng là lý do fixture `cartWithProduct` của A4-3 fail trên v4 – trial #6, #15).
