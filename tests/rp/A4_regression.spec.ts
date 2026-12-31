@@ -9,7 +9,8 @@ import type { Page } from '@playwright/test';
 // Khác biệt v4 ↔ bản hiện tại (đọc mã nguồn công khai testsmith-io/practice-software-testing sprint4/ vs sprint5/):
 //  - Giỏ v4 không có data-test trên dòng (product-title, product-quantity, line-price, cart-total) → dùng role row/cell.
 //  - Bước 2 v4 chỉ có đăng nhập (không có guest) → cả 2 bản đều đăng nhập bằng tài khoản demo.
-//  - Bước 3 v4: address / city / state / country (ô text) / postcode; bản hiện tại: country (select) / postal_code / house_number / street / city / state.
+//  - Bước 3 v4: address / city / state / country (ô text) / postcode; bản hiện tại: country (select) / postal_code / house_number / street / city / state,
+//    và API bản hiện tại từ chối hóa đơn nếu city/state không khớp tra mã bưu chính (422 "The city does not belong to the selected country").
 //  - Bước 4 v4: phương thức nào cũng bắt buộc account_name + account_number → dùng Bank Transfer ở v4, Cash on Delivery ở bản hiện tại.
 //  - Cả 2 bản: bấm Confirm lần 1 → thông báo thanh toán thành công; bấm lần 2 → #order-confirmation "Thanks for your order".
 const V4 = process.env.TOOLSHOP_SPRINT === 'sprint4';
@@ -54,8 +55,14 @@ test(`RP-A4 TC-28/TC-40/TC-43 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checko
       await page.getByTestId(id).fill(v);
     }
   } else {
+    // Bản hiện tại: API kiểm city/state phải khớp kết quả tra mã bưu chính (AddressMatchesCountry) → chỉ điền 3 trường tra cứu,
+    // giữ city/state/street do lookup điền; trường nào lookup để trống mới điền giá trị hư cấu của ADDRESS.
     const { CheckoutPage } = await import('../../pages/CheckoutPage');
-    await new CheckoutPage(page).fillBillingAddress(ADDRESS);
+    await new CheckoutPage(page).fillBillingAddress({ country: ADDRESS.country, postalCode: ADDRESS.postalCode, houseNumber: ADDRESS.houseNumber });
+    for (const [id, v] of [['street', ADDRESS.street], ['city', ADDRESS.city], ['state', ADDRESS.state]]) {
+      const f = page.getByTestId(id);
+      if ((await f.inputValue()).trim() === '') { await f.fill(v); await f.blur(); }
+    }
   }
   await expect(page.getByTestId('proceed-3')).toBeEnabled();
   await page.getByTestId('proceed-3').click();
