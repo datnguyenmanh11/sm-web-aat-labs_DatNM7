@@ -2,7 +2,7 @@
 TC-601,KB-06.1,C6-01,Kiểm tra hệ thống từ chối app mã cho đơn dưới 1.000.000đ,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra trạng thái áp dụng và số tiền giảm.","• Bộ 1 (C6-01): 999.999đ → Từ chối
-",Hệ thống từ chối đơn dưới 1.000.000đ; áp dụng đúng 10% cho đơn từ 1.000.000đ và không vượt quá trần 200.000đ.,BVA,N,—,Keep,Y,
+",Hệ thống từ chối đơn dưới 1.000.000đ,BVA,N,—,Keep,Y,
 TC-602,KB-06.1,C6-02,Kiểm tra Hệ thống áp dụng đúng 10% cho đơn 1.000.000đ,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra trạng thái áp dụng và số tiền giảm.","• Bộ 1 (C6-01):1.000.000đ → Chấp nhận
@@ -18,7 +18,7 @@ TC-604,KB-06.1,C6-03,Kiểm tra hệ thống áp dụng đúng 10% cho đơn t�
 ",áp dụng đúng 10% cho đơn từ 1.000.000đ và không vượt quá trần 200.000đ.,BVA,N,—,Keep,Y,
 TC-605,KB-06.1,C6-04,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
-3. Kiểm tra trạng thái áp dụng và số tiền giảm.",• Bộ 4 (C6-04): 3.000.000đ → Giảm tối đa 200.000đ,Hệ thống từ chối đơn trên 2.000.000đ,BVA,N,—,Keep,Y,
+3. Kiểm tra trạng thái áp dụng và số tiền giảm.",• Bộ 4 (C6-04): 3.000.000đ → Giảm tối đa 200.000đ,Hệ thống áp dụng giảm tối đa 200.000đ với đơn trên 2.000.000,BVA,N,—,Keep,Y,
 TC-606,KB-06.1,C6-05,Kiểm tra mã SAOMAI10 không áp dụng cho hàng thanh lý,Cao,Giỏ hàng chỉ gồm sản phẩm thuộc danh mục hàng thanh lý có tổng giá trị ≥ 1.000.000đ.,"1. Truy cập trang giỏ hàng/checkout.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra thông báo và số tiền giảm.",Loại sản phẩm: Hàng thanh lý; Tổng giá trị: 1.500.000đ; Mã: SAOMAI10.,"Hệ thống không áp dụng mã SAOMAI10 cho hàng thanh lý, hiển thị thông báo phù hợp và số tiền giảm = 0đ.",EP,N,—,Keep,Y,
