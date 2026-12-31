@@ -1,7 +1,7 @@
-# BUG-A5-03 – Remove (X) button does not remove the cart line
+# BUG-OBS-05 – Menu Home open contact page
 
 - **Severity / Priority:** Major / P1
-- **Requirement:** A5-03
+- **Requirement:** OBS-05
 - **Environment:** with-bugs.practicesoftwaretesting.com (compared with practicesoftwaretesting.com)
 - **Reproducibility:** 5/5
 
@@ -10,17 +10,17 @@
 ## Steps to reproduce
 1.Log in
 2.Select any product
-3.Add to cart
-4.Open checkout screen
+3.Select menu Home
+4.observe the screen
 
 ## Expected result
-X button will remove the cart line
+Menu home will open homepage
 
 ## Actual result
-X button does not remove the cart line. Customers cannot correct their cart before paying, which risks abandoned or wrong orders
+menu home open Contact
 
 ## Evidence
-- `RP/setA/evidence/A5_bug.jpg
+- `RP/setA/evidence/OBS_05_bug
 
 ## Notes (RCA link)
 See `RP/setA/A5_RCA_worksheet.md`.
