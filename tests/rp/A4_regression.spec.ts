@@ -73,7 +73,9 @@ test(`RP-A4 TC-28/TC-40/TC-43 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checko
   const finish = page.getByTestId('finish');
   await expect(finish).toBeEnabled();
   await finish.click();
-  await expect(page.locator('.alert-success')).toContainText(/successful/i);
+  // v4: thông báo trong .alert-success (không có data-test); bản hiện tại: data-test payment-success-message
+  const paid = V4 ? page.locator('.alert-success').filter({ hasText: /successful/i }) : page.getByTestId('payment-success-message');
+  await expect(paid).toContainText(/successful/i);
   await finish.click();
   await expect(page.locator('#order-confirmation')).toContainText(/Thanks for your order/i);
   await expect(page.locator('#order-confirmation')).toContainText(/INV-\d+/);
