@@ -34,3 +34,5 @@ timestamp,task,event,method,detail,ok
 2026-12-31T17:08:19+07:00,A5,void,Baseline,Lan 1 dung lai BUG-A5-03 va gia thuyet AI cua A5-3,
 2026-12-31T17:08:31+07:00,A5,start,Baseline,"RCA 1 loi with-bugs (OBS moi, khong dung lai A5-3)",
 2026-12-31T17:14:47+07:00,A5,stop,Baseline,"OBS-05, tai hien 5/5, 1 gia thuyet",yes
+2026-12-31T17:39:42+07:00,B1,start,After,Review yeu cau diem thuong,
+2026-12-31T17:46:58+07:00,B1,stop,After,"<N> phat hien da review: <k> Keep, <e> Edit, <r> Reject; trich dan Q-check",yes
