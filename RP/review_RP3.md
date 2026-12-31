@@ -1,6 +1,6 @@
 # RP-3 – Biên bản mentor review workflow After (CR-01)
 
-> **Trạng thái: CHUẨN BỊ – chưa họp.** Học viên mang bản này vào buổi RP-3 (30'). Mentor ghi nhận xét, quyết định và ký xác nhận ở mục 5.
+> **Trạng thái: ĐÃ DUYỆT (không họp riêng) – mentor duyệt qua HV 2026-12-31 17:21.** Học viên mang bản này vào buổi RP-3 (30'). Mentor ghi nhận xét, quyết định và ký xác nhận ở mục 5.
 > Phần 1–3 do học viên chuẩn bị (trợ lý AI Claude hỗ trợ tổng hợp từ repo); phần 4–5 điền trong buổi họp.
 
 ## 1. Tài liệu review
@@ -33,10 +33,13 @@
 ## 4. Nhận xét và quyết định của mentor (điền trong buổi họp)
 | # | Mục | Nhận xét | Quyết định (Đồng ý / Sửa / Không đồng ý) | Hành động + hạn |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Workflow v0.6 + prompt | Duyệt | Đồng ý | Freeze ngay (v1.0) |
+| 2 | R1 – B2 nhiều condition | – | Chấp nhận rủi ro thời gian | – |
+| 3 | R2 – nhiễm Baseline / rò rỉ bộ B mục 4 | Giữ bộ B = KB-06 mục 4 | Đồng ý, ghi sai lệch | Ghi kickoff mục 11 |
+| 4 | A3 vượt 20 phút; A4 có AI; A5 | A3 đạt; A4 loại khỏi so sánh; A5 đạt | Đồng ý | T06 cập nhật |
 
 ## 5. Xác nhận
 | Vai trò | Tên | Thời điểm | Kênh | Ghi chú |
 |---|---|---|---|---|
-| Mentor | Loandtt1 | | | Approve PR "RP workflow v1": … |
-| Học viên | DatNM7 | | | |
+| Mentor | Loandtt1 | 2026-12-31 17:21 (+07) | HV chuyển lời | Duyệt v0.6, freeze ngay; không có PR riêng |
+| Học viên | DatNM7 | 2026-12-31 | Chat | Ghi lại quyết định |
