@@ -7,3 +7,5 @@ timestamp,task,event,method,detail,ok
 2026-12-30T18:26:42+07:00,A2,void,Baseline,"Bam thu lenh 27/12, khong co san pham",
 2026-12-31T14:11:13+07:00,A1,start,Baseline,Review yêu cầu SAOMAI10,
 2026-12-31T14:22:29+07:00,A1,stop,Baseline,"<số phát hiện> phát hiện, có trích dẫn",yes
+2026-12-31T14:24:07+07:00,A2,start,Baseline,Test condition SAOMAI10,
+2026-12-31T14:41:24+07:00,A2,stop,Baseline,"<so condition> condition, phu du dieu khoan",yes
