@@ -22,3 +22,6 @@ timestamp,task,event,method,detail,ok
 2026-12-31T15:39:41+07:00,A1,stop,Baseline,"<số phát hiện> phát hiện, có trích dẫn",yes
 2026-12-31T15:45:30+07:00,A2,start,Baseline,Test condition SAOMAI10,
 2026-12-31T15:58:27+07:00,A2,stop,Baseline,"<so condition> condition, phu du dieu khoan",yes
+2026-12-31T15:59:15+07:00,A3,void,Baseline,"Lan 1 dung output AI chay thu, sai pham vi (KB-02) - lam lai SAOMAI10",
+2026-12-31T15:59:19+07:00,A3,start,Baseline,8 test case SAOMAI10,
+2026-12-31T16:16:33+07:00,A3,stop,Baseline,8 TC SAOMAI10 muc 1-2 (3 TC cu + 5 TC moi),yes

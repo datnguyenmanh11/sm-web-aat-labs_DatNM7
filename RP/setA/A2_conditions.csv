@@ -6,12 +6,3 @@ C6-04,KB-06.1,Đơn hàng 3.000.000đ (trên ngưỡng trần) áp dụng SAOMAI
 C6-05,KB-06.1,Đơn hàng chỉ gồm hàng thanh lý ≥ 1.000.000đ không được áp dụng SAOMAI10,EP,Cao,không áp dụng cho hàng thanh lý,EP Lớp tương đương hàng thanh lý bị loại trừ.
 C6-06,KB-06.2,Đơn hàng áp dụng 1 mã giảm giá hợp lệ thành công,EP,Cao,mỗi đơn chỉ áp dụng một mã giảm giá,EP Luồng hợp lệ: 1 mã/đơn.
 C6-07,KB-06.2,Đơn hàng đã có mã giảm giá bị từ chối/chặn khi áp dụng thêm mã thứ 2,EP,Cao,mỗi đơn chỉ áp dụng một mã giảm giá,EP Luồng không hợp lệ: >1 mã/đơn.
-C6-08,KB-06.3,Chi tiêu 12 tháng = 19.999.999đ chưa đạt hạng Thành viên Vàng,BVA,Cao,tổng chi tiêu từ 20.000.000đ trong 12 tháng gần nhất,BVA - Biên dưới mốc 20.000.000đ.
-C6-09,KB-06.3,Chi tiêu 12 tháng = 20.000.000đ đạt hạng Thành viên Vàng và được miễn phí ship mọi đơn,BVA,Cao,từ 20.000.000đ ... miễn phí vận chuyển mọi đơn,BVA - Biên tại mốc 20.000.000đ.
-C6-10,KB-06.3,Thành viên Vàng được ưu tiên chăm sóc khách hàng,EP,Trung bình,ưu tiên chăm sóc khách hàng,EP Kiểm tra gắn cờ/quyền lợi CSKH ưu tiên.
-C6-11,KB-06.4,Thanh toán 250.000đ (không dùng thẻ quà tặng) tích đúng 25 điểm,EP,Trung bình,tích 1 điểm cho mỗi 10.000đ thanh toán,EP Tỷ lệ tích điểm 10.000đ = 1 điểm.
-C6-12,KB-06.4,Phần thanh toán bằng thẻ quà tặng không được tính vào điểm thưởng tích lũy,EP,Cao,không tích điểm cho phần thanh toán bằng thẻ quà tặng,EP ách phần tiền mặt/thẻ thường vs thẻ quà tặng.
-C6-13,KB-06.4,Quy đổi 100 điểm thưởng giảm đúng 10.000đ trên đơn hàng,EP,Trung bình,100 điểm = 10.000đ khi đổi,EP Tỷ lệ quy đổi điểm thưởng.
-C6-14,KB-06.4,Điểm thưởng quá 12 tháng bị hết hạn và không còn khả dụng để quy đổi,ST,Trung bình,điểm hết hạn sau 12 tháng,ST Kiểm tra vòng đời/hết hạn điểm sau 12 tháng.
-C6-15,KB-06.5,Thay đổi/kết thúc chương trình có thông báo trước ≥ 7 ngày là hợp lệ,BVA,Trung bình,thông báo trước ít nhất 7 ngày,BVA - Biên hợp lệ mốc 7 ngày.
-C6-16,KB-06.5,Thay đổi/kết thúc chương trình có thông báo trước < 7 ngày (ví dụ 6 ngày) bị cảnh báo/chặn vi phạm SLA,BVA,Trung bình,thông báo trước ít nhất 7 ngày,BVA - Biên không hợp lệ (7 - 1 = 6 ngày).
