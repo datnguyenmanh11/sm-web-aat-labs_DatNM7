@@ -76,7 +76,11 @@ test(`RP-A4 TC-28/TC-40/TC-43 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checko
   // v4: thông báo trong .alert-success (không có data-test); bản hiện tại: data-test payment-success-message
   const paid = V4 ? page.locator('.alert-success').filter({ hasText: /successful/i }) : page.getByTestId('payment-success-message');
   await expect(paid).toContainText(/successful/i);
+  // Bấm Confirm lần 2 → tạo hóa đơn; kiểm tra API trả 201 (in body khi lỗi để chẩn đoán)
+  const invoiceResp = page.waitForResponse(r => /\/invoices\/?$/.test(new URL(r.url()).pathname) && r.request().method() === 'POST');
   await finish.click();
+  const inv = await invoiceResp;
+  expect(inv.status(), `POST /invoices → ${inv.status()}: ${(await inv.text()).slice(0, 300)}`).toBe(201);
   await expect(page.locator('#order-confirmation')).toContainText(/Thanks for your order/i);
   await expect(page.locator('#order-confirmation')).toContainText(/INV-\d+/);
 });
