@@ -2,7 +2,7 @@
 
 > **Đổi cách làm:** mentor Loandtt1 cho phép dùng AI ở A4 (HV chưa có kỹ năng automation) – trợ lý Claude viết và sửa script, HV bấm giờ (`RP/kickoff.md` mục 11, 2026-12-31). A4 vì vậy không phải "cách làm cũ".
 
-- Script: `tests/rp/A4_regression.spec.ts` – theo TC-28 (thêm N = 3 vào giỏ) → TC-40 (đi tuần tự 4 bước) → TC-43 (địa chỉ hợp lệ sang bước 4) của `RP/setA/A3_testcases.csv`, kết thúc đặt hàng thành công (#order-confirmation + số INV).
+- Script: `tests/rp/A4_regression.spec.ts` – theo SRS REQ-SF-01, 03, 10, 11, 12 (thêm N = 3 vào giỏ → checkout 4 bước → đủ trường địa chỉ), kết thúc đặt hàng thành công (#order-confirmation + số INV).
 - Tái sử dụng (ghi nguồn): `pages/ProductPage.ts`, `pages/CheckoutPage.ts` (fillBillingAddress + chờ postcode lookup), `ADDRESS`/`PRODUCT` trong `tests/fixtures.ts` (A4-3). Không dùng fixture `cartWithProduct` (dựa vào data-test chỉ có ở bản hiện tại).
 - Tài khoản: demo công khai `customer2@practicesoftwaretesting.com` (README Toolshop, seed DB Docker trên runner) – không phải tài khoản thật.
 - Lần chạy CI (Actions → rp-two-versions → spec `tests/rp/A4_regression.spec.ts`):
@@ -20,3 +20,4 @@
   - Bước 3 v4: `address`, `city`, `state`, `country` (ô chữ), `postcode`; bản hiện tại: country (select), postal_code, house_number, street, city, state – và API kiểm city/state khớp tra mã bưu chính (Rule `AddressMatchesCountry`).
   - Bước 4 v4: mọi phương thức bắt buộc `account-name` + `account-number` → Bank Transfer; bản hiện tại → Cash on Delivery. Thông báo thành công: v4 `.alert-success`, bản hiện tại `data-test="payment-success-message"`.
 - Phát hiện phụ: địa chỉ hư cấu `ADDRESS` (city/state) của A4-3 không đặt hàng được trên bản hiện tại (422) – A4-3 không bị ảnh hưởng vì chưa có test đặt hàng tới cùng.
+- 2026-12-31 16:27: đổi comment/tên test từ TC-28/40/43 (A3 lần 1, đã hủy) sang REQ-SF-xx; logic không đổi – chạy lại CI xác nhận (dòng cuối bảng).

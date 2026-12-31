@@ -2,8 +2,9 @@ import { test, expect, PRODUCT, ADDRESS } from '../fixtures';
 import type { Page } from '@playwright/test';
 
 // RP-1 Baseline A4 – 1 script regression "thêm vào giỏ + checkout", chạy trên v4 (Docker sprint4, R0) và bản hiện tại (sprint5, R1).
-// Theo TC-28 (thêm N = 3 vào giỏ) → TC-40 (đi tuần tự 4 bước) → TC-43 (địa chỉ hợp lệ sang bước 4) của RP/setA/A3_testcases.csv,
-// kết thúc bằng đặt hàng thành công. Mentor cho phép AI hỗ trợ A4 (trợ lý Claude) – ghi ở RP/kickoff.md mục 11.
+// Theo SRS: REQ-SF-01 (thêm N = 3 vào giỏ), REQ-SF-03 (số lượng 1–10), REQ-SF-10 (checkout 4 bước theo thứ tự), REQ-SF-11 (đăng nhập trước địa chỉ),
+// REQ-SF-12 (đủ trường địa chỉ bắt buộc), kết thúc bằng đặt hàng thành công. (Kickoff tác vụ 4 không yêu cầu lấy từ A3; A3 bộ A là SAOMAI10 –
+// Toolshop chưa có mã giảm giá này nên không tự động hóa được. Bản trước trỏ TC-28/40/43 của A3 lần 1 – đã hủy.) Mentor cho phép AI hỗ trợ A4 (trợ lý Claude) – ghi ở RP/kickoff.md mục 11.
 // Tái sử dụng: ProductPage + CheckoutPage + ADDRESS của A4-3 (pages/, tests/fixtures.ts).
 //
 // Khác biệt v4 ↔ bản hiện tại (đọc mã nguồn công khai testsmith-io/practice-software-testing sprint4/ vs sprint5/):
@@ -17,7 +18,7 @@ const V4 = process.env.TOOLSHOP_SPRINT === 'sprint4';
 
 // Tài khoản DEMO công khai trong README của Toolshop, có sẵn trong DB seed của Docker trên runner CI – không phải tài khoản thật.
 const DEMO_CUSTOMER = { email: 'customer2@practicesoftwaretesting.com', password: 'welcome01' };
-const QTY = 3; // TC-28: N = 3 (trong khoảng 1–10)
+const QTY = 3; // REQ-SF-01/03: N = 3 (trong khoảng 1–10)
 
 const money = (s: string | null) => Number((s ?? '').replace(/[^0-9.]/g, ''));
 
@@ -25,8 +26,8 @@ function cartRow(page: Page) {
   return page.getByRole('row').filter({ hasText: PRODUCT });
 }
 
-test(`RP-A4 TC-28/TC-40/TC-43 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checkout 4 bước thành công (${V4 ? 'v4' : 'bản hiện tại'})`, async ({ page, productPage }) => {
-  // Bước 0 – TC-28: thêm N vào giỏ từ trang sản phẩm
+test(`RP-A4 REQ-SF-01/10/12 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checkout 4 bước thành công (${V4 ? 'v4' : 'bản hiện tại'})`, async ({ page, productPage }) => {
+  // Bước 0 – REQ-SF-01: thêm N vào giỏ từ trang sản phẩm
   await productPage.openProductByName(PRODUCT);
   const unit = money(await productPage.unitPrice.textContent());
   expect(unit).toBeGreaterThan(0);
@@ -42,14 +43,14 @@ test(`RP-A4 TC-28/TC-40/TC-43 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checko
   await expect(row).toContainText((unit * QTY).toFixed(2));
   await page.getByTestId('proceed-1').click();
 
-  // Bước 2 – đăng nhập (TC-40: chỉ sang bước sau khi bước hiện tại hợp lệ)
+  // Bước 2 – đăng nhập (REQ-SF-10/11: chỉ sang bước sau khi bước hiện tại hợp lệ)
   await page.getByTestId('email').fill(DEMO_CUSTOMER.email);
   await page.getByTestId('password').fill(DEMO_CUSTOMER.password);
   await page.getByTestId('login-submit').click();
   await expect(page.getByTestId('proceed-2')).toBeEnabled();
   await page.getByTestId('proceed-2').click();
 
-  // Bước 3 – TC-43: nhập đủ 5 trường bắt buộc → nút sang bước 4 bật
+  // Bước 3 – REQ-SF-12: nhập đủ 5 trường bắt buộc → nút sang bước 4 bật
   if (V4) {
     for (const [id, v] of [['address', `${ADDRESS.houseNumber} ${ADDRESS.street}`], ['city', ADDRESS.city], ['state', ADDRESS.state], ['country', 'Viet Nam'], ['postcode', ADDRESS.postalCode]]) {
       await page.getByTestId(id).fill(v);
