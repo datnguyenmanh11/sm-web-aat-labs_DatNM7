@@ -4,6 +4,7 @@
 > Thời gian gọi AI, chờ CI và review đều tính vào tác vụ. Model giữ đúng như trial: `gemini-3.5-flash-lite`, temperature theo prompt.
 
 ## Ô A0 – Chuẩn bị (chạy 1 lần, không tính giờ)
+**Không chạy lại A0 giữa chừng**: ô này xóa và clone lại `/content/repo` → mất raw output After chưa tải về (chạy A6 trước nếu buộc phải chạy lại).
 Chạy trước: ô nạp Secrets + ô `%%writefile /content/llm_client.py`.
 ```python
 !rm -rf /content/repo && git clone -q https://github.com/datnguyenmanh11/sm-web-aat-labs_DatNM7.git /content/repo
