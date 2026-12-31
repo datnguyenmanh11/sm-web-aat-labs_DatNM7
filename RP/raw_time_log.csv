@@ -11,3 +11,5 @@ timestamp,task,event,method,detail,ok
 2026-12-31T14:41:24+07:00,A2,stop,Baseline,"<so condition> condition, phu du dieu khoan",yes
 2026-12-31T14:46:24+07:00,A3,start,Baseline,8 test case SAOMAI10,
 2026-12-31T14:59:29+07:00,A3,stop,Baseline,8 TC truy vet condition,yes
+2026-12-31T15:01:13+07:00,A4,start,Baseline,Script regression gio hang + checkout (mentor cho phep AI ho tro),
+2026-12-31T15:18:53+07:00,A4,stop,Baseline,"Script pass v4 + ban hien tai, run 52930015928, retries 0 (AI ho tro)",yes
