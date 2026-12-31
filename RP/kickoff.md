@@ -84,5 +84,6 @@
 ## 11. Thay đổi sau kick-off
 | Thời điểm | Mục | Thay đổi | Ai đồng ý |
 |---|---|---|---|
+| 2026-12-31 | 4, 8 | **Đổi cách làm Baseline tác vụ A4:** mentor Loandtt1 cho phép dùng AI (trợ lý Claude) ở A4 vì HV chưa có kỹ năng automation (HV báo lại, 2026-12-31). Hệ quả: A4 không còn là "cách làm cũ" → so sánh A4/B4 không phản ánh tác động workflow AI; đề xuất loại tác vụ 4 khỏi phép so After/Baseline (G5) hoặc mentor quyết định cách tính. Thời gian A4 vẫn bấm giờ đầy đủ | Mentor Loandtt1 (HV chuyển lời) – chờ ghi nhận cách tính |
 | 2026-12-30 | 8 | **Công khai rủi ro nhiễm Baseline:** chạy thử RP-2 (trial #6) cho thấy fixture `cartWithProduct` (A4-3) fail trên Docker sprint4 (v4), pass trên bản hiện tại. Chưa chẩn đoán để không ảnh hưởng A4; HV đã biết thông tin này trước khi làm Baseline A4 | (chờ mentor ghi nhận) |
 | 2026-12-30 | 4, 7, 9 | Ghi câu trả lời 3 câu hỏi mở: codegen được dùng (Baseline + After); Docker sprint4 = v4; OBS A5-3 dùng được cho tác vụ 5 | Mentor Loandtt1 (HV chuyển lời) |

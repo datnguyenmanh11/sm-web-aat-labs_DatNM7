@@ -1,0 +1,80 @@
+import { test, expect, PRODUCT, ADDRESS } from '../fixtures';
+import type { Page } from '@playwright/test';
+
+// RP-1 Baseline A4 – 1 script regression "thêm vào giỏ + checkout", chạy trên v4 (Docker sprint4, R0) và bản hiện tại (sprint5, R1).
+// Theo TC-28 (thêm N = 3 vào giỏ) → TC-40 (đi tuần tự 4 bước) → TC-43 (địa chỉ hợp lệ sang bước 4) của RP/setA/A3_testcases.csv,
+// kết thúc bằng đặt hàng thành công. Mentor cho phép AI hỗ trợ A4 (trợ lý Claude) – ghi ở RP/kickoff.md mục 11.
+// Tái sử dụng: ProductPage + CheckoutPage + ADDRESS của A4-3 (pages/, tests/fixtures.ts).
+//
+// Khác biệt v4 ↔ bản hiện tại (đọc mã nguồn công khai testsmith-io/practice-software-testing sprint4/ vs sprint5/):
+//  - Giỏ v4 không có data-test trên dòng (product-title, product-quantity, line-price, cart-total) → dùng role row/cell.
+//  - Bước 2 v4 chỉ có đăng nhập (không có guest) → cả 2 bản đều đăng nhập bằng tài khoản demo.
+//  - Bước 3 v4: address / city / state / country (ô text) / postcode; bản hiện tại: country (select) / postal_code / house_number / street / city / state.
+//  - Bước 4 v4: phương thức nào cũng bắt buộc account_name + account_number → dùng Bank Transfer ở v4, Cash on Delivery ở bản hiện tại.
+//  - Cả 2 bản: bấm Confirm lần 1 → thông báo thanh toán thành công; bấm lần 2 → #order-confirmation "Thanks for your order".
+const V4 = process.env.TOOLSHOP_SPRINT === 'sprint4';
+
+// Tài khoản DEMO công khai trong README của Toolshop, có sẵn trong DB seed của Docker trên runner CI – không phải tài khoản thật.
+const DEMO_CUSTOMER = { email: 'customer2@practicesoftwaretesting.com', password: 'welcome01' };
+const QTY = 3; // TC-28: N = 3 (trong khoảng 1–10)
+
+const money = (s: string | null) => Number((s ?? '').replace(/[^0-9.]/g, ''));
+
+function cartRow(page: Page) {
+  return page.getByRole('row').filter({ hasText: PRODUCT });
+}
+
+test(`RP-A4 TC-28/TC-40/TC-43 thêm ${QTY} × ${PRODUCT} vào giỏ rồi checkout 4 bước thành công (${V4 ? 'v4' : 'bản hiện tại'})`, async ({ page, productPage }) => {
+  // Bước 0 – TC-28: thêm N vào giỏ từ trang sản phẩm
+  await productPage.openProductByName(PRODUCT);
+  const unit = money(await productPage.unitPrice.textContent());
+  expect(unit).toBeGreaterThan(0);
+  await productPage.setQuantity(QTY);
+  await productPage.addToCart();
+  await expect(productPage.cartBadge).toHaveText(String(QTY));
+
+  // Bước 1 – giỏ: đúng 1 dòng, số lượng N, thành tiền = đơn giá × N
+  await page.getByTestId('nav-cart').click();
+  const row = cartRow(page);
+  await expect(row).toHaveCount(1);
+  await expect(row.getByRole('spinbutton')).toHaveValue(String(QTY));
+  await expect(row).toContainText((unit * QTY).toFixed(2));
+  await page.getByTestId('proceed-1').click();
+
+  // Bước 2 – đăng nhập (TC-40: chỉ sang bước sau khi bước hiện tại hợp lệ)
+  await page.getByTestId('email').fill(DEMO_CUSTOMER.email);
+  await page.getByTestId('password').fill(DEMO_CUSTOMER.password);
+  await page.getByTestId('login-submit').click();
+  await expect(page.getByTestId('proceed-2')).toBeEnabled();
+  await page.getByTestId('proceed-2').click();
+
+  // Bước 3 – TC-43: nhập đủ 5 trường bắt buộc → nút sang bước 4 bật
+  if (V4) {
+    for (const [id, v] of [['address', `${ADDRESS.houseNumber} ${ADDRESS.street}`], ['city', ADDRESS.city], ['state', ADDRESS.state], ['country', 'Viet Nam'], ['postcode', ADDRESS.postalCode]]) {
+      await page.getByTestId(id).fill(v);
+    }
+  } else {
+    const { CheckoutPage } = await import('../../pages/CheckoutPage');
+    await new CheckoutPage(page).fillBillingAddress(ADDRESS);
+  }
+  await expect(page.getByTestId('proceed-3')).toBeEnabled();
+  await page.getByTestId('proceed-3').click();
+
+  // Bước 4 – thanh toán, đặt hàng
+  const method = page.getByTestId('payment-method');
+  await expect(method).toBeVisible();
+  if (V4) {
+    await method.selectOption({ label: 'Bank Transfer' });
+    await page.getByTestId('account-name').fill('Test Account');
+    await page.getByTestId('account-number').fill('12345678');
+  } else {
+    await method.selectOption('cash-on-delivery');
+  }
+  const finish = page.getByTestId('finish');
+  await expect(finish).toBeEnabled();
+  await finish.click();
+  await expect(page.locator('.alert-success')).toContainText(/successful/i);
+  await finish.click();
+  await expect(page.locator('#order-confirmation')).toContainText(/Thanks for your order/i);
+  await expect(page.locator('#order-confirmation')).toContainText(/INV-\d+/);
+});
