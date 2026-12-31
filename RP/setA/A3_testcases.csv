@@ -3,26 +3,31 @@ TC-601,KB-06.1,C6-01,Kiểm tra điều kiện ngưỡng và trần giảm giá 
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra trạng thái áp dụng và số tiền giảm.","• Bộ 1 (C6-01): 999.999đ → Từ chối
 ",Hệ thống từ chối đơn dưới 1.000.000đ; áp dụng đúng 10% cho đơn từ 1.000.000đ và không vượt quá trần 200.000đ.,BVA,N,—,Keep,Y,
-TC-602,KB-06.1,C6-02,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
+TC-602,KB-06.1,C6-01,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
+2. Nhập mã SAOMAI10 và bấm áp dụng.
+3. Kiểm tra trạng thái áp dụng và số tiền giảm.","• Bộ 1 (C6-01):1.000.000đ → Chấp nhận
+",Hệ thống áp dụng đúng 10% cho đơn từ 1.000.000đ,BVA,N,—,Keep,Y,
+TC-603,KB-06.1,C6-02,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra trạng thái áp dụng và số tiền giảm.","
-• Bộ 2 (C6-02): 1.000.000đ → Giảm 100.000đ (10%)
-",Hệ thống từ chối đơn dưới 1.000.000đ; áp dụng đúng 10% cho đơn từ 1.000.000đ và không vượt quá trần 200.000đ.,BVA,N,—,Keep,Y,
-TC-603,KB-06.1,C6-03,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
+• Bộ 2 (C6-02): 1.200.000đ → Giảm 120.000đ (10%)
+",Hệ thống áp dụng đúng 10% cho đơn từ 1.000.000đ,BVA,N,—,Keep,Y,
+TC-604,KB-06.1,C6-03,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra trạng thái áp dụng và số tiền giảm.","• Bộ 3 (C6-03): 2.000.000đ → Giảm 200.000đ (đạt trần)
 ",Hệ thống từ chối đơn dưới 1.000.000đ; áp dụng đúng 10% cho đơn từ 1.000.000đ và không vượt quá trần 200.000đ.,BVA,N,—,Keep,Y,
-TC-604,KB-06.1,C6-04,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
+TC-605,KB-06.1,C6-04,Kiểm tra điều kiện ngưỡng và trần giảm giá của mã SAOMAI10,Cao,Giỏ hàng chỉ gồm sản phẩm thường (không có hàng thanh lý). Đơn hàng chưa áp dụng mã giảm giá nào.,"1. Vào trang giỏ hàng/checkout với giá trị hàng theo từng bộ dữ liệu.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
 3. Kiểm tra trạng thái áp dụng và số tiền giảm.",• Bộ 4 (C6-04): 3.000.000đ → Giảm tối đa 200.000đ,Hệ thống từ chối đơn dưới 1.000.000đ; áp dụng đúng 10% cho đơn từ 1.000.000đ và không vượt quá trần 200.000đ.,BVA,N,—,Keep,Y,
-TC-605,KB-06.1,C6-05,Kiểm tra mã SAOMAI10 không áp dụng cho hàng thanh lý,Cao,Giỏ hàng chỉ gồm sản phẩm thuộc danh mục hàng thanh lý có tổng giá trị ≥ 1.000.000đ.,"1. Truy cập trang giỏ hàng/checkout.
+TC-606,KB-06.1,C6-05,Kiểm tra mã SAOMAI10 không áp dụng cho hàng thanh lý,Cao,Giỏ hàng chỉ gồm sản phẩm thuộc danh mục hàng thanh lý có tổng giá trị ≥ 1.000.000đ.,"1. Truy cập trang giỏ hàng/checkout.
 2. Nhập mã SAOMAI10 và bấm áp dụng.
-3. Kiểm tra thông báo và số tiền giảm.",Loại sản phẩm: Hàng thanh lý; Tổng giá trị: 1.500.000đ; Mã: SAOMAI10.,"Hệ thống không áp dụng mã SAOMAI10 cho hàng thanh lý, hiển thị thông báo phù hợp và số tiền giảm = 0đ.",EP,N,—,Keep,Y,Kiểm tra quy tắc loại trừ hàng thanh lý.
-TC-606,KB-06.2,C6-06, Kiểm tra quy tắc chỉ áp dụng tối đa 1 mã giảm giá mỗi đơn hàng,Cao,Đơn hàng đủ điều kiện áp dụng mã giảm giá SAOMAI10.,"1. Áp dụng mã thứ nhất (SAOMAI10).
+3. Kiểm tra thông báo và số tiền giảm.",Loại sản phẩm: Hàng thanh lý; Tổng giá trị: 1.500.000đ; Mã: SAOMAI10.,"Hệ thống không áp dụng mã SAOMAI10 cho hàng thanh lý, hiển thị thông báo phù hợp và số tiền giảm = 0đ.",EP,N,—,Keep,Y,
+TC-607,KB-06.2,C6-06, Kiểm tra quy tắc chỉ áp dụng tối đa 1 mã giảm giá mỗi đơn hàng,Cao,Đơn hàng đủ điều kiện áp dụng mã giảm giá SAOMAI10.,"1. Áp dụng mã thứ nhất (SAOMAI10).
 2. Thử nhập và áp dụng thêm mã thứ hai (PROMO5).
 3. Kiểm tra danh sách mã được áp dụng trên đơn.","• Bộ 1 (C6-06): Chỉ áp dụng 1 mã SAOMAI10
-","Mã thứ nhất được áp dụng thành công; khi nhập mã thứ hai, hệ thống từ chối/chặn và giữ tối đa 1 mã trên đơn.",EP,N,—,Keep,Y,
-TC-607,KB-06.2,C6-07, Kiểm tra quy tắc chỉ áp dụng tối đa 1 mã giảm giá mỗi đơn hàng,Cao,Đơn hàng đủ điều kiện áp dụng mã giảm giá SAOMAI10.,"1. Áp dụng mã thứ nhất (SAOMAI10).
+",Mã thứ nhất được áp dụng thành công,EP,N,—,Keep,Y,
+TC-608,KB-06.2,C6-07, Kiểm tra quy tắc chỉ áp dụng tối đa 1 mã giảm giá mỗi đơn hàng,Cao,Đơn hàng đủ điều kiện áp dụng mã giảm giá SAOMAI10.,"1. Áp dụng mã thứ nhất (SAOMAI10).
 2. Thử nhập và áp dụng thêm mã thứ hai (PROMO5).
 3. Kiểm tra danh sách mã được áp dụng trên đơn.","
-• Bộ 2 (C6-07): Đã có SAOMAI10, nhập thêm PROMO5","Mã thứ nhất được áp dụng thành công; khi nhập mã thứ hai, hệ thống từ chối/chặn và giữ tối đa 1 mã trên đơn.",EP,N,—,Keep,Y,
+• Bộ 2 (C6-07): Đã có SAOMAI10, nhập thêm PROMO5","Mã thứ nhất được áp dụng thành công; 
+khi nhập mã thứ hai, hệ thống từ chối/chặn và giữ tối đa 1 mã trên đơn.",EP,N,—,Keep,Y,
